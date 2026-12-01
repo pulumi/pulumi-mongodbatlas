@@ -165,6 +165,7 @@ namespace Pulumi.Mongodbatlas
         /// Label that identifies the stream processing workspace. Attribute is deprecated and will be removed in following major versions in favor of `WorkspaceName`.
         /// </summary>
         [Input("instanceName")]
+        [Obsolete(@"This parameter is deprecated. Please transition to workspace_name.")]
         public string? InstanceName { get; set; }
 
         /// <summary>
@@ -199,6 +200,7 @@ namespace Pulumi.Mongodbatlas
         /// Label that identifies the stream processing workspace. Attribute is deprecated and will be removed in following major versions in favor of `WorkspaceName`.
         /// </summary>
         [Input("instanceName")]
+        [Obsolete(@"This parameter is deprecated. Please transition to workspace_name.")]
         public Input<string>? InstanceName { get; set; }
 
         /// <summary>
@@ -265,6 +267,7 @@ namespace Pulumi.Mongodbatlas
         /// </summary>
         public readonly ImmutableDictionary<string, string> Headers;
         public readonly string Id;
+        [Obsolete(@"This parameter is deprecated. Please transition to workspace_name.")]
         public readonly string? InstanceName;
         /// <summary>
         /// Networking Access Type can be `PUBLIC`, `VPC`, or `PRIVATE_LINK`. See networking.
@@ -357,7 +360,9 @@ namespace Pulumi.Mongodbatlas
             Gcp = gcp;
             Headers = headers;
             Id = id;
+#pragma warning disable CS0618
             InstanceName = instanceName;
+#pragma warning restore CS0618
             Networking = networking;
             ProjectId = projectId;
             SchemaRegistryAuthentication = schemaRegistryAuthentication;

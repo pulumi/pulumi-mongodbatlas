@@ -89,6 +89,7 @@ namespace Pulumi.Mongodbatlas
         /// IP addresses in a project categorized by services. See IP Addresses. **WARNING:** This attribute is deprecated, use the `mongodbatlas.getProjectIpAddresses` data source instead.
         /// </summary>
         [Output("ipAddresses")]
+        [Obsolete(@"This parameter is deprecated. Please transition to mongodbatlas.getProjectIpAddresses data source.")]
         public Output<Outputs.ProjectIpAddresses> IpAddresses { get; private set; } = null!;
 
         /// <summary>
@@ -161,6 +162,7 @@ namespace Pulumi.Mongodbatlas
         /// (Optional) Flag that enables MongoDB Cloud to use its slow operation threshold for the specified project. The threshold determines which operations the Performance Advisor and Query Profiler considers slow. When enabled, MongoDB Cloud uses the average execution time for operations on your cluster to determine slow-running queries. As a result, the threshold is more pertinent to your cluster workload. The slow operation threshold is enabled by default for dedicated clusters (M10+). When disabled, MongoDB Cloud considers any operation that takes longer than 100 milliseconds to be slow. **Note**: To use this attribute, the requesting API Key must have the Project Owner role, if not it will show a warning and will return `False`. If you are not using this field, you don't need to take any action.
         /// </summary>
         [Output("isSlowOperationThresholdingEnabled")]
+        [Obsolete(@"This parameter is deprecated.")]
         public Output<bool> IsSlowOperationThresholdingEnabled { get; private set; } = null!;
 
         [Output("limits")]
@@ -197,6 +199,7 @@ namespace Pulumi.Mongodbatlas
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         [Output("teams")]
+        [Obsolete(@"This parameter is deprecated and will be removed in the next major release. Please transition to `mongodbatlas.TeamProjectAssignment`. For more details, see https://registry.terraform.io/providers/mongodb/mongodbatlas/latest/docs/guides/atlas-user-management.")]
         public Output<ImmutableArray<Outputs.ProjectTeam>> Teams { get; private set; } = null!;
 
         /// <summary>
@@ -321,6 +324,7 @@ namespace Pulumi.Mongodbatlas
         /// (Optional) Flag that enables MongoDB Cloud to use its slow operation threshold for the specified project. The threshold determines which operations the Performance Advisor and Query Profiler considers slow. When enabled, MongoDB Cloud uses the average execution time for operations on your cluster to determine slow-running queries. As a result, the threshold is more pertinent to your cluster workload. The slow operation threshold is enabled by default for dedicated clusters (M10+). When disabled, MongoDB Cloud considers any operation that takes longer than 100 milliseconds to be slow. **Note**: To use this attribute, the requesting API Key must have the Project Owner role, if not it will show a warning and will return `False`. If you are not using this field, you don't need to take any action.
         /// </summary>
         [Input("isSlowOperationThresholdingEnabled")]
+        [Obsolete(@"This parameter is deprecated.")]
         public Input<bool>? IsSlowOperationThresholdingEnabled { get; set; }
 
         [Input("limits")]
@@ -406,6 +410,7 @@ namespace Pulumi.Mongodbatlas
         /// IP addresses in a project categorized by services. See IP Addresses. **WARNING:** This attribute is deprecated, use the `mongodbatlas.getProjectIpAddresses` data source instead.
         /// </summary>
         [Input("ipAddresses")]
+        [Obsolete(@"This parameter is deprecated. Please transition to mongodbatlas.getProjectIpAddresses data source.")]
         public Input<Inputs.ProjectIpAddressesGetArgs>? IpAddresses { get; set; }
 
         /// <summary>
@@ -478,6 +483,7 @@ namespace Pulumi.Mongodbatlas
         /// (Optional) Flag that enables MongoDB Cloud to use its slow operation threshold for the specified project. The threshold determines which operations the Performance Advisor and Query Profiler considers slow. When enabled, MongoDB Cloud uses the average execution time for operations on your cluster to determine slow-running queries. As a result, the threshold is more pertinent to your cluster workload. The slow operation threshold is enabled by default for dedicated clusters (M10+). When disabled, MongoDB Cloud considers any operation that takes longer than 100 milliseconds to be slow. **Note**: To use this attribute, the requesting API Key must have the Project Owner role, if not it will show a warning and will return `False`. If you are not using this field, you don't need to take any action.
         /// </summary>
         [Input("isSlowOperationThresholdingEnabled")]
+        [Obsolete(@"This parameter is deprecated.")]
         public Input<bool>? IsSlowOperationThresholdingEnabled { get; set; }
 
         [Input("limits")]

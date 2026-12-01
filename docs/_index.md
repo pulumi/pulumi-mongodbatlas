@@ -22,20 +22,13 @@ The MongoDB Atlas provider is used to interact with the resources supported by [
 
 This example shows how to set up the MongoDB Atlas provider and create a cluster:
 
-{{< chooser language "typescript,python,go,csharp,java,yaml,hcl" >}}
-{{% choosable language typescript %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: nodejs
-config:
-    mongodbatlas:clientId:
-        value: 'TODO: var.mongodbatlas_client_id'
-    mongodbatlas:clientSecret:
-        value: 'TODO: var.mongodbatlas_client_secret'
-
+```bash
+pulumi config set mongodbatlas:clientId <mongodbatlas_client_id>
+pulumi config set mongodbatlas:clientSecret <mongodbatlas_client_secret>
 ```
 
+{{< chooser language "typescript,python,go,csharp,java,yaml,hcl" >}}
+{{% choosable language typescript %}}
 ```typescript
 import * as pulumi from "@pulumi/pulumi";
 import * as mongodbatlas from "@pulumi/mongodbatlas";
@@ -66,18 +59,6 @@ const thisAdvancedCluster = new mongodbatlas.AdvancedCluster("this", {
 
 {{% /choosable %}}
 {{% choosable language python %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: python
-config:
-    mongodbatlas:clientId:
-        value: 'TODO: var.mongodbatlas_client_id'
-    mongodbatlas:clientSecret:
-        value: 'TODO: var.mongodbatlas_client_secret'
-
-```
-
 ```python
 import pulumi
 import pulumi_mongodbatlas as mongodbatlas
@@ -106,18 +87,6 @@ this_advanced_cluster = mongodbatlas.AdvancedCluster("this",
 
 {{% /choosable %}}
 {{% choosable language csharp %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: dotnet
-config:
-    mongodbatlas:clientId:
-        value: 'TODO: var.mongodbatlas_client_id'
-    mongodbatlas:clientSecret:
-        value: 'TODO: var.mongodbatlas_client_secret'
-
-```
-
 ```csharp
 using System.Collections.Generic;
 using System.Linq;
@@ -167,18 +136,6 @@ return await Deployment.RunAsync(() =>
 
 {{% /choosable %}}
 {{% choosable language go %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: go
-config:
-    mongodbatlas:clientId:
-        value: 'TODO: var.mongodbatlas_client_id'
-    mongodbatlas:clientSecret:
-        value: 'TODO: var.mongodbatlas_client_secret'
-
-```
-
 ```go
 package main
 
@@ -229,18 +186,6 @@ func main() {
 {{% /choosable %}}
 {{% choosable language yaml %}}
 ```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: yaml
-config:
-    mongodbatlas:clientId:
-        value: 'TODO: var.mongodbatlas_client_id'
-    mongodbatlas:clientSecret:
-        value: 'TODO: var.mongodbatlas_client_secret'
-
-```
-
-```yaml
 resources:
   # Create a project
   this:
@@ -268,18 +213,6 @@ resources:
 
 {{% /choosable %}}
 {{% choosable language java %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: java
-config:
-    mongodbatlas:clientId:
-        value: 'TODO: var.mongodbatlas_client_id'
-    mongodbatlas:clientSecret:
-        value: 'TODO: var.mongodbatlas_client_secret'
-
-```
-
 ```java
 package generated_program;
 
@@ -399,16 +332,9 @@ To use SA authentication, create an SA in your [MongoDB Atlas organization](http
 
 > **NOTE:** When creating a new organization with the `mongodbatlas.Organization` resource, you can define a `serviceAccount` block to create a Service Account instead of a Programmatic API Key. The resulting `clientId` and `clientSecret` attributes can be used directly to configure the provider for the new organization.
 
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime:
-config:
-    mongodbatlas:clientId:
-        value: 'TODO: var.mongodbatlas_client_id'
-    mongodbatlas:clientSecret:
-        value: 'TODO: var.mongodbatlas_client_secret'
-
+```bash
+pulumi config set mongodbatlas:clientId <mongodbatlas_client_id>
+pulumi config set mongodbatlas:clientSecret <mongodbatlas_client_secret>
 ```
 
 **Note:** SAs can't be used with `mongodbatlas.EventTrigger` resources because its API doesn't support it yet.
@@ -433,16 +359,9 @@ Generate a PAK with the appropriate [role](https://www.mongodb.com/docs/atlas/re
 
 **Role recommendation:** If unsure which role to grant, use an organization API key with the Organization Owner role to ensure sufficient access as in the following example:
 
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime:
-config:
-    mongodbatlas:privateKey:
-        value: 'TODO: var.mongodbatlas_private_key'
-    mongodbatlas:publicKey:
-        value: 'TODO: var.mongodbatlas_public_key'
-
+```bash
+pulumi config set mongodbatlas:publicKey <mongodbatlas_public_key>
+pulumi config set --secret mongodbatlas:privateKey <mongodbatlas_private_key>
 ```
 
 > **Migrating from PAK to SA:** Update your provider attributes or environment variables to use SA credentials instead of PAK credentials, then run `pulumi preview` to verify everything works correctly.
@@ -479,22 +398,13 @@ The provider supports retrieving credentials from AWS Secrets Manager. See [AWS 
 
    Using provider attributes:
 
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime:
-config:
-    mongodbatlas:awsAccessKeyId:
-        value: 'TODO: var.aws_access_key_id'
-    mongodbatlas:awsSecretAccessKey:
-        value: 'TODO: var.aws_secret_access_key'
-    mongodbatlas:awsSessionToken:
-        value: 'TODO: var.aws_session_token'
-    mongodbatlas:region:
-        value: us-east-2
-    mongodbatlas:secretName:
-        value: mongodbsecret
-
+```bash
+pulumi config set mongodbatlas:awsAccessKeyId <aws_access_key_id>
+pulumi config set mongodbatlas:awsSecretAccessKey <aws_secret_access_key>
+pulumi config set mongodbatlas:awsSessionToken <aws_session_token>
+pulumi config set --path 'mongodbatlas:assumeRole.roleArn' 'arn:aws:iam::<AWS_ACCOUNT_ID>:role/mdbsts'
+pulumi config set mongodbatlas:secretName mongodbsecret
+pulumi config set mongodbatlas:region us-east-2
 ```
 
 Alternatively, you can use environment variables (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_SESSION_TOKEN`, `ASSUME_ROLE_ARN`, `SECRET_NAME`, `AWS_REGION`).
@@ -504,24 +414,14 @@ Alternatively, you can use environment variables (`AWS_ACCESS_KEY_ID`, `AWS_SECR
 
 For cross-account secrets, use the fully qualified ARN for `secretName`. For cross-region or cross-account access, the `stsEndpoint` parameter is required, for example:
 
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime:
-config:
-    mongodbatlas:awsAccessKeyId:
-        value: 'TODO: var.aws_access_key_id'
-    mongodbatlas:awsSecretAccessKey:
-        value: 'TODO: var.aws_secret_access_key'
-    mongodbatlas:awsSessionToken:
-        value: 'TODO: var.aws_session_token'
-    mongodbatlas:region:
-        value: us-east-2
-    mongodbatlas:secretName:
-        value: arn:aws:secretsmanager:us-east-1:<AWS_ACCOUNT_ID>:secret:test789-TO06Hy
-    mongodbatlas:stsEndpoint:
-        value: https://sts.us-east-2.amazonaws.com/
-
+```bash
+pulumi config set mongodbatlas:awsAccessKeyId <aws_access_key_id>
+pulumi config set mongodbatlas:awsSecretAccessKey <aws_secret_access_key>
+pulumi config set mongodbatlas:awsSessionToken <aws_session_token>
+pulumi config set --path 'mongodbatlas:assumeRole.roleArn' 'arn:aws:iam::<AWS_ACCOUNT_ID>:role/mdbsts'
+pulumi config set mongodbatlas:secretName 'arn:aws:secretsmanager:us-east-1:<AWS_ACCOUNT_ID>:secret:test789-TO06Hy'
+pulumi config set mongodbatlas:region us-east-2
+pulumi config set mongodbatlas:stsEndpoint https://sts.us-east-2.amazonaws.com/
 ```
 ## Provider Configuration Reference
 ### Provider Arguments
@@ -534,18 +434,10 @@ config:
 * `baseUrl` - (Optional) MongoDB Atlas Base URL (env: `MONGODB_ATLAS_BASE_URL`). For advanced use cases, you can configure custom API endpoints.
 * `realmBaseUrl` - (Optional) MongoDB Realm Base URL (env: `MONGODB_REALM_BASE_URL`).
 * `isMongodbgovCloud` - (Optional) Set to `true` to use MongoDB Atlas for Government, a dedicated deployment option for government agencies and contractors requiring FedRAMP compliance. When enabled, the provider uses government-specific API endpoints. Ensure credentials are created in the government environment. See [Atlas for Government Considerations](https://www.mongodb.com/docs/atlas/government/api/#atlas-for-government-considerations) for feature limitations and requirements.
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime:
-config:
-    mongodbatlas:clientId:
-        value: 'TODO: var.mongodbatlas_client_id'
-    mongodbatlas:clientSecret:
-        value: 'TODO: var.mongodbatlas_client_secret'
-    mongodbatlas:isMongodbgovCloud:
-        value: true
-
+```bash
+pulumi config set mongodbatlas:clientId <mongodbatlas_client_id>
+pulumi config set mongodbatlas:clientSecret <mongodbatlas_client_secret>
+pulumi config set mongodbatlas:isMongodbgovCloud true
 ```
 
 * `assume_role.role_arn` - (Optional) AWS IAM role configuration for accessing secrets in AWS Secrets Manager. Role ARN env: `ASSUME_ROLE_ARN`. See [AWS Secrets Manager](https://www.pulumi.com/registry/packages/mongodbatlas/#aws-secrets-manager) section for details.

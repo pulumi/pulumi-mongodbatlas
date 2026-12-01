@@ -511,6 +511,7 @@ namespace Pulumi.Mongodbatlas
         /// Label that identifies the stream processing workspace.
         /// </summary>
         [Input("instanceName")]
+        [Obsolete(@"This parameter is deprecated. Please transition to workspace_name.")]
         public string? InstanceName { get; set; }
 
         /// <summary>
@@ -537,6 +538,7 @@ namespace Pulumi.Mongodbatlas
         /// Label that identifies the stream processing workspace.
         /// </summary>
         [Input("instanceName")]
+        [Obsolete(@"This parameter is deprecated. Please transition to workspace_name.")]
         public Input<string>? InstanceName { get; set; }
 
         /// <summary>
@@ -564,6 +566,7 @@ namespace Pulumi.Mongodbatlas
         /// <summary>
         /// Label that identifies the stream processing workspace.
         /// </summary>
+        [Obsolete(@"This parameter is deprecated. Please transition to workspace_name.")]
         public readonly string? InstanceName;
         /// <summary>
         /// Unique 24-hexadecimal digit string that identifies your project, also known as `groupId` in the official documentation.
@@ -588,7 +591,9 @@ namespace Pulumi.Mongodbatlas
 
             string? workspaceName)
         {
+#pragma warning disable CS0618
             InstanceName = instanceName;
+#pragma warning restore CS0618
             ProjectId = projectId;
             Results = results;
             WorkspaceName = workspaceName;

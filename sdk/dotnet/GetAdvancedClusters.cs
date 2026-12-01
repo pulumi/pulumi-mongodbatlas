@@ -148,8 +148,7 @@ namespace Pulumi.Mongodbatlas
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["allClusterNamesAndSizes"] = @this.Apply(@this =&gt; .Select(cluster =&gt; 
-        ///         {
+        ///         ["allClusterNamesAndSizes"] = @this.Apply(@this =&gt; .Select(cluster =&gt; {
         ///             return 
         ///             {
         ///                 { "name", cluster.Name },
@@ -408,8 +407,7 @@ namespace Pulumi.Mongodbatlas
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["allClusterNamesAndSizes"] = @this.Apply(@this =&gt; .Select(cluster =&gt; 
-        ///         {
+        ///         ["allClusterNamesAndSizes"] = @this.Apply(@this =&gt; .Select(cluster =&gt; {
         ///             return 
         ///             {
         ///                 { "name", cluster.Name },
@@ -668,8 +666,7 @@ namespace Pulumi.Mongodbatlas
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["allClusterNamesAndSizes"] = @this.Apply(@this =&gt; .Select(cluster =&gt; 
-        ///         {
+        ///         ["allClusterNamesAndSizes"] = @this.Apply(@this =&gt; .Select(cluster =&gt; {
         ///             return 
         ///             {
         ///                 { "name", cluster.Name },

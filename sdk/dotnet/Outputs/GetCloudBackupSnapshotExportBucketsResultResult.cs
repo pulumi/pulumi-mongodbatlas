@@ -40,6 +40,7 @@ namespace Pulumi.Mongodbatlas.Outputs
         /// <summary>
         /// UUID that identifies the Azure Active Directory Tenant ID.
         /// </summary>
+        [Obsolete(@"This parameter is deprecated.")]
         public readonly string TenantId;
 
         [OutputConstructor]
@@ -64,7 +65,9 @@ namespace Pulumi.Mongodbatlas.Outputs
             IamRoleId = iamRoleId;
             RoleId = roleId;
             ServiceUrl = serviceUrl;
+#pragma warning disable CS0618
             TenantId = tenantId;
+#pragma warning restore CS0618
         }
     }
 }

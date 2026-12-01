@@ -57,6 +57,7 @@ namespace Pulumi.Mongodbatlas
         /// Flag that indicates whether the serverless instance uses [Serverless Auto Indexing](https://www.mongodb.com/docs/atlas/performance-advisor/auto-index-serverless/). This parameter defaults to true.
         /// </summary>
         [Output("autoIndexing")]
+        [Obsolete(@"This parameter is deprecated and will be removed in March 2025. For more details see https://registry.terraform.io/providers/mongodb/mongodbatlas/latest/docs/guides/serverless-shared-migration-guide.")]
         public Output<bool> AutoIndexing { get; private set; } = null!;
 
         /// <summary>
@@ -75,6 +76,7 @@ namespace Pulumi.Mongodbatlas
         /// Flag that indicates whether the serverless instance uses [Serverless Continuous Backup](https://www.mongodb.com/docs/atlas/configure-serverless-backup). If this parameter is false or not used, the serverless instance uses [Basic Backup](https://www.mongodb.com/docs/atlas/configure-serverless-backup).
         /// </summary>
         [Output("continuousBackupEnabled")]
+        [Obsolete(@"This parameter is deprecated and will be removed in March 2025. For more details see https://registry.terraform.io/providers/mongodb/mongodbatlas/latest/docs/guides/serverless-shared-migration-guide.")]
         public Output<bool> ContinuousBackupEnabled { get; private set; } = null!;
 
         /// <summary>
@@ -196,12 +198,14 @@ namespace Pulumi.Mongodbatlas
         /// Flag that indicates whether the serverless instance uses [Serverless Auto Indexing](https://www.mongodb.com/docs/atlas/performance-advisor/auto-index-serverless/). This parameter defaults to true.
         /// </summary>
         [Input("autoIndexing")]
+        [Obsolete(@"This parameter is deprecated and will be removed in March 2025. For more details see https://registry.terraform.io/providers/mongodb/mongodbatlas/latest/docs/guides/serverless-shared-migration-guide.")]
         public Input<bool>? AutoIndexing { get; set; }
 
         /// <summary>
         /// Flag that indicates whether the serverless instance uses [Serverless Continuous Backup](https://www.mongodb.com/docs/atlas/configure-serverless-backup). If this parameter is false or not used, the serverless instance uses [Basic Backup](https://www.mongodb.com/docs/atlas/configure-serverless-backup).
         /// </summary>
         [Input("continuousBackupEnabled")]
+        [Obsolete(@"This parameter is deprecated and will be removed in March 2025. For more details see https://registry.terraform.io/providers/mongodb/mongodbatlas/latest/docs/guides/serverless-shared-migration-guide.")]
         public Input<bool>? ContinuousBackupEnabled { get; set; }
 
         [Input("links")]
@@ -284,6 +288,7 @@ namespace Pulumi.Mongodbatlas
         /// Flag that indicates whether the serverless instance uses [Serverless Auto Indexing](https://www.mongodb.com/docs/atlas/performance-advisor/auto-index-serverless/). This parameter defaults to true.
         /// </summary>
         [Input("autoIndexing")]
+        [Obsolete(@"This parameter is deprecated and will be removed in March 2025. For more details see https://registry.terraform.io/providers/mongodb/mongodbatlas/latest/docs/guides/serverless-shared-migration-guide.")]
         public Input<bool>? AutoIndexing { get; set; }
 
         [Input("connectionStringsPrivateEndpointSrvs")]
@@ -308,6 +313,7 @@ namespace Pulumi.Mongodbatlas
         /// Flag that indicates whether the serverless instance uses [Serverless Continuous Backup](https://www.mongodb.com/docs/atlas/configure-serverless-backup). If this parameter is false or not used, the serverless instance uses [Basic Backup](https://www.mongodb.com/docs/atlas/configure-serverless-backup).
         /// </summary>
         [Input("continuousBackupEnabled")]
+        [Obsolete(@"This parameter is deprecated and will be removed in March 2025. For more details see https://registry.terraform.io/providers/mongodb/mongodbatlas/latest/docs/guides/serverless-shared-migration-guide.")]
         public Input<bool>? ContinuousBackupEnabled { get; set; }
 
         /// <summary>

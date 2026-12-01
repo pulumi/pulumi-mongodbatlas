@@ -292,6 +292,7 @@ namespace Pulumi.Mongodbatlas
     [OutputType]
     public sealed class GetAtlasUsersResult
     {
+        [Obsolete(@"Please use each user's id attribute instead")]
         public readonly string Id;
         public readonly int? ItemsPerPage;
         public readonly string? OrgId;
@@ -325,7 +326,9 @@ namespace Pulumi.Mongodbatlas
 
             int totalCount)
         {
+#pragma warning disable CS0618
             Id = id;
+#pragma warning restore CS0618
             ItemsPerPage = itemsPerPage;
             OrgId = orgId;
             PageNum = pageNum;

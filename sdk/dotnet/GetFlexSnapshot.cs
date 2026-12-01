@@ -41,8 +41,7 @@ namespace Pulumi.Mongodbatlas
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
         ///         ["mongodbatlasFlexSnapshot"] = snapshot.Apply(getFlexSnapshotResult =&gt; getFlexSnapshotResult.Name),
-        ///         ["mongodbatlasFlexSnapshots"] = .Select(snapshot =&gt; 
-        ///         {
+        ///         ["mongodbatlasFlexSnapshots"] = .Select(snapshot =&gt; {
         ///             return snapshot.Apply(getFlexSnapshotResult =&gt; getFlexSnapshotResult.SnapshotId);
         ///         }).ToList(),
         ///     };
@@ -82,8 +81,7 @@ namespace Pulumi.Mongodbatlas
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
         ///         ["mongodbatlasFlexSnapshot"] = snapshot.Apply(getFlexSnapshotResult =&gt; getFlexSnapshotResult.Name),
-        ///         ["mongodbatlasFlexSnapshots"] = .Select(snapshot =&gt; 
-        ///         {
+        ///         ["mongodbatlasFlexSnapshots"] = .Select(snapshot =&gt; {
         ///             return snapshot.Apply(getFlexSnapshotResult =&gt; getFlexSnapshotResult.SnapshotId);
         ///         }).ToList(),
         ///     };
@@ -123,8 +121,7 @@ namespace Pulumi.Mongodbatlas
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
         ///         ["mongodbatlasFlexSnapshot"] = snapshot.Apply(getFlexSnapshotResult =&gt; getFlexSnapshotResult.Name),
-        ///         ["mongodbatlasFlexSnapshots"] = .Select(snapshot =&gt; 
-        ///         {
+        ///         ["mongodbatlasFlexSnapshots"] = .Select(snapshot =&gt; {
         ///             return snapshot.Apply(getFlexSnapshotResult =&gt; getFlexSnapshotResult.SnapshotId);
         ///         }).ToList(),
         ///     };

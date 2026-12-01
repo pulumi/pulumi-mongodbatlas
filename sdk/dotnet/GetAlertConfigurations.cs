@@ -39,16 +39,16 @@ namespace Pulumi.Mongodbatlas
         /// 
         ///     var outputs = Std.Flatten.Invoke(new()
         ///     {
-        ///         Input = alerts.Apply(alerts =&gt; .Select(alert =&gt; 
-        ///         {
+        ///         Input = alerts.Apply(alerts =&gt; .Select(item =&gt; {
+        ///             var alert = item.Value;
         ///             return alert.Output == null ? new object?[] {} : alert.Output;
         ///         }).ToList()),
         ///     }).Result;
         /// 
         ///     var outputValues = Std.Compact.Invoke(new()
         ///     {
-        ///         Input = .Select(o =&gt; 
-        ///         {
+        ///         Input = .Select(item =&gt; {
+        ///             var o = item.Value;
         ///             return o.Value;
         ///         }).ToList(),
         ///     }).Result;
@@ -99,16 +99,16 @@ namespace Pulumi.Mongodbatlas
         /// 
         ///     var outputs = Std.Flatten.Invoke(new()
         ///     {
-        ///         Input = alerts.Apply(alerts =&gt; .Select(alert =&gt; 
-        ///         {
+        ///         Input = alerts.Apply(alerts =&gt; .Select(item =&gt; {
+        ///             var alert = item.Value;
         ///             return alert.Output == null ? new object?[] {} : alert.Output;
         ///         }).ToList()),
         ///     }).Result;
         /// 
         ///     var outputValues = Std.Compact.Invoke(new()
         ///     {
-        ///         Input = .Select(o =&gt; 
-        ///         {
+        ///         Input = .Select(item =&gt; {
+        ///             var o = item.Value;
         ///             return o.Value;
         ///         }).ToList(),
         ///     }).Result;
@@ -159,16 +159,16 @@ namespace Pulumi.Mongodbatlas
         /// 
         ///     var outputs = Std.Flatten.Invoke(new()
         ///     {
-        ///         Input = alerts.Apply(alerts =&gt; .Select(alert =&gt; 
-        ///         {
+        ///         Input = alerts.Apply(alerts =&gt; .Select(item =&gt; {
+        ///             var alert = item.Value;
         ///             return alert.Output == null ? new object?[] {} : alert.Output;
         ///         }).ToList()),
         ///     }).Result;
         /// 
         ///     var outputValues = Std.Compact.Invoke(new()
         ///     {
-        ///         Input = .Select(o =&gt; 
-        ///         {
+        ///         Input = .Select(item =&gt; {
+        ///             var o = item.Value;
         ///             return o.Value;
         ///         }).ToList(),
         ///     }).Result;

@@ -52,8 +52,7 @@ namespace Pulumi.Mongodbatlas
     ///     return new Dictionary&lt;string, object?&gt;
     ///     {
     ///         ["mongodbatlasFlexCluster"] = example_cluster.Apply(example_cluster =&gt; example_cluster.Apply(getFlexClusterResult =&gt; getFlexClusterResult.Name)),
-    ///         ["mongodbatlasFlexClustersNames"] = example_clusters.Apply(example_clusters =&gt; .Select(cluster =&gt; 
-    ///         {
+    ///         ["mongodbatlasFlexClustersNames"] = example_clusters.Apply(example_clusters =&gt; .Select(cluster =&gt; {
     ///             return cluster.Name;
     ///         }).ToList()),
     ///     };

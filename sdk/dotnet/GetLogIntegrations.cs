@@ -33,8 +33,7 @@ namespace Pulumi.Mongodbatlas
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["logIntegrationIds"] = .Select(r =&gt; 
-        ///         {
+        ///         ["logIntegrationIds"] = .Select(r =&gt; {
         ///             return r.IntegrationId;
         ///         }).ToList(),
         ///     };
@@ -69,8 +68,7 @@ namespace Pulumi.Mongodbatlas
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["logIntegrationIds"] = .Select(r =&gt; 
-        ///         {
+        ///         ["logIntegrationIds"] = .Select(r =&gt; {
         ///             return r.IntegrationId;
         ///         }).ToList(),
         ///     };
@@ -105,8 +103,7 @@ namespace Pulumi.Mongodbatlas
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["logIntegrationIds"] = .Select(r =&gt; 
-        ///         {
+        ///         ["logIntegrationIds"] = .Select(r =&gt; {
         ///             return r.IntegrationId;
         ///         }).ToList(),
         ///     };
