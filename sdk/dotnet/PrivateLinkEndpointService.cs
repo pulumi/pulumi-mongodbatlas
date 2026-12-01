@@ -237,11 +237,10 @@ namespace Pulumi.Mongodbatlas
     ///     }
     ///     var thisPrivateLinkEndpointService = new Mongodbatlas.PrivateLinkEndpointService("this", new()
     ///     {
-    ///         Endpoints = defaultComputeAddress.Select((v, k) =&gt; new { Key = k, Value = v }).Select(entry =&gt; 
-    ///         {
+    ///         Endpoints = defaultComputeAddress.Select((v, k) =&gt; new { Key = k, Value = v }).Select(entry =&gt; {
     ///             return new Mongodbatlas.Inputs.PrivateLinkEndpointServiceEndpointArgs
     ///             {
-    ///                 IpAddress = entry.Value.Address,
+    ///                 IpAddress = entry.Value["address"],
     ///                 EndpointName = defaultComputeForwardingRule[entry.Key].Name,
     ///             };
     ///         }).ToList(),

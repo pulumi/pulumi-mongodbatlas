@@ -73,6 +73,7 @@ namespace Pulumi.Mongodbatlas
         /// Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the [/orgs](https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-listorganizations) endpoint to retrieve all organizations to which the authenticated user has access.
         /// </summary>
         public readonly string OrgId;
+        [Obsolete(@"This parameter is deprecated. Please transition to `Results`.")]
         public readonly ImmutableArray<Outputs.GetResourcePoliciesResourcePolicyResult> ResourcePolicies;
         /// <summary>
         /// List of documents that MongoDB Cloud returns for this request.
@@ -88,7 +89,9 @@ namespace Pulumi.Mongodbatlas
             ImmutableArray<Outputs.GetResourcePoliciesResultResult> results)
         {
             OrgId = orgId;
+#pragma warning disable CS0618
             ResourcePolicies = resourcePolicies;
+#pragma warning restore CS0618
             Results = results;
         }
     }

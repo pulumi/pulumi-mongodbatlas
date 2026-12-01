@@ -41,8 +41,7 @@ namespace Pulumi.Mongodbatlas
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
         ///         ["mongodbatlasFlexRestoreJob"] = restoreJob.Apply(getFlexRestoreJobResult =&gt; getFlexRestoreJobResult.Name),
-        ///         ["mongodbatlasFlexRestoreJobs"] = .Select(restoreJob =&gt; 
-        ///         {
+        ///         ["mongodbatlasFlexRestoreJobs"] = .Select(restoreJob =&gt; {
         ///             return restoreJob.Apply(getFlexRestoreJobResult =&gt; getFlexRestoreJobResult.RestoreJobId);
         ///         }).ToList(),
         ///     };
@@ -82,8 +81,7 @@ namespace Pulumi.Mongodbatlas
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
         ///         ["mongodbatlasFlexRestoreJob"] = restoreJob.Apply(getFlexRestoreJobResult =&gt; getFlexRestoreJobResult.Name),
-        ///         ["mongodbatlasFlexRestoreJobs"] = .Select(restoreJob =&gt; 
-        ///         {
+        ///         ["mongodbatlasFlexRestoreJobs"] = .Select(restoreJob =&gt; {
         ///             return restoreJob.Apply(getFlexRestoreJobResult =&gt; getFlexRestoreJobResult.RestoreJobId);
         ///         }).ToList(),
         ///     };
@@ -123,8 +121,7 @@ namespace Pulumi.Mongodbatlas
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
         ///         ["mongodbatlasFlexRestoreJob"] = restoreJob.Apply(getFlexRestoreJobResult =&gt; getFlexRestoreJobResult.Name),
-        ///         ["mongodbatlasFlexRestoreJobs"] = .Select(restoreJob =&gt; 
-        ///         {
+        ///         ["mongodbatlasFlexRestoreJobs"] = .Select(restoreJob =&gt; {
         ///             return restoreJob.Apply(getFlexRestoreJobResult =&gt; getFlexRestoreJobResult.RestoreJobId);
         ///         }).ToList(),
         ///     };

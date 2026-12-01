@@ -90,8 +90,7 @@ namespace Pulumi.Mongodbatlas
     ///     return new Dictionary&lt;string, object?&gt;
     ///     {
     ///         ["firstAssignmentProjectId"] = firstAssignment.Apply(getApiKeyProjectAssignmentResult =&gt; getApiKeyProjectAssignmentResult.ProjectId),
-    ///         ["allAssignmentsProjectIds"] = .Select(assignment =&gt; 
-    ///         {
+    ///         ["allAssignmentsProjectIds"] = .Select(assignment =&gt; {
     ///             return assignment.ProjectId;
     ///         }).ToList(),
     ///     };

@@ -621,6 +621,7 @@ namespace Pulumi.Mongodbatlas
         /// **(Deprecated) The Flag is always true.** Flag that indicates whether the Amazon EBS encryption feature encrypts the host's root volume for both data at rest within the volume and for data moving between the volume and the cluster. Note: This setting is always enabled for clusters with local NVMe SSDs. **Atlas encrypts all cluster storage and snapshot volumes, securing all cluster data on disk: a concept known as encryption at rest, by default.**.
         /// </summary>
         [Output("providerEncryptEbsVolume")]
+        [Obsolete(@"All EBS volumes are encrypted by default, the option to disable encryption has been removed")]
         public Output<bool> ProviderEncryptEbsVolume { get; private set; } = null!;
 
         [Output("providerEncryptEbsVolumeFlag")]
@@ -986,6 +987,7 @@ namespace Pulumi.Mongodbatlas
         /// **(Deprecated) The Flag is always true.** Flag that indicates whether the Amazon EBS encryption feature encrypts the host's root volume for both data at rest within the volume and for data moving between the volume and the cluster. Note: This setting is always enabled for clusters with local NVMe SSDs. **Atlas encrypts all cluster storage and snapshot volumes, securing all cluster data on disk: a concept known as encryption at rest, by default.**.
         /// </summary>
         [Input("providerEncryptEbsVolume")]
+        [Obsolete(@"All EBS volumes are encrypted by default, the option to disable encryption has been removed")]
         public Input<bool>? ProviderEncryptEbsVolume { get; set; }
 
         /// <summary>
@@ -1346,6 +1348,7 @@ namespace Pulumi.Mongodbatlas
         /// **(Deprecated) The Flag is always true.** Flag that indicates whether the Amazon EBS encryption feature encrypts the host's root volume for both data at rest within the volume and for data moving between the volume and the cluster. Note: This setting is always enabled for clusters with local NVMe SSDs. **Atlas encrypts all cluster storage and snapshot volumes, securing all cluster data on disk: a concept known as encryption at rest, by default.**.
         /// </summary>
         [Input("providerEncryptEbsVolume")]
+        [Obsolete(@"All EBS volumes are encrypted by default, the option to disable encryption has been removed")]
         public Input<bool>? ProviderEncryptEbsVolume { get; set; }
 
         [Input("providerEncryptEbsVolumeFlag")]

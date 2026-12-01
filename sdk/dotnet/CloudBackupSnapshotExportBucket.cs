@@ -124,6 +124,7 @@ namespace Pulumi.Mongodbatlas
         /// This field is ignored; the `mongodbatlas_cloud_provider_access_authorization.azure.tenant_id` is used instead and returned as an attribute. UUID that identifies the Azure Active Directory Tenant ID.
         /// </summary>
         [Output("tenantId")]
+        [Obsolete(@"This parameter is deprecated.")]
         public Output<string> TenantId { get; private set; } = null!;
 
 
@@ -212,6 +213,7 @@ namespace Pulumi.Mongodbatlas
         /// This field is ignored; the `mongodbatlas_cloud_provider_access_authorization.azure.tenant_id` is used instead and returned as an attribute. UUID that identifies the Azure Active Directory Tenant ID.
         /// </summary>
         [Input("tenantId")]
+        [Obsolete(@"This parameter is deprecated.")]
         public Input<string>? TenantId { get; set; }
 
         public CloudBackupSnapshotExportBucketArgs()
@@ -268,6 +270,7 @@ namespace Pulumi.Mongodbatlas
         /// This field is ignored; the `mongodbatlas_cloud_provider_access_authorization.azure.tenant_id` is used instead and returned as an attribute. UUID that identifies the Azure Active Directory Tenant ID.
         /// </summary>
         [Input("tenantId")]
+        [Obsolete(@"This parameter is deprecated.")]
         public Input<string>? TenantId { get; set; }
 
         public CloudBackupSnapshotExportBucketState()

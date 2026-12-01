@@ -67,8 +67,7 @@ namespace Pulumi.Mongodbatlas
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["collectionStates"] = .Select(c =&gt; 
-        ///         {
+        ///         ["collectionStates"] = .Select(c =&gt; {
         ///             return 
         ///             {
         ///                 { "sourceNamespace", c.SourceNamespace },
@@ -149,8 +148,7 @@ namespace Pulumi.Mongodbatlas
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["collectionStates"] = .Select(c =&gt; 
-        ///         {
+        ///         ["collectionStates"] = .Select(c =&gt; {
         ///             return 
         ///             {
         ///                 { "sourceNamespace", c.SourceNamespace },
@@ -231,8 +229,7 @@ namespace Pulumi.Mongodbatlas
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["collectionStates"] = .Select(c =&gt; 
-        ///         {
+        ///         ["collectionStates"] = .Select(c =&gt; {
         ///             return 
         ///             {
         ///                 { "sourceNamespace", c.SourceNamespace },

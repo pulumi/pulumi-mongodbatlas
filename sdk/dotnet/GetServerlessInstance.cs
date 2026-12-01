@@ -109,12 +109,14 @@ namespace Pulumi.Mongodbatlas
         /// (Deprecated) Flag that indicates whether the serverless instance uses [Serverless Auto Indexing](https://www.mongodb.com/docs/atlas/performance-advisor/auto-index-serverless/).
         /// </summary>
         [Input("autoIndexing")]
+        [Obsolete(@"This parameter is deprecated and will be removed in March 2025. For more details see https://registry.terraform.io/providers/mongodb/mongodbatlas/latest/docs/guides/serverless-shared-migration-guide.")]
         public bool? AutoIndexing { get; set; }
 
         /// <summary>
         /// (Deprecated) Flag that indicates whether the serverless instance uses Serverless Continuous Backup.
         /// </summary>
         [Input("continuousBackupEnabled")]
+        [Obsolete(@"This parameter is deprecated and will be removed in March 2025. For more details see https://registry.terraform.io/providers/mongodb/mongodbatlas/latest/docs/guides/serverless-shared-migration-guide.")]
         public bool? ContinuousBackupEnabled { get; set; }
 
         [Input("links")]
@@ -155,12 +157,14 @@ namespace Pulumi.Mongodbatlas
         /// (Deprecated) Flag that indicates whether the serverless instance uses [Serverless Auto Indexing](https://www.mongodb.com/docs/atlas/performance-advisor/auto-index-serverless/).
         /// </summary>
         [Input("autoIndexing")]
+        [Obsolete(@"This parameter is deprecated and will be removed in March 2025. For more details see https://registry.terraform.io/providers/mongodb/mongodbatlas/latest/docs/guides/serverless-shared-migration-guide.")]
         public Input<bool>? AutoIndexing { get; set; }
 
         /// <summary>
         /// (Deprecated) Flag that indicates whether the serverless instance uses Serverless Continuous Backup.
         /// </summary>
         [Input("continuousBackupEnabled")]
+        [Obsolete(@"This parameter is deprecated and will be removed in March 2025. For more details see https://registry.terraform.io/providers/mongodb/mongodbatlas/latest/docs/guides/serverless-shared-migration-guide.")]
         public Input<bool>? ContinuousBackupEnabled { get; set; }
 
         [Input("links")]
@@ -202,6 +206,7 @@ namespace Pulumi.Mongodbatlas
         /// <summary>
         /// (Deprecated) Flag that indicates whether the serverless instance uses [Serverless Auto Indexing](https://www.mongodb.com/docs/atlas/performance-advisor/auto-index-serverless/).
         /// </summary>
+        [Obsolete(@"This parameter is deprecated and will be removed in March 2025. For more details see https://registry.terraform.io/providers/mongodb/mongodbatlas/latest/docs/guides/serverless-shared-migration-guide.")]
         public readonly bool AutoIndexing;
         /// <summary>
         /// List of Serverless Private Endpoint Connections
@@ -214,6 +219,7 @@ namespace Pulumi.Mongodbatlas
         /// <summary>
         /// (Deprecated) Flag that indicates whether the serverless instance uses Serverless Continuous Backup.
         /// </summary>
+        [Obsolete(@"This parameter is deprecated and will be removed in March 2025. For more details see https://registry.terraform.io/providers/mongodb/mongodbatlas/latest/docs/guides/serverless-shared-migration-guide.")]
         public readonly bool ContinuousBackupEnabled;
         public readonly string CreateDate;
         /// <summary>
@@ -286,10 +292,14 @@ namespace Pulumi.Mongodbatlas
 
             bool terminationProtectionEnabled)
         {
+#pragma warning disable CS0618
             AutoIndexing = autoIndexing;
+#pragma warning restore CS0618
             ConnectionStringsPrivateEndpointSrvs = connectionStringsPrivateEndpointSrvs;
             ConnectionStringsStandardSrv = connectionStringsStandardSrv;
+#pragma warning disable CS0618
             ContinuousBackupEnabled = continuousBackupEnabled;
+#pragma warning restore CS0618
             CreateDate = createDate;
             Id = id;
             Links = links;

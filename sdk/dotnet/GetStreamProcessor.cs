@@ -511,6 +511,7 @@ namespace Pulumi.Mongodbatlas
         /// Label that identifies the stream processing workspace.
         /// </summary>
         [Input("instanceName")]
+        [Obsolete(@"This parameter is deprecated. Please transition to workspace_name.")]
         public string? InstanceName { get; set; }
 
         /// <summary>
@@ -543,6 +544,7 @@ namespace Pulumi.Mongodbatlas
         /// Label that identifies the stream processing workspace.
         /// </summary>
         [Input("instanceName")]
+        [Obsolete(@"This parameter is deprecated. Please transition to workspace_name.")]
         public Input<string>? InstanceName { get; set; }
 
         /// <summary>
@@ -588,6 +590,7 @@ namespace Pulumi.Mongodbatlas
         /// <summary>
         /// Label that identifies the stream processing workspace.
         /// </summary>
+        [Obsolete(@"This parameter is deprecated. Please transition to workspace_name.")]
         public readonly string? InstanceName;
         /// <summary>
         /// Optional configuration for the stream processor. Empty `Options` objects are not supported.
@@ -645,7 +648,9 @@ namespace Pulumi.Mongodbatlas
             EffectiveTier = effectiveTier;
             FailoverEnabled = failoverEnabled;
             Id = id;
+#pragma warning disable CS0618
             InstanceName = instanceName;
+#pragma warning restore CS0618
             Options = options;
             Pipeline = pipeline;
             ProcessorName = processorName;

@@ -292,6 +292,7 @@ namespace Pulumi.Mongodbatlas
         /// <summary>
         /// IP addresses in a project categorized by services. See IP Addresses. **WARNING:** This attribute is deprecated, use the `mongodbatlas.getProjectIpAddresses` data source instead.
         /// </summary>
+        [Obsolete(@"This parameter is deprecated. Please transition to mongodbatlas.getProjectIpAddresses data source.")]
         public readonly Outputs.GetProjectIpAddressesResult IpAddresses;
         /// <summary>
         /// Flag that indicates whether the MongoDB Assistant on the Atlas Home Page is enabled for the project.
@@ -340,6 +341,7 @@ namespace Pulumi.Mongodbatlas
         /// <summary>
         /// (Deprecated) Flag that enables MongoDB Cloud to use its slow operation threshold for the specified project. The threshold determines which operations the Performance Advisor and Query Profiler considers slow. When enabled, MongoDB Cloud uses the average execution time for operations on your cluster to determine slow-running queries. As a result, the threshold is more pertinent to your cluster workload. The slow operation threshold is enabled by default for dedicated clusters (M10+). When disabled, MongoDB Cloud considers any operation that takes longer than 100 milliseconds to be slow. **Note**: To use this attribute, the requesting API Key must have the Project Owner role, if not it will show a warning and will return `False`. If you are not using this field, you don't need to take any action.
         /// </summary>
+        [Obsolete(@"This parameter is deprecated.")]
         public readonly bool IsSlowOperationThresholdingEnabled;
         /// <summary>
         /// The limits for the specified project. See Limits.
@@ -365,6 +367,7 @@ namespace Pulumi.Mongodbatlas
         /// <summary>
         /// **(DEPRECATED)** Returns all teams to which the authenticated user has access in the project. See Teams.
         /// </summary>
+        [Obsolete(@"This parameter is deprecated and will be removed in the next major release. Please transition to `mongodbatlas.TeamProjectAssignment`. For more details, see https://registry.terraform.io/providers/mongodb/mongodbatlas/latest/docs/guides/atlas-user-management.")]
         public readonly ImmutableArray<Outputs.GetProjectTeamResult> Teams;
         /// <summary>
         /// Returns list of all pending and active MongoDB Cloud users associated with the specified project.
@@ -424,7 +427,9 @@ namespace Pulumi.Mongodbatlas
             ClusterCount = clusterCount;
             Created = created;
             Id = id;
+#pragma warning disable CS0618
             IpAddresses = ipAddresses;
+#pragma warning restore CS0618
             IsAtlasHomePageAiAssistantEnabled = isAtlasHomePageAiAssistantEnabled;
             IsClusterAiAssistantEnabled = isClusterAiAssistantEnabled;
             IsCollectDatabaseSpecificsStatisticsEnabled = isCollectDatabaseSpecificsStatisticsEnabled;
@@ -436,14 +441,18 @@ namespace Pulumi.Mongodbatlas
             IsPerformanceAdvisorEnabled = isPerformanceAdvisorEnabled;
             IsRealtimePerformancePanelEnabled = isRealtimePerformancePanelEnabled;
             IsSchemaAdvisorEnabled = isSchemaAdvisorEnabled;
+#pragma warning disable CS0618
             IsSlowOperationThresholdingEnabled = isSlowOperationThresholdingEnabled;
+#pragma warning restore CS0618
             Limits = limits;
             Name = name;
             OrgId = orgId;
             ProjectId = projectId;
             RegionUsageRestrictions = regionUsageRestrictions;
             Tags = tags;
+#pragma warning disable CS0618
             Teams = teams;
+#pragma warning restore CS0618
             Users = users;
         }
     }

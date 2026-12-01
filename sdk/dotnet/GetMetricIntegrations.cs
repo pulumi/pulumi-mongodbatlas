@@ -72,8 +72,7 @@ namespace Pulumi.Mongodbatlas
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
         ///         ["metricIntegrationType"] = example.Apply(getMetricIntegrationResult =&gt; getMetricIntegrationResult.IntegrationType),
-        ///         ["metricIntegrationIds"] = .Select(r =&gt; 
-        ///         {
+        ///         ["metricIntegrationIds"] = .Select(r =&gt; {
         ///             return r.MetricIntegrationId;
         ///         }).ToList(),
         ///     };
@@ -148,8 +147,7 @@ namespace Pulumi.Mongodbatlas
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
         ///         ["metricIntegrationType"] = example.Apply(getMetricIntegrationResult =&gt; getMetricIntegrationResult.IntegrationType),
-        ///         ["metricIntegrationIds"] = .Select(r =&gt; 
-        ///         {
+        ///         ["metricIntegrationIds"] = .Select(r =&gt; {
         ///             return r.MetricIntegrationId;
         ///         }).ToList(),
         ///     };
@@ -224,8 +222,7 @@ namespace Pulumi.Mongodbatlas
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
         ///         ["metricIntegrationType"] = example.Apply(getMetricIntegrationResult =&gt; getMetricIntegrationResult.IntegrationType),
-        ///         ["metricIntegrationIds"] = .Select(r =&gt; 
-        ///         {
+        ///         ["metricIntegrationIds"] = .Select(r =&gt; {
         ///             return r.MetricIntegrationId;
         ///         }).ToList(),
         ///     };

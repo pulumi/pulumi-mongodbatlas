@@ -210,11 +210,13 @@ namespace Pulumi.Mongodbatlas
         /// <summary>
         /// **(DEPRECATED)** Email address that belongs to the MongoDB Atlas user. This attribute is deprecated and will be removed in the next major release. Please transition to `data.mongodbatlas_organization.users.username`, `data.mongodbatlas_team.users.username` or `data.mongodbatlas_project.users.username` attributes. For more details, see Migration Guide: Migrate off deprecated `mongodbatlas.getAtlasUser` and `mongodbatlas.getAtlasUsers`."
         /// </summary>
+        [Obsolete(@"This attribute is deprecated and will be removed in the next major release. Please transition to `data.mongodbatlas_organization.users.username, data.mongodbatlas_team.users.username or data.mongodbatlas_project.users.username attributes`. For more details, see https://registry.terraform.io/providers/mongodb/mongodbatlas/latest/docs/guides/atlas-user-management.")]
         public readonly string EmailAddress;
         /// <summary>
         /// First or given name that belongs to the MongoDB Atlas user.
         /// </summary>
         public readonly string FirstName;
+        [Obsolete(@"Please use UserId id attribute instead")]
         public readonly string Id;
         /// <summary>
         /// Date and time when the current account last authenticated. This value is in the ISO 8601 timestamp format in UTC.
@@ -272,9 +274,13 @@ namespace Pulumi.Mongodbatlas
         {
             Country = country;
             CreatedAt = createdAt;
+#pragma warning disable CS0618
             EmailAddress = emailAddress;
+#pragma warning restore CS0618
             FirstName = firstName;
+#pragma warning disable CS0618
             Id = id;
+#pragma warning restore CS0618
             LastAuth = lastAuth;
             LastName = lastName;
             Links = links;

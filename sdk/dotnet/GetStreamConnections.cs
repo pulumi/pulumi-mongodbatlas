@@ -94,6 +94,7 @@ namespace Pulumi.Mongodbatlas
         /// Label that identifies the stream processing workspace. Attribute is deprecated and will be removed in following major versions in favor of `WorkspaceName`.
         /// </summary>
         [Input("instanceName")]
+        [Obsolete(@"This parameter is deprecated. Please transition to workspace_name.")]
         public string? InstanceName { get; set; }
 
         /// <summary>
@@ -134,6 +135,7 @@ namespace Pulumi.Mongodbatlas
         /// Label that identifies the stream processing workspace. Attribute is deprecated and will be removed in following major versions in favor of `WorkspaceName`.
         /// </summary>
         [Input("instanceName")]
+        [Obsolete(@"This parameter is deprecated. Please transition to workspace_name.")]
         public Input<string>? InstanceName { get; set; }
 
         /// <summary>
@@ -172,7 +174,9 @@ namespace Pulumi.Mongodbatlas
     [OutputType]
     public sealed class GetStreamConnectionsResult
     {
+        [Obsolete(@"This parameter is deprecated.")]
         public readonly string Id;
+        [Obsolete(@"This parameter is deprecated. Please transition to workspace_name.")]
         public readonly string? InstanceName;
         public readonly int? ItemsPerPage;
         public readonly int? PageNum;
@@ -211,8 +215,12 @@ namespace Pulumi.Mongodbatlas
 
             string? workspaceName)
         {
+#pragma warning disable CS0618
             Id = id;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             InstanceName = instanceName;
+#pragma warning restore CS0618
             ItemsPerPage = itemsPerPage;
             PageNum = pageNum;
             ProjectId = projectId;

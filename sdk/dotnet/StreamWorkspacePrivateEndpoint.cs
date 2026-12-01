@@ -54,8 +54,7 @@ namespace Pulumi.Mongodbatlas
     ///     return new Dictionary&lt;string, object?&gt;
     ///     {
     ///         ["endpointStatus"] = example.Apply(getStreamWorkspacePrivateEndpointResult =&gt; getStreamWorkspacePrivateEndpointResult.Status),
-    ///         ["endpointIds"] = .Select(e =&gt; 
-    ///         {
+    ///         ["endpointIds"] = .Select(e =&gt; {
     ///             return e.EndpointId;
     ///         }).ToList(),
     ///     };

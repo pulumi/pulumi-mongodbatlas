@@ -63,8 +63,7 @@ namespace Pulumi.Mongodbatlas
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["restoreJobs"] = .Select(j =&gt; 
-        ///         {
+        ///         ["restoreJobs"] = .Select(j =&gt; {
         ///             return 
         ///             {
         ///                 { "jobId", j.JobId },
@@ -139,8 +138,7 @@ namespace Pulumi.Mongodbatlas
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["restoreJobs"] = .Select(j =&gt; 
-        ///         {
+        ///         ["restoreJobs"] = .Select(j =&gt; {
         ///             return 
         ///             {
         ///                 { "jobId", j.JobId },
@@ -215,8 +213,7 @@ namespace Pulumi.Mongodbatlas
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["restoreJobs"] = .Select(j =&gt; 
-        ///         {
+        ///         ["restoreJobs"] = .Select(j =&gt; {
         ///             return 
         ///             {
         ///                 { "jobId", j.JobId },

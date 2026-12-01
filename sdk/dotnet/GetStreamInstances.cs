@@ -228,6 +228,7 @@ namespace Pulumi.Mongodbatlas
     [OutputType]
     public sealed class GetStreamInstancesResult
     {
+        [Obsolete(@"This parameter is deprecated.")]
         public readonly string Id;
         public readonly int? ItemsPerPage;
         public readonly int? PageNum;
@@ -258,7 +259,9 @@ namespace Pulumi.Mongodbatlas
 
             int totalCount)
         {
+#pragma warning disable CS0618
             Id = id;
+#pragma warning restore CS0618
             ItemsPerPage = itemsPerPage;
             PageNum = pageNum;
             ProjectId = projectId;

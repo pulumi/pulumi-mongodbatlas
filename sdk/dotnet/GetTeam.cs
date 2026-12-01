@@ -287,6 +287,7 @@ namespace Pulumi.Mongodbatlas
         /// <summary>
         /// **(DEPRECATED)** The users who are part of the team. This attribute is deprecated and will be removed in the next major release. Please transition to `data.mongodbatlas_team.users`. For more details, see Migration Guide: Team Usernames Attribute to Cloud User Team Assignment.
         /// </summary>
+        [Obsolete(@"This parameter is deprecated and will be removed in the next major release. Please transition to `data.mongodbatlas_team.users`. For more details, see https://registry.terraform.io/providers/mongodb/mongodbatlas/latest/docs/guides/atlas-user-management.")]
         public readonly ImmutableArray<string> Usernames;
         /// <summary>
         /// Returns a list of all pending and active MongoDB Cloud users associated with the specified team.
@@ -311,7 +312,9 @@ namespace Pulumi.Mongodbatlas
             Name = name;
             OrgId = orgId;
             TeamId = teamId;
+#pragma warning disable CS0618
             Usernames = usernames;
+#pragma warning restore CS0618
             Users = users;
         }
     }

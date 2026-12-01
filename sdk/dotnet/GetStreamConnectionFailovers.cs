@@ -36,8 +36,7 @@ namespace Pulumi.Mongodbatlas
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["failoverRegions"] = .Select(r =&gt; 
-        ///         {
+        ///         ["failoverRegions"] = .Select(r =&gt; {
         ///             return r.Region;
         ///         }).ToList(),
         ///     };
@@ -72,8 +71,7 @@ namespace Pulumi.Mongodbatlas
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["failoverRegions"] = .Select(r =&gt; 
-        ///         {
+        ///         ["failoverRegions"] = .Select(r =&gt; {
         ///             return r.Region;
         ///         }).ToList(),
         ///     };
@@ -108,8 +106,7 @@ namespace Pulumi.Mongodbatlas
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["failoverRegions"] = .Select(r =&gt; 
-        ///         {
+        ///         ["failoverRegions"] = .Select(r =&gt; {
         ///             return r.Region;
         ///         }).ToList(),
         ///     };

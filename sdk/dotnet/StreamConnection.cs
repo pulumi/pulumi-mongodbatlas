@@ -640,6 +640,7 @@ namespace Pulumi.Mongodbatlas
         /// Label that identifies the stream processing workspace. Use `WorkspaceName` instead; this attribute will be removed in a future major version.
         /// </summary>
         [Output("instanceName")]
+        [Obsolete(@"This parameter is deprecated. Please transition to workspace_name.")]
         public Output<string?> InstanceName { get; private set; } = null!;
 
         [Output("networking")]
@@ -777,6 +778,7 @@ namespace Pulumi.Mongodbatlas
         /// Label that identifies the stream processing workspace. Use `WorkspaceName` instead; this attribute will be removed in a future major version.
         /// </summary>
         [Input("instanceName")]
+        [Obsolete(@"This parameter is deprecated. Please transition to workspace_name.")]
         public Input<string>? InstanceName { get; set; }
 
         [Input("networking")]
@@ -881,6 +883,7 @@ namespace Pulumi.Mongodbatlas
         /// Label that identifies the stream processing workspace. Use `WorkspaceName` instead; this attribute will be removed in a future major version.
         /// </summary>
         [Input("instanceName")]
+        [Obsolete(@"This parameter is deprecated. Please transition to workspace_name.")]
         public Input<string>? InstanceName { get; set; }
 
         [Input("networking")]

@@ -29951,9 +29951,9 @@ public final class MongodbatlasFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.private.EndpointRegionalMode;
-     * import com.pulumi.private.EndpointRegionalModeArgs;
-     * import com.pulumi.private.PrivateFunctions;
+     * import com.pulumi.private_.EndpointRegionalMode;
+     * import com.pulumi.private_.EndpointRegionalModeArgs;
+     * import com.pulumi.private_.Private_Functions;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -29971,7 +29971,7 @@ public final class MongodbatlasFunctions {
      *             .projectId("<PROJECT-ID>")
      *             .build());
      * 
-     *         final var test = PrivateFunctions.EndpointRegionalMode(Map.of("projectId", testEndpointRegionalMode.get("projectId")));
+     *         final var test = Private_Functions.EndpointRegionalMode(Map.of("projectId", testEndpointRegionalMode.get("projectId")));
      * 
      *     }
      * }
@@ -29994,9 +29994,9 @@ public final class MongodbatlasFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.private.EndpointRegionalMode;
-     * import com.pulumi.private.EndpointRegionalModeArgs;
-     * import com.pulumi.private.PrivateFunctions;
+     * import com.pulumi.private_.EndpointRegionalMode;
+     * import com.pulumi.private_.EndpointRegionalModeArgs;
+     * import com.pulumi.private_.Private_Functions;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -30014,7 +30014,7 @@ public final class MongodbatlasFunctions {
      *             .projectId("<PROJECT-ID>")
      *             .build());
      * 
-     *         final var test = PrivateFunctions.EndpointRegionalMode(Map.of("projectId", testEndpointRegionalMode.get("projectId")));
+     *         final var test = Private_Functions.EndpointRegionalMode(Map.of("projectId", testEndpointRegionalMode.get("projectId")));
      * 
      *     }
      * }
@@ -30037,9 +30037,9 @@ public final class MongodbatlasFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.private.EndpointRegionalMode;
-     * import com.pulumi.private.EndpointRegionalModeArgs;
-     * import com.pulumi.private.PrivateFunctions;
+     * import com.pulumi.private_.EndpointRegionalMode;
+     * import com.pulumi.private_.EndpointRegionalModeArgs;
+     * import com.pulumi.private_.Private_Functions;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -30057,7 +30057,7 @@ public final class MongodbatlasFunctions {
      *             .projectId("<PROJECT-ID>")
      *             .build());
      * 
-     *         final var test = PrivateFunctions.EndpointRegionalMode(Map.of("projectId", testEndpointRegionalMode.get("projectId")));
+     *         final var test = Private_Functions.EndpointRegionalMode(Map.of("projectId", testEndpointRegionalMode.get("projectId")));
      * 
      *     }
      * }
@@ -30080,9 +30080,9 @@ public final class MongodbatlasFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.private.EndpointRegionalMode;
-     * import com.pulumi.private.EndpointRegionalModeArgs;
-     * import com.pulumi.private.PrivateFunctions;
+     * import com.pulumi.private_.EndpointRegionalMode;
+     * import com.pulumi.private_.EndpointRegionalModeArgs;
+     * import com.pulumi.private_.Private_Functions;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -30100,7 +30100,7 @@ public final class MongodbatlasFunctions {
      *             .projectId("<PROJECT-ID>")
      *             .build());
      * 
-     *         final var test = PrivateFunctions.EndpointRegionalMode(Map.of("projectId", testEndpointRegionalMode.get("projectId")));
+     *         final var test = Private_Functions.EndpointRegionalMode(Map.of("projectId", testEndpointRegionalMode.get("projectId")));
      * 
      *     }
      * }
@@ -30123,9 +30123,9 @@ public final class MongodbatlasFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.private.EndpointRegionalMode;
-     * import com.pulumi.private.EndpointRegionalModeArgs;
-     * import com.pulumi.private.PrivateFunctions;
+     * import com.pulumi.private_.EndpointRegionalMode;
+     * import com.pulumi.private_.EndpointRegionalModeArgs;
+     * import com.pulumi.private_.Private_Functions;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -30143,7 +30143,7 @@ public final class MongodbatlasFunctions {
      *             .projectId("<PROJECT-ID>")
      *             .build());
      * 
-     *         final var test = PrivateFunctions.EndpointRegionalMode(Map.of("projectId", testEndpointRegionalMode.get("projectId")));
+     *         final var test = Private_Functions.EndpointRegionalMode(Map.of("projectId", testEndpointRegionalMode.get("projectId")));
      * 
      *     }
      * }

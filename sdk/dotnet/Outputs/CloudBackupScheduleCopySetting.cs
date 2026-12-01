@@ -24,6 +24,7 @@ namespace Pulumi.Mongodbatlas.Outputs
         /// <summary>
         /// List that describes which types of snapshots to copy when `CopyPolicyItemsEnabled` is false or omitted. Values: `HOURLY`, `DAILY`, `WEEKLY`, `MONTHLY`, `YEARLY`, `ON_DEMAND`. Mutually exclusive with `CopyPolicyItems` and `LastNumberOfSnapshots` on the same entry. You can switch an entry from `Frequencies` to `CopyPolicyItems` or `LastNumberOfSnapshots` in one apply; the switch back is not possible because `CopyPolicyItemsEnabled` cannot be turned off once it is `True`. Use `CopyPolicyItems` or `LastNumberOfSnapshots` instead.
         /// </summary>
+        [Obsolete(@"This parameter is deprecated. Please transition to `CopyPolicyItems` or `LastNumberOfSnapshots`.")]
         public readonly ImmutableArray<string> Frequencies;
         /// <summary>
         /// Number of most recent snapshots to copy, from 1 to 500, when `CopyPolicyItemsEnabled` is true. Mutually exclusive with `Frequencies` and `CopyPolicyItems`.
@@ -60,7 +61,9 @@ namespace Pulumi.Mongodbatlas.Outputs
         {
             CloudProvider = cloudProvider;
             CopyPolicyItems = copyPolicyItems;
+#pragma warning disable CS0618
             Frequencies = frequencies;
+#pragma warning restore CS0618
             LastNumberOfSnapshots = lastNumberOfSnapshots;
             RegionName = regionName;
             ShouldCopyOplogs = shouldCopyOplogs;

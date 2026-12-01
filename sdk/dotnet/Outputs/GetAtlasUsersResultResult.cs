@@ -24,6 +24,7 @@ namespace Pulumi.Mongodbatlas.Outputs
         /// <summary>
         /// **(DEPRECATED)** Email address that belongs to the MongoDB Atlas user. This attribute is deprecated and will be removed in the next major release. Please transition to `data.mongodbatlas_organization.users.username`, `data.mongodbatlas_team.users.username` or `data.mongodbatlas_project.users.username` attributes. For more details, see Migration Guide: Migrate off deprecated `mongodbatlas.getAtlasUser` and `mongodbatlas.getAtlasUsers`."
         /// </summary>
+        [Obsolete(@"This attribute is deprecated and will be removed in the next major release. Please transition to `data.mongodbatlas_organization.users.username, data.mongodbatlas_team.users.username or data.mongodbatlas_project.users.username attributes`. For more details, see https://registry.terraform.io/providers/mongodb/mongodbatlas/latest/docs/guides/atlas-user-management.")]
         public readonly string EmailAddress;
         /// <summary>
         /// First or given name that belongs to the MongoDB Atlas user.
@@ -92,7 +93,9 @@ namespace Pulumi.Mongodbatlas.Outputs
         {
             Country = country;
             CreatedAt = createdAt;
+#pragma warning disable CS0618
             EmailAddress = emailAddress;
+#pragma warning restore CS0618
             FirstName = firstName;
             Id = id;
             LastAuth = lastAuth;
