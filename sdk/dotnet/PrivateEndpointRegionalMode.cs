@@ -18,6 +18,174 @@ namespace Pulumi.Mongodbatlas
     /// 
     /// &gt; **WARNING:** Your [connection strings](https://www.mongodb.com/docs/atlas/reference/faq/connection-changes/#std-label-connstring-privatelink) to existing multi-region and global sharded clusters change when you enable this setting. You must update your applications to use the new connection strings. This might cause downtime.
     /// 
+    /// ## Example AWS Global Cluster with multiple Private Endpoint
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Aws = Pulumi.Aws;
+    /// using Mongodbatlas = Pulumi.Mongodbatlas;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var test = new Mongodbatlas.PrivateEndpointRegionalMode("test", new()
+    ///     {
+    ///         ProjectId = atlasprojectid,
+    ///         Enabled = true,
+    ///     });
+    /// 
+    ///     var testWest = new Mongodbatlas.PrivateLinkEndpoint("test_west", new()
+    ///     {
+    ///         ProjectId = atlasprojectid,
+    ///         ProviderName = "AWS",
+    ///         Region = "US_WEST_1",
+    ///     });
+    /// 
+    ///     var testWestVpcEndpoint = new Aws.VpcEndpoint("test_west", new()
+    ///     {
+    ///         VpcId = "vpc-7fc0a543",
+    ///         ServiceName = testWest.EndpointServiceName,
+    ///         VpcEndpointType = "Interface",
+    ///         SubnetIds = new[]
+    ///         {
+    ///             "subnet-de0406d2",
+    ///         },
+    ///         SecurityGroupIds = new[]
+    ///         {
+    ///             "sg-3f238186",
+    ///         },
+    ///     });
+    /// 
+    ///     var testWestPrivateLinkEndpointService = new Mongodbatlas.PrivateLinkEndpointService("test_west", new()
+    ///     {
+    ///         ProjectId = testWest.ProjectId,
+    ///         PrivateLinkId = testWest.PrivateLinkId,
+    ///         EndpointServiceId = testWestVpcEndpoint.Id,
+    ///         ProviderName = "AWS",
+    ///     });
+    /// 
+    ///     var testEast = new Mongodbatlas.PrivateLinkEndpoint("test_east", new()
+    ///     {
+    ///         ProjectId = atlasprojectid,
+    ///         ProviderName = "AWS",
+    ///         Region = "US_EAST_1",
+    ///     });
+    /// 
+    ///     var testEastVpcEndpoint = new Aws.VpcEndpoint("test_east", new()
+    ///     {
+    ///         VpcId = "vpc-345a0cf7",
+    ///         ServiceName = testEast.EndpointServiceName,
+    ///         VpcEndpointType = "Interface",
+    ///         SubnetIds = new[]
+    ///         {
+    ///             "subnet-2d6040ed",
+    ///         },
+    ///         SecurityGroupIds = new[]
+    ///         {
+    ///             "sg-681832f3",
+    ///         },
+    ///     });
+    /// 
+    ///     var testEastPrivateLinkEndpointService = new Mongodbatlas.PrivateLinkEndpointService("test_east", new()
+    ///     {
+    ///         ProjectId = testEast.ProjectId,
+    ///         PrivateLinkId = testEast.PrivateLinkId,
+    ///         EndpointServiceId = testEastVpcEndpoint.Id,
+    ///         ProviderName = "AWS",
+    ///     });
+    /// 
+    ///     var clusterAtlas = new Mongodbatlas.AdvancedCluster("cluster_atlas", new()
+    ///     {
+    ///         ProjectId = atlasprojectid,
+    ///         Name = clusterName,
+    ///         ClusterType = "GEOSHARDED",
+    ///         BackupEnabled = true,
+    ///         ReplicationSpecs = new[]
+    ///         {
+    ///             new Mongodbatlas.Inputs.AdvancedClusterReplicationSpecArgs
+    ///             {
+    ///                 ZoneName = "Zone 1",
+    ///                 RegionConfigs = new[]
+    ///                 {
+    ///                     new Mongodbatlas.Inputs.AdvancedClusterReplicationSpecRegionConfigArgs
+    ///                     {
+    ///                         ElectableSpecs = new Mongodbatlas.Inputs.AdvancedClusterReplicationSpecRegionConfigElectableSpecsArgs
+    ///                         {
+    ///                             InstanceSize = "M30",
+    ///                             NodeCount = 3,
+    ///                         },
+    ///                         ProviderName = "AWS",
+    ///                         Priority = 7,
+    ///                         RegionName = atlasRegionEast,
+    ///                     },
+    ///                     new Mongodbatlas.Inputs.AdvancedClusterReplicationSpecRegionConfigArgs
+    ///                     {
+    ///                         ElectableSpecs = new Mongodbatlas.Inputs.AdvancedClusterReplicationSpecRegionConfigElectableSpecsArgs
+    ///                         {
+    ///                             InstanceSize = "M30",
+    ///                             NodeCount = 2,
+    ///                         },
+    ///                         ProviderName = "AWS",
+    ///                         Priority = 6,
+    ///                         RegionName = atlasRegionWest,
+    ///                     },
+    ///                 },
+    ///             },
+    ///             new Mongodbatlas.Inputs.AdvancedClusterReplicationSpecArgs
+    ///             {
+    ///                 ZoneName = "Zone 1",
+    ///                 RegionConfigs = new[]
+    ///                 {
+    ///                     new Mongodbatlas.Inputs.AdvancedClusterReplicationSpecRegionConfigArgs
+    ///                     {
+    ///                         ElectableSpecs = new Mongodbatlas.Inputs.AdvancedClusterReplicationSpecRegionConfigElectableSpecsArgs
+    ///                         {
+    ///                             InstanceSize = "M30",
+    ///                             NodeCount = 3,
+    ///                         },
+    ///                         ProviderName = "AWS",
+    ///                         Priority = 7,
+    ///                         RegionName = atlasRegionEast,
+    ///                     },
+    ///                     new Mongodbatlas.Inputs.AdvancedClusterReplicationSpecRegionConfigArgs
+    ///                     {
+    ///                         ElectableSpecs = new Mongodbatlas.Inputs.AdvancedClusterReplicationSpecRegionConfigElectableSpecsArgs
+    ///                         {
+    ///                             InstanceSize = "M30",
+    ///                             NodeCount = 2,
+    ///                         },
+    ///                         ProviderName = "AWS",
+    ///                         Priority = 6,
+    ///                         RegionName = atlasRegionWest,
+    ///                     },
+    ///                 },
+    ///             },
+    ///         },
+    ///     }, new CustomResourceOptions
+    ///     {
+    ///         DependsOn =
+    ///         {
+    ///             testWestPrivateLinkEndpointService,
+    ///             testEastPrivateLinkEndpointService,
+    ///             test,
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ### Further Examples
+    /// - AWS PrivateLink Geosharded Cluster
+    /// 
+    /// ## Additional Reference
+    /// 
+    /// In addition to the example shown above, keep in mind:
+    /// * `mongodbatlas_advanced_cluster.cluster_atlas.depends_on` - Make your cluster dependent on the project's `mongodbatlas.PrivateEndpointRegionalMode` as well as any relevant `mongodbatlas.PrivateLinkEndpointService` resources.  See an example.
+    /// * `mongodbatlas_advanced_cluster.cluster_atlas.connection_strings` will differ based on the value of `mongodbatlas_private_endpoint_regional_mode.test.enabled`.
+    /// * For more information on usage with GCP, see our Privatelink Endpoint Service documentation: Example with GCP
+    /// * For more information on usage with Azure, see our Privatelink Endpoint Service documentation: Examples with Azure
+    /// 
     /// ## Import
     /// 
     /// Private Endpoint Regional Mode can be imported using project id in format `{project_id}`, e.g.

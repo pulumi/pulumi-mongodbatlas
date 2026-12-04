@@ -23,6 +23,162 @@ import javax.annotation.Nullable;
  * 
  * &gt; **WARNING:** Your [connection strings](https://www.mongodb.com/docs/atlas/reference/faq/connection-changes/#std-label-connstring-privatelink) to existing multi-region and global sharded clusters change when you enable this setting. You must update your applications to use the new connection strings. This might cause downtime.
  * 
+ * ## Example AWS Global Cluster with multiple Private Endpoint
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.mongodbatlas.PrivateEndpointRegionalMode;
+ * import com.pulumi.mongodbatlas.PrivateEndpointRegionalModeArgs;
+ * import com.pulumi.mongodbatlas.PrivateLinkEndpoint;
+ * import com.pulumi.mongodbatlas.PrivateLinkEndpointArgs;
+ * import com.pulumi.aws.VpcEndpoint;
+ * import com.pulumi.aws.VpcEndpointArgs;
+ * import com.pulumi.mongodbatlas.PrivateLinkEndpointService;
+ * import com.pulumi.mongodbatlas.PrivateLinkEndpointServiceArgs;
+ * import com.pulumi.mongodbatlas.AdvancedCluster;
+ * import com.pulumi.mongodbatlas.AdvancedClusterArgs;
+ * import com.pulumi.mongodbatlas.inputs.AdvancedClusterReplicationSpecArgs;
+ * import com.pulumi.mongodbatlas.inputs.AdvancedClusterReplicationSpecRegionConfigArgs;
+ * import com.pulumi.mongodbatlas.inputs.AdvancedClusterReplicationSpecRegionConfigElectableSpecsArgs;
+ * import com.pulumi.resources.CustomResourceOptions;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         var test = new PrivateEndpointRegionalMode("test", PrivateEndpointRegionalModeArgs.builder()
+ *             .projectId(atlasprojectid)
+ *             .enabled(true)
+ *             .build());
+ * 
+ *         var testWest = new PrivateLinkEndpoint("testWest", PrivateLinkEndpointArgs.builder()
+ *             .projectId(atlasprojectid)
+ *             .providerName("AWS")
+ *             .region("US_WEST_1")
+ *             .build());
+ * 
+ *         var testWestVpcEndpoint = new VpcEndpoint("testWestVpcEndpoint", VpcEndpointArgs.builder()
+ *             .vpcId("vpc-7fc0a543")
+ *             .serviceName(testWest.endpointServiceName())
+ *             .vpcEndpointType("Interface")
+ *             .subnetIds(Arrays.asList("subnet-de0406d2"))
+ *             .securityGroupIds(Arrays.asList("sg-3f238186"))
+ *             .build());
+ * 
+ *         var testWestPrivateLinkEndpointService = new PrivateLinkEndpointService("testWestPrivateLinkEndpointService", PrivateLinkEndpointServiceArgs.builder()
+ *             .projectId(testWest.projectId())
+ *             .privateLinkId(testWest.privateLinkId())
+ *             .endpointServiceId(testWestVpcEndpoint.get("id"))
+ *             .providerName("AWS")
+ *             .build());
+ * 
+ *         var testEast = new PrivateLinkEndpoint("testEast", PrivateLinkEndpointArgs.builder()
+ *             .projectId(atlasprojectid)
+ *             .providerName("AWS")
+ *             .region("US_EAST_1")
+ *             .build());
+ * 
+ *         var testEastVpcEndpoint = new VpcEndpoint("testEastVpcEndpoint", VpcEndpointArgs.builder()
+ *             .vpcId("vpc-345a0cf7")
+ *             .serviceName(testEast.endpointServiceName())
+ *             .vpcEndpointType("Interface")
+ *             .subnetIds(Arrays.asList("subnet-2d6040ed"))
+ *             .securityGroupIds(Arrays.asList("sg-681832f3"))
+ *             .build());
+ * 
+ *         var testEastPrivateLinkEndpointService = new PrivateLinkEndpointService("testEastPrivateLinkEndpointService", PrivateLinkEndpointServiceArgs.builder()
+ *             .projectId(testEast.projectId())
+ *             .privateLinkId(testEast.privateLinkId())
+ *             .endpointServiceId(testEastVpcEndpoint.get("id"))
+ *             .providerName("AWS")
+ *             .build());
+ * 
+ *         var clusterAtlas = new AdvancedCluster("clusterAtlas", AdvancedClusterArgs.builder()
+ *             .projectId(atlasprojectid)
+ *             .name(clusterName)
+ *             .clusterType("GEOSHARDED")
+ *             .backupEnabled(true)
+ *             .replicationSpecs(            
+ *                 AdvancedClusterReplicationSpecArgs.builder()
+ *                     .zoneName("Zone 1")
+ *                     .regionConfigs(                    
+ *                         AdvancedClusterReplicationSpecRegionConfigArgs.builder()
+ *                             .electableSpecs(AdvancedClusterReplicationSpecRegionConfigElectableSpecsArgs.builder()
+ *                                 .instanceSize("M30")
+ *                                 .nodeCount(3)
+ *                                 .build())
+ *                             .providerName("AWS")
+ *                             .priority(7)
+ *                             .regionName(atlasRegionEast)
+ *                             .build(),
+ *                         AdvancedClusterReplicationSpecRegionConfigArgs.builder()
+ *                             .electableSpecs(AdvancedClusterReplicationSpecRegionConfigElectableSpecsArgs.builder()
+ *                                 .instanceSize("M30")
+ *                                 .nodeCount(2)
+ *                                 .build())
+ *                             .providerName("AWS")
+ *                             .priority(6)
+ *                             .regionName(atlasRegionWest)
+ *                             .build())
+ *                     .build(),
+ *                 AdvancedClusterReplicationSpecArgs.builder()
+ *                     .zoneName("Zone 1")
+ *                     .regionConfigs(                    
+ *                         AdvancedClusterReplicationSpecRegionConfigArgs.builder()
+ *                             .electableSpecs(AdvancedClusterReplicationSpecRegionConfigElectableSpecsArgs.builder()
+ *                                 .instanceSize("M30")
+ *                                 .nodeCount(3)
+ *                                 .build())
+ *                             .providerName("AWS")
+ *                             .priority(7)
+ *                             .regionName(atlasRegionEast)
+ *                             .build(),
+ *                         AdvancedClusterReplicationSpecRegionConfigArgs.builder()
+ *                             .electableSpecs(AdvancedClusterReplicationSpecRegionConfigElectableSpecsArgs.builder()
+ *                                 .instanceSize("M30")
+ *                                 .nodeCount(2)
+ *                                 .build())
+ *                             .providerName("AWS")
+ *                             .priority(6)
+ *                             .regionName(atlasRegionWest)
+ *                             .build())
+ *                     .build())
+ *             .build(), CustomResourceOptions.builder()
+ *                 .dependsOn(                
+ *                     testWestPrivateLinkEndpointService,
+ *                     testEastPrivateLinkEndpointService,
+ *                     test)
+ *                 .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
+ * ### Further Examples
+ * - AWS PrivateLink Geosharded Cluster
+ * 
+ * ## Additional Reference
+ * 
+ * In addition to the example shown above, keep in mind:
+ * * `mongodbatlas_advanced_cluster.cluster_atlas.depends_on` - Make your cluster dependent on the project&#39;s `mongodbatlas.PrivateEndpointRegionalMode` as well as any relevant `mongodbatlas.PrivateLinkEndpointService` resources.  See an example.
+ * * `mongodbatlas_advanced_cluster.cluster_atlas.connection_strings` will differ based on the value of `mongodbatlas_private_endpoint_regional_mode.test.enabled`.
+ * * For more information on usage with GCP, see our Privatelink Endpoint Service documentation: Example with GCP
+ * * For more information on usage with Azure, see our Privatelink Endpoint Service documentation: Examples with Azure
+ * 
  * ## Import
  * 
  * Private Endpoint Regional Mode can be imported using project id in format `{project_id}`, e.g.

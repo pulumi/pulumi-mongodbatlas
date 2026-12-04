@@ -13,12 +13,9 @@ namespace Pulumi.Mongodbatlas.Outputs
     [OutputType]
     public sealed class StreamConnectionDbRoleToExecute
     {
-        /// <summary>
-        /// The name of the role to use. Value can be  `atlasAdmin`, `readWriteAnyDatabase`, or `readAnyDatabase` if `Type` is set to `BUILT_IN`, or the name of a user-defined role if `Type` is set to `CUSTOM`.
-        /// </summary>
         public readonly string Role;
         /// <summary>
-        /// Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
+        /// Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `DataCatalog`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
         /// </summary>
         public readonly string Type;
 

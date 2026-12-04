@@ -8,11 +8,13 @@ import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.mongodbatlas.outputs.GetStreamConnectionAuthentication;
 import com.pulumi.mongodbatlas.outputs.GetStreamConnectionAws;
 import com.pulumi.mongodbatlas.outputs.GetStreamConnectionAzure;
+import com.pulumi.mongodbatlas.outputs.GetStreamConnectionDatabricks;
 import com.pulumi.mongodbatlas.outputs.GetStreamConnectionDbRoleToExecute;
 import com.pulumi.mongodbatlas.outputs.GetStreamConnectionGcp;
 import com.pulumi.mongodbatlas.outputs.GetStreamConnectionNetworking;
 import com.pulumi.mongodbatlas.outputs.GetStreamConnectionSchemaRegistryAuthentication;
 import com.pulumi.mongodbatlas.outputs.GetStreamConnectionSecurity;
+import com.pulumi.mongodbatlas.outputs.GetStreamConnectionSnowflake;
 import java.lang.String;
 import java.util.List;
 import java.util.Map;
@@ -23,7 +25,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetStreamConnectionResult {
     /**
-     * @return User credentials required to connect to a Kafka cluster. Includes the authentication type, as well as the parameters for that authentication mode. See authentication.
+     * @return Credentials of the Snowflake service user used to authenticate to the Snowflake Horizon catalog. See Snowflake Authentication.
      * 
      */
     private GetStreamConnectionAuthentication authentication;
@@ -43,6 +45,16 @@ public final class GetStreamConnectionResult {
      */
     private String bootstrapServers;
     /**
+     * @return Catalog system the connection points at. Values include `DATABRICKS_UNITY` or `SNOWFLAKE_HORIZON`. Cannot change after it&#39;s created.
+     * 
+     */
+    private String catalogProvider;
+    /**
+     * @return Base HTTPS URL of the catalog on the provider&#39;s domain.
+     * 
+     */
+    private String catalogUrl;
+    /**
      * @return Name of the cluster configured for this connection.
      * 
      */
@@ -53,13 +65,18 @@ public final class GetStreamConnectionResult {
      */
     private String clusterProjectId;
     /**
-     * @return A map of Kafka key-value pairs for optional configuration. This is a flat object, and keys can have &#39;.&#39; characters.
+     * @return Map of Kafka key-value pairs for optional configuration. This object is flat, and keys can have &#39;.&#39; characters.
      * 
      */
     private Map<String,String> config;
     private String connectionName;
     /**
-     * @return The name of a Built in or Custom DB Role to connect to an Atlas Cluster. See DBRoleToExecute.
+     * @return Databricks settings for the connection. Set only when `catalogProvider` is `DATABRICKS_UNITY`. See Databricks.
+     * 
+     */
+    private GetStreamConnectionDatabricks databricks;
+    /**
+     * @return Name of a built-in or custom DB Role to connect to a MongoDB Cloud Cluster. See DBRoleToExecute.
      * 
      */
     private GetStreamConnectionDbRoleToExecute dbRoleToExecute;
@@ -107,6 +124,11 @@ public final class GetStreamConnectionResult {
      */
     private GetStreamConnectionSecurity security;
     /**
+     * @return Snowflake settings for the connection. Set only when `catalogProvider` is `SNOWFLAKE_HORIZON`. See Snowflake.
+     * 
+     */
+    private GetStreamConnectionSnowflake snowflake;
+    /**
      * @return Authentication type discriminator. Specifies the authentication mechanism for Confluent Schema Registry. Valid values are `USER_INFO` or `SASL_INHERIT`.
      * * `USER_INFO` - Uses username and password authentication for Confluent Schema Registry.
      * * `SASL_INHERIT` - Inherits the authentication configuration from Kafka for the Confluent Schema Registry.
@@ -122,7 +144,7 @@ public final class GetStreamConnectionResult {
 
     private GetStreamConnectionResult() {}
     /**
-     * @return User credentials required to connect to a Kafka cluster. Includes the authentication type, as well as the parameters for that authentication mode. See authentication.
+     * @return Credentials of the Snowflake service user used to authenticate to the Snowflake Horizon catalog. See Snowflake Authentication.
      * 
      */
     public GetStreamConnectionAuthentication authentication() {
@@ -150,6 +172,20 @@ public final class GetStreamConnectionResult {
         return this.bootstrapServers;
     }
     /**
+     * @return Catalog system the connection points at. Values include `DATABRICKS_UNITY` or `SNOWFLAKE_HORIZON`. Cannot change after it&#39;s created.
+     * 
+     */
+    public String catalogProvider() {
+        return this.catalogProvider;
+    }
+    /**
+     * @return Base HTTPS URL of the catalog on the provider&#39;s domain.
+     * 
+     */
+    public String catalogUrl() {
+        return this.catalogUrl;
+    }
+    /**
      * @return Name of the cluster configured for this connection.
      * 
      */
@@ -164,7 +200,7 @@ public final class GetStreamConnectionResult {
         return this.clusterProjectId;
     }
     /**
-     * @return A map of Kafka key-value pairs for optional configuration. This is a flat object, and keys can have &#39;.&#39; characters.
+     * @return Map of Kafka key-value pairs for optional configuration. This object is flat, and keys can have &#39;.&#39; characters.
      * 
      */
     public Map<String,String> config() {
@@ -174,7 +210,14 @@ public final class GetStreamConnectionResult {
         return this.connectionName;
     }
     /**
-     * @return The name of a Built in or Custom DB Role to connect to an Atlas Cluster. See DBRoleToExecute.
+     * @return Databricks settings for the connection. Set only when `catalogProvider` is `DATABRICKS_UNITY`. See Databricks.
+     * 
+     */
+    public GetStreamConnectionDatabricks databricks() {
+        return this.databricks;
+    }
+    /**
+     * @return Name of a built-in or custom DB Role to connect to a MongoDB Cloud Cluster. See DBRoleToExecute.
      * 
      */
     public GetStreamConnectionDbRoleToExecute dbRoleToExecute() {
@@ -244,6 +287,13 @@ public final class GetStreamConnectionResult {
         return this.security;
     }
     /**
+     * @return Snowflake settings for the connection. Set only when `catalogProvider` is `SNOWFLAKE_HORIZON`. See Snowflake.
+     * 
+     */
+    public GetStreamConnectionSnowflake snowflake() {
+        return this.snowflake;
+    }
+    /**
      * @return Authentication type discriminator. Specifies the authentication mechanism for Confluent Schema Registry. Valid values are `USER_INFO` or `SASL_INHERIT`.
      * * `USER_INFO` - Uses username and password authentication for Confluent Schema Registry.
      * * `SASL_INHERIT` - Inherits the authentication configuration from Kafka for the Confluent Schema Registry.
@@ -276,10 +326,13 @@ public final class GetStreamConnectionResult {
         private GetStreamConnectionAws aws;
         private GetStreamConnectionAzure azure;
         private String bootstrapServers;
+        private String catalogProvider;
+        private String catalogUrl;
         private String clusterName;
         private String clusterProjectId;
         private Map<String,String> config;
         private String connectionName;
+        private GetStreamConnectionDatabricks databricks;
         private GetStreamConnectionDbRoleToExecute dbRoleToExecute;
         private GetStreamConnectionGcp gcp;
         private Map<String,String> headers;
@@ -291,6 +344,7 @@ public final class GetStreamConnectionResult {
         private String schemaRegistryProvider;
         private List<String> schemaRegistryUrls;
         private GetStreamConnectionSecurity security;
+        private GetStreamConnectionSnowflake snowflake;
         private String type;
         private String url;
         private @Nullable String workspaceName;
@@ -301,10 +355,13 @@ public final class GetStreamConnectionResult {
     	      this.aws = defaults.aws;
     	      this.azure = defaults.azure;
     	      this.bootstrapServers = defaults.bootstrapServers;
+    	      this.catalogProvider = defaults.catalogProvider;
+    	      this.catalogUrl = defaults.catalogUrl;
     	      this.clusterName = defaults.clusterName;
     	      this.clusterProjectId = defaults.clusterProjectId;
     	      this.config = defaults.config;
     	      this.connectionName = defaults.connectionName;
+    	      this.databricks = defaults.databricks;
     	      this.dbRoleToExecute = defaults.dbRoleToExecute;
     	      this.gcp = defaults.gcp;
     	      this.headers = defaults.headers;
@@ -316,6 +373,7 @@ public final class GetStreamConnectionResult {
     	      this.schemaRegistryProvider = defaults.schemaRegistryProvider;
     	      this.schemaRegistryUrls = defaults.schemaRegistryUrls;
     	      this.security = defaults.security;
+    	      this.snowflake = defaults.snowflake;
     	      this.type = defaults.type;
     	      this.url = defaults.url;
     	      this.workspaceName = defaults.workspaceName;
@@ -354,6 +412,22 @@ public final class GetStreamConnectionResult {
             return this;
         }
         @CustomType.Setter
+        public Builder catalogProvider(String catalogProvider) {
+            if (catalogProvider == null) {
+              throw new MissingRequiredPropertyException("GetStreamConnectionResult", "catalogProvider");
+            }
+            this.catalogProvider = catalogProvider;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder catalogUrl(String catalogUrl) {
+            if (catalogUrl == null) {
+              throw new MissingRequiredPropertyException("GetStreamConnectionResult", "catalogUrl");
+            }
+            this.catalogUrl = catalogUrl;
+            return this;
+        }
+        @CustomType.Setter
         public Builder clusterName(String clusterName) {
             if (clusterName == null) {
               throw new MissingRequiredPropertyException("GetStreamConnectionResult", "clusterName");
@@ -383,6 +457,14 @@ public final class GetStreamConnectionResult {
               throw new MissingRequiredPropertyException("GetStreamConnectionResult", "connectionName");
             }
             this.connectionName = connectionName;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder databricks(GetStreamConnectionDatabricks databricks) {
+            if (databricks == null) {
+              throw new MissingRequiredPropertyException("GetStreamConnectionResult", "databricks");
+            }
+            this.databricks = databricks;
             return this;
         }
         @CustomType.Setter
@@ -475,6 +557,14 @@ public final class GetStreamConnectionResult {
             return this;
         }
         @CustomType.Setter
+        public Builder snowflake(GetStreamConnectionSnowflake snowflake) {
+            if (snowflake == null) {
+              throw new MissingRequiredPropertyException("GetStreamConnectionResult", "snowflake");
+            }
+            this.snowflake = snowflake;
+            return this;
+        }
+        @CustomType.Setter
         public Builder type(String type) {
             if (type == null) {
               throw new MissingRequiredPropertyException("GetStreamConnectionResult", "type");
@@ -502,10 +592,13 @@ public final class GetStreamConnectionResult {
             _resultValue.aws = aws;
             _resultValue.azure = azure;
             _resultValue.bootstrapServers = bootstrapServers;
+            _resultValue.catalogProvider = catalogProvider;
+            _resultValue.catalogUrl = catalogUrl;
             _resultValue.clusterName = clusterName;
             _resultValue.clusterProjectId = clusterProjectId;
             _resultValue.config = config;
             _resultValue.connectionName = connectionName;
+            _resultValue.databricks = databricks;
             _resultValue.dbRoleToExecute = dbRoleToExecute;
             _resultValue.gcp = gcp;
             _resultValue.headers = headers;
@@ -517,6 +610,7 @@ public final class GetStreamConnectionResult {
             _resultValue.schemaRegistryProvider = schemaRegistryProvider;
             _resultValue.schemaRegistryUrls = schemaRegistryUrls;
             _resultValue.security = security;
+            _resultValue.snowflake = snowflake;
             _resultValue.type = type;
             _resultValue.url = url;
             _resultValue.workspaceName = workspaceName;

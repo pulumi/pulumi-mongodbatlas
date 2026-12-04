@@ -15933,8 +15933,8 @@ public final class MongodbatlasFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         var testDatabaseUser = new DatabaseUser("testDatabaseUser", DatabaseUserArgs.builder()
-     *             .username("test-acc-username")
-     *             .password("test-acc-password")
+     *             .username("<USERNAME>")
+     *             .password("<PASSWORD>")
      *             .projectId("<PROJECT-ID>")
      *             .databaseName("admin")
      *             .roles(            
@@ -15992,8 +15992,8 @@ public final class MongodbatlasFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         var testDatabaseUser = new DatabaseUser("testDatabaseUser", DatabaseUserArgs.builder()
-     *             .username("test-acc-username")
-     *             .password("test-acc-password")
+     *             .username("<USERNAME>")
+     *             .password("<PASSWORD>")
      *             .projectId("<PROJECT-ID>")
      *             .databaseName("admin")
      *             .roles(            
@@ -16051,8 +16051,8 @@ public final class MongodbatlasFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         var testDatabaseUser = new DatabaseUser("testDatabaseUser", DatabaseUserArgs.builder()
-     *             .username("test-acc-username")
-     *             .password("test-acc-password")
+     *             .username("<USERNAME>")
+     *             .password("<PASSWORD>")
      *             .projectId("<PROJECT-ID>")
      *             .databaseName("admin")
      *             .roles(            
@@ -16110,8 +16110,8 @@ public final class MongodbatlasFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         var testDatabaseUser = new DatabaseUser("testDatabaseUser", DatabaseUserArgs.builder()
-     *             .username("test-acc-username")
-     *             .password("test-acc-password")
+     *             .username("<USERNAME>")
+     *             .password("<PASSWORD>")
      *             .projectId("<PROJECT-ID>")
      *             .databaseName("admin")
      *             .roles(            
@@ -16169,8 +16169,8 @@ public final class MongodbatlasFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         var testDatabaseUser = new DatabaseUser("testDatabaseUser", DatabaseUserArgs.builder()
-     *             .username("test-acc-username")
-     *             .password("test-acc-password")
+     *             .username("<USERNAME>")
+     *             .password("<PASSWORD>")
      *             .projectId("<PROJECT-ID>")
      *             .databaseName("admin")
      *             .roles(            
@@ -16466,8 +16466,8 @@ public final class MongodbatlasFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         var testDatabaseUser = new DatabaseUser("testDatabaseUser", DatabaseUserArgs.builder()
-     *             .username("test-acc-username")
-     *             .password("test-acc-password")
+     *             .username("<USERNAME>")
+     *             .password("<PASSWORD>")
      *             .projectId("<PROJECT-ID>")
      *             .authDatabaseName("admin")
      *             .roles(            
@@ -16589,8 +16589,8 @@ public final class MongodbatlasFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         var testDatabaseUser = new DatabaseUser("testDatabaseUser", DatabaseUserArgs.builder()
-     *             .username("test-acc-username")
-     *             .password("test-acc-password")
+     *             .username("<USERNAME>")
+     *             .password("<PASSWORD>")
      *             .projectId("<PROJECT-ID>")
      *             .authDatabaseName("admin")
      *             .roles(            
@@ -16712,8 +16712,8 @@ public final class MongodbatlasFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         var testDatabaseUser = new DatabaseUser("testDatabaseUser", DatabaseUserArgs.builder()
-     *             .username("test-acc-username")
-     *             .password("test-acc-password")
+     *             .username("<USERNAME>")
+     *             .password("<PASSWORD>")
      *             .projectId("<PROJECT-ID>")
      *             .authDatabaseName("admin")
      *             .roles(            
@@ -16835,8 +16835,8 @@ public final class MongodbatlasFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         var testDatabaseUser = new DatabaseUser("testDatabaseUser", DatabaseUserArgs.builder()
-     *             .username("test-acc-username")
-     *             .password("test-acc-password")
+     *             .username("<USERNAME>")
+     *             .password("<PASSWORD>")
      *             .projectId("<PROJECT-ID>")
      *             .authDatabaseName("admin")
      *             .roles(            
@@ -16958,8 +16958,8 @@ public final class MongodbatlasFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         var testDatabaseUser = new DatabaseUser("testDatabaseUser", DatabaseUserArgs.builder()
-     *             .username("test-acc-username")
-     *             .password("test-acc-password")
+     *             .username("<USERNAME>")
+     *             .password("<PASSWORD>")
      *             .projectId("<PROJECT-ID>")
      *             .authDatabaseName("admin")
      *             .roles(            
@@ -17081,8 +17081,8 @@ public final class MongodbatlasFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         var testDatabaseUser = new DatabaseUser("testDatabaseUser", DatabaseUserArgs.builder()
-     *             .username("test-acc-username")
-     *             .password("test-acc-password")
+     *             .username("<USERNAME>")
+     *             .password("<PASSWORD>")
      *             .projectId("<PROJECT-ID>")
      *             .authDatabaseName("admin")
      *             .roles(            
@@ -17200,8 +17200,8 @@ public final class MongodbatlasFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         var testDatabaseUser = new DatabaseUser("testDatabaseUser", DatabaseUserArgs.builder()
-     *             .username("test-acc-username")
-     *             .password("test-acc-password")
+     *             .username("<USERNAME>")
+     *             .password("<PASSWORD>")
      *             .projectId("<PROJECT-ID>")
      *             .authDatabaseName("admin")
      *             .roles(            
@@ -17319,8 +17319,8 @@ public final class MongodbatlasFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         var testDatabaseUser = new DatabaseUser("testDatabaseUser", DatabaseUserArgs.builder()
-     *             .username("test-acc-username")
-     *             .password("test-acc-password")
+     *             .username("<USERNAME>")
+     *             .password("<PASSWORD>")
      *             .projectId("<PROJECT-ID>")
      *             .authDatabaseName("admin")
      *             .roles(            
@@ -17438,8 +17438,8 @@ public final class MongodbatlasFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         var testDatabaseUser = new DatabaseUser("testDatabaseUser", DatabaseUserArgs.builder()
-     *             .username("test-acc-username")
-     *             .password("test-acc-password")
+     *             .username("<USERNAME>")
+     *             .password("<PASSWORD>")
      *             .projectId("<PROJECT-ID>")
      *             .authDatabaseName("admin")
      *             .roles(            
@@ -17557,8 +17557,8 @@ public final class MongodbatlasFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         var testDatabaseUser = new DatabaseUser("testDatabaseUser", DatabaseUserArgs.builder()
-     *             .username("test-acc-username")
-     *             .password("test-acc-password")
+     *             .username("<USERNAME>")
+     *             .password("<PASSWORD>")
      *             .projectId("<PROJECT-ID>")
      *             .authDatabaseName("admin")
      *             .roles(            
@@ -20403,6 +20403,43 @@ public final class MongodbatlasFunctions {
      * }
      * </pre>
      * 
+     * ### Online Archive federated database instances
+     * 
+     * Atlas creates a backing federated database instance of type `ONLINE_ARCHIVE` for every online archive. Set `type` to list them and read their `hostnames`:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.mongodbatlas.MongodbatlasFunctions;
+     * import com.pulumi.mongodbatlas.inputs.GetFederatedDatabaseInstancesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var archive = MongodbatlasFunctions.getFederatedDatabaseInstances(GetFederatedDatabaseInstancesArgs.builder()
+     *             .projectId("PROJECT ID")
+     *             .type("ONLINE_ARCHIVE")
+     *             .build());
+     * 
+     *         ctx.export("archiveHostnames", archive.results().stream().map(element -> element.hostnames()).collect(toList()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
      */
     public static Output<GetFederatedDatabaseInstancesInvokeResult> getFederatedDatabaseInstances(GetFederatedDatabaseInstancesArgs args) {
         return getFederatedDatabaseInstances(args, InvokeOptions.Empty);
@@ -20443,6 +20480,43 @@ public final class MongodbatlasFunctions {
      *             .name("TENANT NAME OF THE FEDERATED DATABASE INSTANCE")
      *             .build());
      * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ### Online Archive federated database instances
+     * 
+     * Atlas creates a backing federated database instance of type `ONLINE_ARCHIVE` for every online archive. Set `type` to list them and read their `hostnames`:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.mongodbatlas.MongodbatlasFunctions;
+     * import com.pulumi.mongodbatlas.inputs.GetFederatedDatabaseInstancesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var archive = MongodbatlasFunctions.getFederatedDatabaseInstances(GetFederatedDatabaseInstancesArgs.builder()
+     *             .projectId("PROJECT ID")
+     *             .type("ONLINE_ARCHIVE")
+     *             .build());
+     * 
+     *         ctx.export("archiveHostnames", archive.results().stream().map(element -> element.hostnames()).collect(toList()));
      *     }
      * }
      * }
@@ -20493,6 +20567,43 @@ public final class MongodbatlasFunctions {
      * }
      * </pre>
      * 
+     * ### Online Archive federated database instances
+     * 
+     * Atlas creates a backing federated database instance of type `ONLINE_ARCHIVE` for every online archive. Set `type` to list them and read their `hostnames`:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.mongodbatlas.MongodbatlasFunctions;
+     * import com.pulumi.mongodbatlas.inputs.GetFederatedDatabaseInstancesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var archive = MongodbatlasFunctions.getFederatedDatabaseInstances(GetFederatedDatabaseInstancesArgs.builder()
+     *             .projectId("PROJECT ID")
+     *             .type("ONLINE_ARCHIVE")
+     *             .build());
+     * 
+     *         ctx.export("archiveHostnames", archive.results().stream().map(element -> element.hostnames()).collect(toList()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
      */
     public static Output<GetFederatedDatabaseInstancesInvokeResult> getFederatedDatabaseInstances(GetFederatedDatabaseInstancesArgs args, InvokeOptions options) {
         return Deployment.getInstance().invoke("mongodbatlas:index/getFederatedDatabaseInstances:getFederatedDatabaseInstances", TypeShape.of(GetFederatedDatabaseInstancesInvokeResult.class), args, Utilities.withVersion(options));
@@ -20538,6 +20649,43 @@ public final class MongodbatlasFunctions {
      * }
      * </pre>
      * 
+     * ### Online Archive federated database instances
+     * 
+     * Atlas creates a backing federated database instance of type `ONLINE_ARCHIVE` for every online archive. Set `type` to list them and read their `hostnames`:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.mongodbatlas.MongodbatlasFunctions;
+     * import com.pulumi.mongodbatlas.inputs.GetFederatedDatabaseInstancesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var archive = MongodbatlasFunctions.getFederatedDatabaseInstances(GetFederatedDatabaseInstancesArgs.builder()
+     *             .projectId("PROJECT ID")
+     *             .type("ONLINE_ARCHIVE")
+     *             .build());
+     * 
+     *         ctx.export("archiveHostnames", archive.results().stream().map(element -> element.hostnames()).collect(toList()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
      */
     public static Output<GetFederatedDatabaseInstancesInvokeResult> getFederatedDatabaseInstances(GetFederatedDatabaseInstancesArgs args, InvokeOutputOptions options) {
         return Deployment.getInstance().invoke("mongodbatlas:index/getFederatedDatabaseInstances:getFederatedDatabaseInstances", TypeShape.of(GetFederatedDatabaseInstancesInvokeResult.class), args, Utilities.withVersion(options));
@@ -20578,6 +20726,43 @@ public final class MongodbatlasFunctions {
      *             .name("TENANT NAME OF THE FEDERATED DATABASE INSTANCE")
      *             .build());
      * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ### Online Archive federated database instances
+     * 
+     * Atlas creates a backing federated database instance of type `ONLINE_ARCHIVE` for every online archive. Set `type` to list them and read their `hostnames`:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.mongodbatlas.MongodbatlasFunctions;
+     * import com.pulumi.mongodbatlas.inputs.GetFederatedDatabaseInstancesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var archive = MongodbatlasFunctions.getFederatedDatabaseInstances(GetFederatedDatabaseInstancesArgs.builder()
+     *             .projectId("PROJECT ID")
+     *             .type("ONLINE_ARCHIVE")
+     *             .build());
+     * 
+     *         ctx.export("archiveHostnames", archive.results().stream().map(element -> element.hostnames()).collect(toList()));
      *     }
      * }
      * }
@@ -29940,7 +30125,7 @@ public final class MongodbatlasFunctions {
         return Deployment.getInstance().invokeAsync("mongodbatlas:index/getOrganizations:getOrganizations", TypeShape.of(GetOrganizationsInvokeResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * `privateEndpointRegionalMode` describes a Private Endpoint Regional Mode. This represents a Private Endpoint Regional Mode Connection that wants to retrieve settings of an Atlas project.
+     * `mongodbatlas.PrivateEndpointRegionalMode` describes a Private Endpoint Regional Mode. This represents a Private Endpoint Regional Mode Connection that wants to retrieve settings of an Atlas project.
      * 
      * ## Example Usage
      * 
@@ -29951,9 +30136,10 @@ public final class MongodbatlasFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.private_.EndpointRegionalMode;
-     * import com.pulumi.private_.EndpointRegionalModeArgs;
-     * import com.pulumi.private_.Private_Functions;
+     * import com.pulumi.mongodbatlas.PrivateEndpointRegionalMode;
+     * import com.pulumi.mongodbatlas.PrivateEndpointRegionalModeArgs;
+     * import com.pulumi.mongodbatlas.MongodbatlasFunctions;
+     * import com.pulumi.mongodbatlas.inputs.GetPrivateEndpointRegionalModeArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -29967,11 +30153,14 @@ public final class MongodbatlasFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         var testEndpointRegionalMode = new EndpointRegionalMode("testEndpointRegionalMode", EndpointRegionalModeArgs.builder()
+     *         var testPrivateEndpointRegionalMode = new PrivateEndpointRegionalMode("testPrivateEndpointRegionalMode", PrivateEndpointRegionalModeArgs.builder()
      *             .projectId("<PROJECT-ID>")
+     *             .enabled(true)
      *             .build());
      * 
-     *         final var test = Private_Functions.EndpointRegionalMode(Map.of("projectId", testEndpointRegionalMode.get("projectId")));
+     *         final var test = MongodbatlasFunctions.getPrivateEndpointRegionalMode(GetPrivateEndpointRegionalModeArgs.builder()
+     *             .projectId(testPrivateEndpointRegionalMode.projectId())
+     *             .build());
      * 
      *     }
      * }
@@ -29983,7 +30172,7 @@ public final class MongodbatlasFunctions {
         return getPrivateEndpointRegionalMode(args, InvokeOptions.Empty);
     }
     /**
-     * `privateEndpointRegionalMode` describes a Private Endpoint Regional Mode. This represents a Private Endpoint Regional Mode Connection that wants to retrieve settings of an Atlas project.
+     * `mongodbatlas.PrivateEndpointRegionalMode` describes a Private Endpoint Regional Mode. This represents a Private Endpoint Regional Mode Connection that wants to retrieve settings of an Atlas project.
      * 
      * ## Example Usage
      * 
@@ -29994,9 +30183,10 @@ public final class MongodbatlasFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.private_.EndpointRegionalMode;
-     * import com.pulumi.private_.EndpointRegionalModeArgs;
-     * import com.pulumi.private_.Private_Functions;
+     * import com.pulumi.mongodbatlas.PrivateEndpointRegionalMode;
+     * import com.pulumi.mongodbatlas.PrivateEndpointRegionalModeArgs;
+     * import com.pulumi.mongodbatlas.MongodbatlasFunctions;
+     * import com.pulumi.mongodbatlas.inputs.GetPrivateEndpointRegionalModeArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -30010,11 +30200,14 @@ public final class MongodbatlasFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         var testEndpointRegionalMode = new EndpointRegionalMode("testEndpointRegionalMode", EndpointRegionalModeArgs.builder()
+     *         var testPrivateEndpointRegionalMode = new PrivateEndpointRegionalMode("testPrivateEndpointRegionalMode", PrivateEndpointRegionalModeArgs.builder()
      *             .projectId("<PROJECT-ID>")
+     *             .enabled(true)
      *             .build());
      * 
-     *         final var test = Private_Functions.EndpointRegionalMode(Map.of("projectId", testEndpointRegionalMode.get("projectId")));
+     *         final var test = MongodbatlasFunctions.getPrivateEndpointRegionalMode(GetPrivateEndpointRegionalModeArgs.builder()
+     *             .projectId(testPrivateEndpointRegionalMode.projectId())
+     *             .build());
      * 
      *     }
      * }
@@ -30026,7 +30219,7 @@ public final class MongodbatlasFunctions {
         return getPrivateEndpointRegionalModePlain(args, InvokeOptions.Empty);
     }
     /**
-     * `privateEndpointRegionalMode` describes a Private Endpoint Regional Mode. This represents a Private Endpoint Regional Mode Connection that wants to retrieve settings of an Atlas project.
+     * `mongodbatlas.PrivateEndpointRegionalMode` describes a Private Endpoint Regional Mode. This represents a Private Endpoint Regional Mode Connection that wants to retrieve settings of an Atlas project.
      * 
      * ## Example Usage
      * 
@@ -30037,9 +30230,10 @@ public final class MongodbatlasFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.private_.EndpointRegionalMode;
-     * import com.pulumi.private_.EndpointRegionalModeArgs;
-     * import com.pulumi.private_.Private_Functions;
+     * import com.pulumi.mongodbatlas.PrivateEndpointRegionalMode;
+     * import com.pulumi.mongodbatlas.PrivateEndpointRegionalModeArgs;
+     * import com.pulumi.mongodbatlas.MongodbatlasFunctions;
+     * import com.pulumi.mongodbatlas.inputs.GetPrivateEndpointRegionalModeArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -30053,11 +30247,14 @@ public final class MongodbatlasFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         var testEndpointRegionalMode = new EndpointRegionalMode("testEndpointRegionalMode", EndpointRegionalModeArgs.builder()
+     *         var testPrivateEndpointRegionalMode = new PrivateEndpointRegionalMode("testPrivateEndpointRegionalMode", PrivateEndpointRegionalModeArgs.builder()
      *             .projectId("<PROJECT-ID>")
+     *             .enabled(true)
      *             .build());
      * 
-     *         final var test = Private_Functions.EndpointRegionalMode(Map.of("projectId", testEndpointRegionalMode.get("projectId")));
+     *         final var test = MongodbatlasFunctions.getPrivateEndpointRegionalMode(GetPrivateEndpointRegionalModeArgs.builder()
+     *             .projectId(testPrivateEndpointRegionalMode.projectId())
+     *             .build());
      * 
      *     }
      * }
@@ -30069,7 +30266,7 @@ public final class MongodbatlasFunctions {
         return Deployment.getInstance().invoke("mongodbatlas:index/getPrivateEndpointRegionalMode:getPrivateEndpointRegionalMode", TypeShape.of(GetPrivateEndpointRegionalModeResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * `privateEndpointRegionalMode` describes a Private Endpoint Regional Mode. This represents a Private Endpoint Regional Mode Connection that wants to retrieve settings of an Atlas project.
+     * `mongodbatlas.PrivateEndpointRegionalMode` describes a Private Endpoint Regional Mode. This represents a Private Endpoint Regional Mode Connection that wants to retrieve settings of an Atlas project.
      * 
      * ## Example Usage
      * 
@@ -30080,9 +30277,10 @@ public final class MongodbatlasFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.private_.EndpointRegionalMode;
-     * import com.pulumi.private_.EndpointRegionalModeArgs;
-     * import com.pulumi.private_.Private_Functions;
+     * import com.pulumi.mongodbatlas.PrivateEndpointRegionalMode;
+     * import com.pulumi.mongodbatlas.PrivateEndpointRegionalModeArgs;
+     * import com.pulumi.mongodbatlas.MongodbatlasFunctions;
+     * import com.pulumi.mongodbatlas.inputs.GetPrivateEndpointRegionalModeArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -30096,11 +30294,14 @@ public final class MongodbatlasFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         var testEndpointRegionalMode = new EndpointRegionalMode("testEndpointRegionalMode", EndpointRegionalModeArgs.builder()
+     *         var testPrivateEndpointRegionalMode = new PrivateEndpointRegionalMode("testPrivateEndpointRegionalMode", PrivateEndpointRegionalModeArgs.builder()
      *             .projectId("<PROJECT-ID>")
+     *             .enabled(true)
      *             .build());
      * 
-     *         final var test = Private_Functions.EndpointRegionalMode(Map.of("projectId", testEndpointRegionalMode.get("projectId")));
+     *         final var test = MongodbatlasFunctions.getPrivateEndpointRegionalMode(GetPrivateEndpointRegionalModeArgs.builder()
+     *             .projectId(testPrivateEndpointRegionalMode.projectId())
+     *             .build());
      * 
      *     }
      * }
@@ -30112,7 +30313,7 @@ public final class MongodbatlasFunctions {
         return Deployment.getInstance().invoke("mongodbatlas:index/getPrivateEndpointRegionalMode:getPrivateEndpointRegionalMode", TypeShape.of(GetPrivateEndpointRegionalModeResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * `privateEndpointRegionalMode` describes a Private Endpoint Regional Mode. This represents a Private Endpoint Regional Mode Connection that wants to retrieve settings of an Atlas project.
+     * `mongodbatlas.PrivateEndpointRegionalMode` describes a Private Endpoint Regional Mode. This represents a Private Endpoint Regional Mode Connection that wants to retrieve settings of an Atlas project.
      * 
      * ## Example Usage
      * 
@@ -30123,9 +30324,10 @@ public final class MongodbatlasFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.private_.EndpointRegionalMode;
-     * import com.pulumi.private_.EndpointRegionalModeArgs;
-     * import com.pulumi.private_.Private_Functions;
+     * import com.pulumi.mongodbatlas.PrivateEndpointRegionalMode;
+     * import com.pulumi.mongodbatlas.PrivateEndpointRegionalModeArgs;
+     * import com.pulumi.mongodbatlas.MongodbatlasFunctions;
+     * import com.pulumi.mongodbatlas.inputs.GetPrivateEndpointRegionalModeArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -30139,11 +30341,14 @@ public final class MongodbatlasFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         var testEndpointRegionalMode = new EndpointRegionalMode("testEndpointRegionalMode", EndpointRegionalModeArgs.builder()
+     *         var testPrivateEndpointRegionalMode = new PrivateEndpointRegionalMode("testPrivateEndpointRegionalMode", PrivateEndpointRegionalModeArgs.builder()
      *             .projectId("<PROJECT-ID>")
+     *             .enabled(true)
      *             .build());
      * 
-     *         final var test = Private_Functions.EndpointRegionalMode(Map.of("projectId", testEndpointRegionalMode.get("projectId")));
+     *         final var test = MongodbatlasFunctions.getPrivateEndpointRegionalMode(GetPrivateEndpointRegionalModeArgs.builder()
+     *             .projectId(testPrivateEndpointRegionalMode.projectId())
+     *             .build());
      * 
      *     }
      * }

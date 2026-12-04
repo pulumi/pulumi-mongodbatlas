@@ -75,6 +75,35 @@ import * as utilities from "./utilities";
  * });
  * ```
  *
+ * ### Search index with automatically generated embeddings
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as mongodbatlas from "@pulumi/mongodbatlas";
+ *
+ * const test_auto_embed_search_index = new mongodbatlas.SearchIndex("test-auto-embed-search-index", {
+ *     projectId: "<PROJECT_ID>",
+ *     clusterName: "<CLUSTER_NAME>",
+ *     collectionName: "collection_test",
+ *     database: "database_test",
+ *     name: "test-auto-embed-search-index",
+ *     type: "search",
+ *     mappingsDynamic: false,
+ *     mappingsFields: `{
+ *       \\"description\\": {
+ *       \\"type\\": \\"autoEmbed\\",
+ *       \\"model\\": \\"voyage-4-lite\\",
+ *       \\"modality\\": \\"text\\"
+ * },
+ *       \\"property_type\\": {
+ *       \\"type\\": \\"string\\"
+ * }
+ * }
+ * `,
+ * });
+ * ```
+ *
+ * In a `search` index, the mapping key is the source field path: Atlas generates embeddings from the text in the `description` field using the specified Voyage AI model, and you can combine the `autoEmbed` field with lexical field mappings such as `string`. For supported models and requirements, see [Automated Embedding](https://www.mongodb.com/docs/vector-search/crud-embeddings/automated-embedding/).
+ *
  * ### Advanced search index (with custom analyzers)
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
@@ -174,15 +203,13 @@ import * as utilities from "./utilities";
  *
  * ## Import
  *
- * You can import search indexes using `projectId`, `clusterName`, and `indexId` in one of the following formats:
- *
- * 1. `projectId`/`clusterName`/`indexId` (recommended)
- * 2. `projectId`--`clusterName`--`indexId` (legacy)
+ * You can import search indexes using `projectId`, `clusterName`, and `indexId` in the format `{project_id}/{cluster_name}/{index_id}`.
  *
  * ```sh
- * terraform import mongodbatlas_search_index.test {project_id}/{cluster_name}/{index_id} # (1)
- * terraform import mongodbatlas_search_index.test {project_id}--{cluster_name}--{index_id} # (2)
+ * $ pulumi import mongodbatlas:index/searchIndex:SearchIndex test {project_id}/{cluster_name}/{index_id}
  * ```
+ *
+ * The legacy `{project_id}--{cluster_name}--{index_id}` format is still accepted but deprecated.
  */
 export class SearchIndex extends pulumi.CustomResource {
     /**

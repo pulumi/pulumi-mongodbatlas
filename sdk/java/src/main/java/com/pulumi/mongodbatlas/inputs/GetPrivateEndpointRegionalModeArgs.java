@@ -18,14 +18,14 @@ public final class GetPrivateEndpointRegionalModeArgs extends com.pulumi.resourc
     public static final GetPrivateEndpointRegionalModeArgs Empty = new GetPrivateEndpointRegionalModeArgs();
 
     /**
-     * Flag that indicates whether the regionalized private endpoitn setting is enabled for the project.
+     * Flag that indicates whether the regionalized private endpoint setting is enabled for the project.
      * 
      */
     @Import(name="enabled")
     private @Nullable Output<Boolean> enabled;
 
     /**
-     * @return Flag that indicates whether the regionalized private endpoitn setting is enabled for the project.
+     * @return Flag that indicates whether the regionalized private endpoint setting is enabled for the project.
      * 
      */
     public Optional<Output<Boolean>> enabled() {
@@ -73,7 +73,7 @@ public final class GetPrivateEndpointRegionalModeArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param enabled Flag that indicates whether the regionalized private endpoitn setting is enabled for the project.
+         * @param enabled Flag that indicates whether the regionalized private endpoint setting is enabled for the project.
          * 
          * @return builder
          * 
@@ -84,7 +84,7 @@ public final class GetPrivateEndpointRegionalModeArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param enabled Flag that indicates whether the regionalized private endpoitn setting is enabled for the project.
+         * @param enabled Flag that indicates whether the regionalized private endpoint setting is enabled for the project.
          * 
          * @return builder
          * 

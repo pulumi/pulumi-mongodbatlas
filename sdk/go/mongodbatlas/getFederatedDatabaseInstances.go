@@ -43,6 +43,34 @@ import (
 //	}
 //
 // ```
+//
+// ### Online Archive federated database instances
+//
+// Atlas creates a backing federated database instance of type `ONLINE_ARCHIVE` for every online archive. Set `type` to list them and read their `hostnames`:
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-mongodbatlas/sdk/v4/go/mongodbatlas"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+// func main() {
+// pulumi.Run(func(ctx *pulumi.Context) error {
+// archive, err := mongodbatlas.GetFederatedDatabaseInstances(ctx, &mongodbatlas.LookupFederatedDatabaseInstancesArgs{
+// ProjectId: "PROJECT ID",
+// Type: pulumi.StringRef("ONLINE_ARCHIVE"),
+// }, nil);
+// if err != nil {
+// return err
+// }
+// ctx.Export("archiveHostnames", pulumi.StringArrayArray(%!v(PANIC=Format method: fatal: A failure has occurred: unlowered splat expression @ example.pp:6,11-39)))
+// return nil
+// })
+// }
+// ```
 func LookupFederatedDatabaseInstances(ctx *pulumi.Context, args *LookupFederatedDatabaseInstancesArgs, opts ...pulumi.InvokeOption) (*LookupFederatedDatabaseInstancesResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv LookupFederatedDatabaseInstancesResult
@@ -57,6 +85,8 @@ func LookupFederatedDatabaseInstances(ctx *pulumi.Context, args *LookupFederated
 type LookupFederatedDatabaseInstancesArgs struct {
 	// The unique ID for the project to create a Federated Database Instance, also known as `groupId` in the official documentation.
 	ProjectId string `pulumi:"projectId"`
+	// Type of Federated Database Instances to return. Accepted values are `USER` and `ONLINE_ARCHIVE`. Defaults to `USER`.
+	Type *string `pulumi:"type"`
 }
 
 // A collection of values returned by getFederatedDatabaseInstances.
@@ -66,6 +96,7 @@ type LookupFederatedDatabaseInstancesResult struct {
 	ProjectId string `pulumi:"projectId"`
 	// Includes Federated Database instance for each item detailed in the results array section.
 	Results []GetFederatedDatabaseInstancesResult `pulumi:"results"`
+	Type    *string                               `pulumi:"type"`
 }
 
 func LookupFederatedDatabaseInstancesOutput(ctx *pulumi.Context, args LookupFederatedDatabaseInstancesOutputArgs, opts ...pulumi.InvokeOption) LookupFederatedDatabaseInstancesResultOutput {
@@ -77,6 +108,8 @@ func LookupFederatedDatabaseInstancesOutput(ctx *pulumi.Context, args LookupFede
 type LookupFederatedDatabaseInstancesOutputArgs struct {
 	// The unique ID for the project to create a Federated Database Instance, also known as `groupId` in the official documentation.
 	ProjectId pulumi.StringInput `pulumi:"projectId"`
+	// Type of Federated Database Instances to return. Accepted values are `USER` and `ONLINE_ARCHIVE`. Defaults to `USER`.
+	Type pulumi.StringPtrInput `pulumi:"type"`
 }
 
 func (LookupFederatedDatabaseInstancesOutputArgs) ElementType() reflect.Type {
@@ -110,6 +143,10 @@ func (o LookupFederatedDatabaseInstancesResultOutput) ProjectId() pulumi.StringO
 // Includes Federated Database instance for each item detailed in the results array section.
 func (o LookupFederatedDatabaseInstancesResultOutput) Results() GetFederatedDatabaseInstancesResultArrayOutput {
 	return o.ApplyT(func(v LookupFederatedDatabaseInstancesResult) []GetFederatedDatabaseInstancesResult { return v.Results }).(GetFederatedDatabaseInstancesResultArrayOutput)
+}
+
+func (o LookupFederatedDatabaseInstancesResultOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LookupFederatedDatabaseInstancesResult) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
 
 func init() {

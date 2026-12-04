@@ -99,6 +99,42 @@ namespace Pulumi.Mongodbatlas
     /// });
     /// ```
     /// 
+    /// ### Search index with automatically generated embeddings
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Mongodbatlas = Pulumi.Mongodbatlas;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var test_auto_embed_search_index = new Mongodbatlas.SearchIndex("test-auto-embed-search-index", new()
+    ///     {
+    ///         ProjectId = "&lt;PROJECT_ID&gt;",
+    ///         ClusterName = "&lt;CLUSTER_NAME&gt;",
+    ///         CollectionName = "collection_test",
+    ///         Database = "database_test",
+    ///         Name = "test-auto-embed-search-index",
+    ///         Type = "search",
+    ///         MappingsDynamic = false,
+    ///         MappingsFields = @"{
+    ///       \""description\"": {
+    ///       \""type\"": \""autoEmbed\"",
+    ///       \""model\"": \""voyage-4-lite\"",
+    ///       \""modality\"": \""text\""
+    /// },
+    ///       \""property_type\"": {
+    ///       \""type\"": \""string\""
+    /// }
+    /// }
+    /// ",
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// In a `Search` index, the mapping key is the source field path: Atlas generates embeddings from the text in the `Description` field using the specified Voyage AI model, and you can combine the `autoEmbed` field with lexical field mappings such as `String`. For supported models and requirements, see [Automated Embedding](https://www.mongodb.com/docs/vector-search/crud-embeddings/automated-embedding/).
+    /// 
     /// ### Advanced search index (with custom analyzers)
     /// ```csharp
     /// using System.Collections.Generic;
@@ -221,15 +257,13 @@ namespace Pulumi.Mongodbatlas
     /// 
     /// ## Import
     /// 
-    /// You can import search indexes using `ProjectId`, `ClusterName`, and `IndexId` in one of the following formats:
-    /// 
-    /// 1. `ProjectId`/`ClusterName`/`IndexId` (recommended)
-    /// 2. `ProjectId`--`ClusterName`--`IndexId` (legacy)
+    /// You can import search indexes using `ProjectId`, `ClusterName`, and `IndexId` in the format `{project_id}/{cluster_name}/{index_id}`.
     /// 
     /// ```sh
-    /// terraform import mongodbatlas_search_index.test {project_id}/{cluster_name}/{index_id} # (1)
-    /// terraform import mongodbatlas_search_index.test {project_id}--{cluster_name}--{index_id} # (2)
+    /// $ pulumi import mongodbatlas:index/searchIndex:SearchIndex test {project_id}/{cluster_name}/{index_id}
     /// ```
+    /// 
+    /// The legacy `{project_id}--{cluster_name}--{index_id}` format is still accepted but deprecated.
     /// </summary>
     [MongodbatlasResourceType("mongodbatlas:index/searchIndex:SearchIndex")]
     public partial class SearchIndex : global::Pulumi.CustomResource

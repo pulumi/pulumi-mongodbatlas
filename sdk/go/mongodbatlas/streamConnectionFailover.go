@@ -20,6 +20,8 @@ import (
 //
 // ### S
 //
+// ### Kafka with PLAIN authentication
+//
 // ```go
 // package main
 //
@@ -87,6 +89,100 @@ import (
 //				},
 //				Security: &mongodbatlas.StreamConnectionFailoverSecurityArgs{
 //					Protocol: pulumi.String("SASL_SSL"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ### Kafka with AWS MSK IAM authentication
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-mongodbatlas/sdk/v4/go/mongodbatlas"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			// Create a stream workspace with a failover region and an Amazon MSK connection that authenticates with `AWS_MSK_IAM` in both the default and failover regions.
+//			example, err := mongodbatlas.NewStreamWorkspace(ctx, "example", &mongodbatlas.StreamWorkspaceArgs{
+//				ProjectId:     pulumi.Any(projectId),
+//				WorkspaceName: pulumi.String("workspace-with-failover-iam"),
+//				DataProcessRegion: &mongodbatlas.StreamWorkspaceDataProcessRegionArgs{
+//					Region:        pulumi.String("VIRGINIA_USA"),
+//					CloudProvider: pulumi.String("AWS"),
+//				},
+//				FailoverRegions: mongodbatlas.StreamWorkspaceFailoverRegionArray{
+//					&mongodbatlas.StreamWorkspaceFailoverRegionArgs{
+//						Region:        pulumi.String("DUBLIN_IRL"),
+//						CloudProvider: pulumi.String("AWS"),
+//					},
+//				},
+//				StreamConfig: &mongodbatlas.StreamWorkspaceStreamConfigArgs{
+//					Tier: pulumi.String("SP10"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			// The primary (default-region) stream connection. The IAM role must already be registered
+//			// through Atlas Cloud Provider Access so that Atlas can assume it.
+//			exampleStreamConnection, err := mongodbatlas.NewStreamConnection(ctx, "example", &mongodbatlas.StreamConnectionArgs{
+//				ProjectId:        pulumi.Any(projectId),
+//				WorkspaceName:    example.WorkspaceName,
+//				ConnectionName:   pulumi.String("KafkaIAMConnection"),
+//				Type:             pulumi.String("Kafka"),
+//				BootstrapServers: pulumi.Any(bootstrapServers),
+//				Authentication: &mongodbatlas.StreamConnectionAuthenticationArgs{
+//					Mechanism: pulumi.String("AWS_MSK_IAM"),
+//					Aws: &mongodbatlas.StreamConnectionAuthenticationAwsArgs{
+//						RoleArn: pulumi.Any(kafkaIamRoleArn),
+//					},
+//				},
+//				Security: &mongodbatlas.StreamConnectionSecurityArgs{
+//					Protocol: pulumi.String("SASL_SSL"),
+//				},
+//				Networking: &mongodbatlas.StreamConnectionNetworkingArgs{
+//					Access: &mongodbatlas.StreamConnectionNetworkingAccessArgs{
+//						Type: pulumi.String("PUBLIC"),
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			// A failover connection shares the primary connection's name and authenticates to the MSK cluster
+//			// in the failover region with the same IAM role.
+//			_, err = mongodbatlas.NewStreamConnectionFailover(ctx, "example", &mongodbatlas.StreamConnectionFailoverArgs{
+//				ProjectId:        pulumi.Any(projectId),
+//				WorkspaceName:    example.WorkspaceName,
+//				ConnectionName:   exampleStreamConnection.ConnectionName,
+//				Region:           pulumi.String("DUBLIN_IRL"),
+//				Type:             pulumi.String("Kafka"),
+//				BootstrapServers: pulumi.Any(failoverBootstrapServers),
+//				Authentication: &mongodbatlas.StreamConnectionFailoverAuthenticationArgs{
+//					Mechanism: pulumi.String("AWS_MSK_IAM"),
+//					Aws: &mongodbatlas.StreamConnectionFailoverAuthenticationAwsArgs{
+//						RoleArn: pulumi.Any(kafkaIamRoleArn),
+//					},
+//				},
+//				Security: &mongodbatlas.StreamConnectionFailoverSecurityArgs{
+//					Protocol: pulumi.String("SASL_SSL"),
+//				},
+//				Networking: &mongodbatlas.StreamConnectionFailoverNetworkingArgs{
+//					Access: &mongodbatlas.StreamConnectionFailoverNetworkingAccessArgs{
+//						Type: pulumi.String("PUBLIC"),
+//					},
 //				},
 //			})
 //			if err != nil {

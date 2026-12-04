@@ -5,6 +5,7 @@ package com.pulumi.mongodbatlas.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import com.pulumi.mongodbatlas.inputs.StreamConnectionFailoverAuthenticationAwsArgs;
 import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
@@ -14,6 +15,21 @@ import javax.annotation.Nullable;
 public final class StreamConnectionFailoverAuthenticationArgs extends com.pulumi.resources.ResourceArgs {
 
     public static final StreamConnectionFailoverAuthenticationArgs Empty = new StreamConnectionFailoverAuthenticationArgs();
+
+    /**
+     * AWS configurations for AWS-based connection types.
+     * 
+     */
+    @Import(name="aws")
+    private @Nullable Output<StreamConnectionFailoverAuthenticationAwsArgs> aws;
+
+    /**
+     * @return AWS configurations for AWS-based connection types.
+     * 
+     */
+    public Optional<Output<StreamConnectionFailoverAuthenticationAwsArgs>> aws() {
+        return Optional.ofNullable(this.aws);
+    }
 
     /**
      * OIDC client identifier for authentication to the Kafka cluster.
@@ -46,14 +62,14 @@ public final class StreamConnectionFailoverAuthenticationArgs extends com.pulumi
     }
 
     /**
-     * Style of authentication. Can be one of PLAIN, SCRAM-256, SCRAM-512, or OAUTHBEARER.
+     * Method of authentication. Value can be `PLAIN`, `SCRAM-256`, `SCRAM-512`, `OAUTHBEARER`, or `AWS_MSK_IAM`.
      * 
      */
     @Import(name="mechanism")
     private @Nullable Output<String> mechanism;
 
     /**
-     * @return Style of authentication. Can be one of PLAIN, SCRAM-256, SCRAM-512, or OAUTHBEARER.
+     * @return Method of authentication. Value can be `PLAIN`, `SCRAM-256`, `SCRAM-512`, `OAUTHBEARER`, or `AWS_MSK_IAM`.
      * 
      */
     public Optional<Output<String>> mechanism() {
@@ -198,6 +214,7 @@ public final class StreamConnectionFailoverAuthenticationArgs extends com.pulumi
     private StreamConnectionFailoverAuthenticationArgs() {}
 
     private StreamConnectionFailoverAuthenticationArgs(StreamConnectionFailoverAuthenticationArgs $) {
+        this.aws = $.aws;
         this.clientId = $.clientId;
         this.clientSecret = $.clientSecret;
         this.mechanism = $.mechanism;
@@ -228,6 +245,27 @@ public final class StreamConnectionFailoverAuthenticationArgs extends com.pulumi
 
         public Builder(StreamConnectionFailoverAuthenticationArgs defaults) {
             $ = new StreamConnectionFailoverAuthenticationArgs(Objects.requireNonNull(defaults));
+        }
+
+        /**
+         * @param aws AWS configurations for AWS-based connection types.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder aws(@Nullable Output<StreamConnectionFailoverAuthenticationAwsArgs> aws) {
+            $.aws = aws;
+            return this;
+        }
+
+        /**
+         * @param aws AWS configurations for AWS-based connection types.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder aws(StreamConnectionFailoverAuthenticationAwsArgs aws) {
+            return aws(Output.of(aws));
         }
 
         /**
@@ -273,7 +311,7 @@ public final class StreamConnectionFailoverAuthenticationArgs extends com.pulumi
         }
 
         /**
-         * @param mechanism Style of authentication. Can be one of PLAIN, SCRAM-256, SCRAM-512, or OAUTHBEARER.
+         * @param mechanism Method of authentication. Value can be `PLAIN`, `SCRAM-256`, `SCRAM-512`, `OAUTHBEARER`, or `AWS_MSK_IAM`.
          * 
          * @return builder
          * 
@@ -284,7 +322,7 @@ public final class StreamConnectionFailoverAuthenticationArgs extends com.pulumi
         }
 
         /**
-         * @param mechanism Style of authentication. Can be one of PLAIN, SCRAM-256, SCRAM-512, or OAUTHBEARER.
+         * @param mechanism Method of authentication. Value can be `PLAIN`, `SCRAM-256`, `SCRAM-512`, `OAUTHBEARER`, or `AWS_MSK_IAM`.
          * 
          * @return builder
          * 

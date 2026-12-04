@@ -156,6 +156,58 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
+ * ### Search index with automatically generated embeddings
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.mongodbatlas.SearchIndex;
+ * import com.pulumi.mongodbatlas.SearchIndexArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App }{{@code
+ *     public static void main(String[] args) }{{@code
+ *         Pulumi.run(App::stack);
+ *     }}{@code
+ * 
+ *     public static void stack(Context ctx) }{{@code
+ *         var test_auto_embed_search_index = new SearchIndex("test-auto-embed-search-index", SearchIndexArgs.builder()
+ *             .projectId("<PROJECT_ID>")
+ *             .clusterName("<CLUSTER_NAME>")
+ *             .collectionName("collection_test")
+ *             .database("database_test")
+ *             .name("test-auto-embed-search-index")
+ *             .type("search")
+ *             .mappingsDynamic(false)
+ *             .mappingsFields("""
+ * }{{@code
+ *       }&#92;{@code "description}&#92;{@code ": }{{@code
+ *       }&#92;{@code "type}&#92;{@code ": }&#92;{@code "autoEmbed}&#92;{@code ",
+ *       }&#92;{@code "model}&#92;{@code ": }&#92;{@code "voyage-4-lite}&#92;{@code ",
+ *       }&#92;{@code "modality}&#92;{@code ": }&#92;{@code "text}&#92;{@code "
+ * }}{@code ,
+ *       }&#92;{@code "property_type}&#92;{@code ": }{{@code
+ *       }&#92;{@code "type}&#92;{@code ": }&#92;{@code "string}&#92;{@code "
+ * }}{@code
+ * }}{@code
+ *             """)
+ *             .build());
+ * 
+ *     }}{@code
+ * }}{@code
+ * }
+ * </pre>
+ * 
+ * In a `search` index, the mapping key is the source field path: Atlas generates embeddings from the text in the `description` field using the specified Voyage AI model, and you can combine the `autoEmbed` field with lexical field mappings such as `string`. For supported models and requirements, see [Automated Embedding](https://www.mongodb.com/docs/vector-search/crud-embeddings/automated-embedding/).
+ * 
  * ### Advanced search index (with custom analyzers)
  * <pre>
  * {@code
@@ -306,15 +358,13 @@ import javax.annotation.Nullable;
  * 
  * ## Import
  * 
- * You can import search indexes using `projectId`, `clusterName`, and `indexId` in one of the following formats:
- * 
- * 1. `projectId`/`clusterName`/`indexId` (recommended)
- * 2. `projectId`--`clusterName`--`indexId` (legacy)
+ * You can import search indexes using `projectId`, `clusterName`, and `indexId` in the format `{project_id}/{cluster_name}/{index_id}`.
  * 
  * ```sh
- * terraform import mongodbatlas_search_index.test {project_id}/{cluster_name}/{index_id} # (1)
- * terraform import mongodbatlas_search_index.test {project_id}--{cluster_name}--{index_id} # (2)
+ * $ pulumi import mongodbatlas:index/searchIndex:SearchIndex test {project_id}/{cluster_name}/{index_id}
  * ```
+ * 
+ * The legacy `{project_id}--{cluster_name}--{index_id}` format is still accepted but deprecated.
  * 
  */
 @ResourceType(type="mongodbatlas:index/searchIndex:SearchIndex")

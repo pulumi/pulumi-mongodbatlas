@@ -28,8 +28,8 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := mongodbatlas.NewDatabaseUser(ctx, "test", &mongodbatlas.DatabaseUserArgs{
-//				Username:     pulumi.String("test-acc-username"),
-//				Password:     pulumi.String("test-acc-password"),
+//				Username:     pulumi.String("<USERNAME>"),
+//				Password:     pulumi.String("<PASSWORD>"),
 //				ProjectId:    pulumi.String("<PROJECT-ID>"),
 //				DatabaseName: "admin",
 //				Roles: mongodbatlas.DatabaseUserRoleArray{

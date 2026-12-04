@@ -199,10 +199,9 @@ import javax.annotation.Nullable;
  * 
  * ## Import
  * 
- * You can import online archives using `projectId`, `clusterName`, and `archiveId` in one of the following formats:
+ * You can import online archives using `projectId`, `clusterName`, and `archiveId` in the format `{project_id}/{cluster_name}/{archive_id}`.
  * 
- * 1. `projectId`/`clusterName`/`archiveId` (recommended)
- * 2. `projectId`-`clusterName`-`archiveId` (legacy)
+ * The legacy `{project_id}-{cluster_name}-{archive_id}` format is still accepted but deprecated.
  * 
  * See [MongoDB Atlas API](https://www.mongodb.com/docs/atlas/reference/api/online-archive-create-one/) Documentation for more information.
  * 

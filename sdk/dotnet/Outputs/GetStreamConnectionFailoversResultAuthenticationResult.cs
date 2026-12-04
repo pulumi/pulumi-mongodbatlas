@@ -14,6 +14,10 @@ namespace Pulumi.Mongodbatlas.Outputs
     public sealed class GetStreamConnectionFailoversResultAuthenticationResult
     {
         /// <summary>
+        /// AWS configurations for AWS-based connection types.
+        /// </summary>
+        public readonly Outputs.GetStreamConnectionFailoversResultAuthenticationAwsResult Aws;
+        /// <summary>
         /// OIDC client identifier for authentication to the Kafka cluster.
         /// </summary>
         public readonly string ClientId;
@@ -22,7 +26,7 @@ namespace Pulumi.Mongodbatlas.Outputs
         /// </summary>
         public readonly string ClientSecret;
         /// <summary>
-        /// Style of authentication. Can be one of PLAIN, SCRAM-256, SCRAM-512, or OAUTHBEARER.
+        /// Method of authentication. Value can be `PLAIN`, `SCRAM-256`, `SCRAM-512`, `OAUTHBEARER`, or `AWS_MSK_IAM`.
         /// </summary>
         public readonly string Mechanism;
         /// <summary>
@@ -64,6 +68,8 @@ namespace Pulumi.Mongodbatlas.Outputs
 
         [OutputConstructor]
         private GetStreamConnectionFailoversResultAuthenticationResult(
+            Outputs.GetStreamConnectionFailoversResultAuthenticationAwsResult aws,
+
             string clientId,
 
             string clientSecret,
@@ -88,6 +94,7 @@ namespace Pulumi.Mongodbatlas.Outputs
 
             string username)
         {
+            Aws = aws;
             ClientId = clientId;
             ClientSecret = clientSecret;
             Mechanism = mechanism;

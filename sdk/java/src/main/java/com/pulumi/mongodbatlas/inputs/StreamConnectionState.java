@@ -8,11 +8,13 @@ import com.pulumi.core.annotations.Import;
 import com.pulumi.mongodbatlas.inputs.StreamConnectionAuthenticationArgs;
 import com.pulumi.mongodbatlas.inputs.StreamConnectionAwsArgs;
 import com.pulumi.mongodbatlas.inputs.StreamConnectionAzureArgs;
+import com.pulumi.mongodbatlas.inputs.StreamConnectionDatabricksArgs;
 import com.pulumi.mongodbatlas.inputs.StreamConnectionDbRoleToExecuteArgs;
 import com.pulumi.mongodbatlas.inputs.StreamConnectionGcpArgs;
 import com.pulumi.mongodbatlas.inputs.StreamConnectionNetworkingArgs;
 import com.pulumi.mongodbatlas.inputs.StreamConnectionSchemaRegistryAuthenticationArgs;
 import com.pulumi.mongodbatlas.inputs.StreamConnectionSecurityArgs;
+import com.pulumi.mongodbatlas.inputs.StreamConnectionSnowflakeArgs;
 import com.pulumi.mongodbatlas.inputs.StreamConnectionTimeoutsArgs;
 import java.lang.String;
 import java.util.List;
@@ -54,6 +56,20 @@ public final class StreamConnectionState extends com.pulumi.resources.ResourceAr
         return Optional.ofNullable(this.bootstrapServers);
     }
 
+    @Import(name="catalogProvider")
+    private @Nullable Output<String> catalogProvider;
+
+    public Optional<Output<String>> catalogProvider() {
+        return Optional.ofNullable(this.catalogProvider);
+    }
+
+    @Import(name="catalogUrl")
+    private @Nullable Output<String> catalogUrl;
+
+    public Optional<Output<String>> catalogUrl() {
+        return Optional.ofNullable(this.catalogUrl);
+    }
+
     @Import(name="clusterName")
     private @Nullable Output<String> clusterName;
 
@@ -88,6 +104,13 @@ public final class StreamConnectionState extends com.pulumi.resources.ResourceAr
      */
     public Optional<Output<String>> connectionName() {
         return Optional.ofNullable(this.connectionName);
+    }
+
+    @Import(name="databricks")
+    private @Nullable Output<StreamConnectionDatabricksArgs> databricks;
+
+    public Optional<Output<StreamConnectionDatabricksArgs>> databricks() {
+        return Optional.ofNullable(this.databricks);
     }
 
     @Import(name="dbRoleToExecute")
@@ -182,6 +205,13 @@ public final class StreamConnectionState extends com.pulumi.resources.ResourceAr
         return Optional.ofNullable(this.security);
     }
 
+    @Import(name="snowflake")
+    private @Nullable Output<StreamConnectionSnowflakeArgs> snowflake;
+
+    public Optional<Output<StreamConnectionSnowflakeArgs>> snowflake() {
+        return Optional.ofNullable(this.snowflake);
+    }
+
     @Import(name="timeouts")
     private @Nullable Output<StreamConnectionTimeoutsArgs> timeouts;
 
@@ -190,14 +220,14 @@ public final class StreamConnectionState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
+     * Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `DataCatalog`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
      * 
      */
     @Import(name="type")
     private @Nullable Output<String> type;
 
     /**
-     * @return Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
+     * @return Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `DataCatalog`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
      * 
      */
     public Optional<Output<String>> type() {
@@ -233,10 +263,13 @@ public final class StreamConnectionState extends com.pulumi.resources.ResourceAr
         this.aws = $.aws;
         this.azure = $.azure;
         this.bootstrapServers = $.bootstrapServers;
+        this.catalogProvider = $.catalogProvider;
+        this.catalogUrl = $.catalogUrl;
         this.clusterName = $.clusterName;
         this.clusterProjectId = $.clusterProjectId;
         this.config = $.config;
         this.connectionName = $.connectionName;
+        this.databricks = $.databricks;
         this.dbRoleToExecute = $.dbRoleToExecute;
         this.gcp = $.gcp;
         this.headers = $.headers;
@@ -247,6 +280,7 @@ public final class StreamConnectionState extends com.pulumi.resources.ResourceAr
         this.schemaRegistryProvider = $.schemaRegistryProvider;
         this.schemaRegistryUrls = $.schemaRegistryUrls;
         this.security = $.security;
+        this.snowflake = $.snowflake;
         this.timeouts = $.timeouts;
         this.type = $.type;
         this.url = $.url;
@@ -307,6 +341,24 @@ public final class StreamConnectionState extends com.pulumi.resources.ResourceAr
             return bootstrapServers(Output.of(bootstrapServers));
         }
 
+        public Builder catalogProvider(@Nullable Output<String> catalogProvider) {
+            $.catalogProvider = catalogProvider;
+            return this;
+        }
+
+        public Builder catalogProvider(String catalogProvider) {
+            return catalogProvider(Output.of(catalogProvider));
+        }
+
+        public Builder catalogUrl(@Nullable Output<String> catalogUrl) {
+            $.catalogUrl = catalogUrl;
+            return this;
+        }
+
+        public Builder catalogUrl(String catalogUrl) {
+            return catalogUrl(Output.of(catalogUrl));
+        }
+
         public Builder clusterName(@Nullable Output<String> clusterName) {
             $.clusterName = clusterName;
             return this;
@@ -353,6 +405,15 @@ public final class StreamConnectionState extends com.pulumi.resources.ResourceAr
          */
         public Builder connectionName(String connectionName) {
             return connectionName(Output.of(connectionName));
+        }
+
+        public Builder databricks(@Nullable Output<StreamConnectionDatabricksArgs> databricks) {
+            $.databricks = databricks;
+            return this;
+        }
+
+        public Builder databricks(StreamConnectionDatabricksArgs databricks) {
+            return databricks(Output.of(databricks));
         }
 
         public Builder dbRoleToExecute(@Nullable Output<StreamConnectionDbRoleToExecuteArgs> dbRoleToExecute) {
@@ -479,6 +540,15 @@ public final class StreamConnectionState extends com.pulumi.resources.ResourceAr
             return security(Output.of(security));
         }
 
+        public Builder snowflake(@Nullable Output<StreamConnectionSnowflakeArgs> snowflake) {
+            $.snowflake = snowflake;
+            return this;
+        }
+
+        public Builder snowflake(StreamConnectionSnowflakeArgs snowflake) {
+            return snowflake(Output.of(snowflake));
+        }
+
         public Builder timeouts(@Nullable Output<StreamConnectionTimeoutsArgs> timeouts) {
             $.timeouts = timeouts;
             return this;
@@ -489,7 +559,7 @@ public final class StreamConnectionState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param type Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
+         * @param type Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `DataCatalog`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
          * 
          * @return builder
          * 
@@ -500,7 +570,7 @@ public final class StreamConnectionState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param type Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
+         * @param type Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `DataCatalog`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
          * 
          * @return builder
          * 

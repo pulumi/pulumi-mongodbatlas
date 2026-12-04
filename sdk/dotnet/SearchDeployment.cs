@@ -94,7 +94,9 @@ namespace Pulumi.Mongodbatlas
     /// 
     /// ## Import
     /// 
-    /// Search node resource can be imported using the project ID and cluster name, in the format `PROJECT_ID-CLUSTER_NAME`, e.g.
+    /// Search node resource can be imported using the project ID and cluster name, in the format `{project_id}/{cluster_name}`, e.g.
+    /// 
+    /// The legacy `{project_id}-{cluster_name}` format is still accepted but deprecated.
     /// 
     /// After an import, a non-empty plan is expected if the configuration defines the `SkipWaitOnUpdate` attribute. However, the update will not have any effect on the search deployment since `SkipWaitOnUpdate` only relates to the update operations wait time.
     /// 

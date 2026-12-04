@@ -144,11 +144,13 @@ import javax.annotation.Nullable;
  * &gt; **IMPORTANT:**
  * An organization invitation can **not** be imported once it has been accepted.
  * 
- * Import a user&#39;s invitation to an organization by separating the `orgId` and the `username` with a hyphen:
+ * Import a user&#39;s invitation to an organization, e.g.
  * 
  * ```sh
- * $ pulumi import mongodbatlas:index/orgInvitation:OrgInvitation my_user 1112222b3bf99403840e8934-my_user{@literal @}mongodb.com
+ * $ pulumi import mongodbatlas:index/orgInvitation:OrgInvitation my_user 1112222b3bf99403840e8934/my_user{@literal @}mongodb.com
  * ```
+ * 
+ * The legacy `{org_id}-{username}` format is still accepted but deprecated.
  * 
  */
 @ResourceType(type="mongodbatlas:index/orgInvitation:OrgInvitation")

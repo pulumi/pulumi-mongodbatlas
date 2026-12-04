@@ -9,6 +9,8 @@ import com.pulumi.mongodbatlas.outputs.GetFederatedDatabaseInstancesResult;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
+import javax.annotation.Nullable;
 
 @CustomType
 public final class GetFederatedDatabaseInstancesInvokeResult {
@@ -23,6 +25,7 @@ public final class GetFederatedDatabaseInstancesInvokeResult {
      * 
      */
     private List<GetFederatedDatabaseInstancesResult> results;
+    private @Nullable String type;
 
     private GetFederatedDatabaseInstancesInvokeResult() {}
     /**
@@ -42,6 +45,9 @@ public final class GetFederatedDatabaseInstancesInvokeResult {
     public List<GetFederatedDatabaseInstancesResult> results() {
         return this.results;
     }
+    public Optional<String> type() {
+        return Optional.ofNullable(this.type);
+    }
 
     public static Builder builder() {
         return new Builder();
@@ -55,12 +61,14 @@ public final class GetFederatedDatabaseInstancesInvokeResult {
         private String id;
         private String projectId;
         private List<GetFederatedDatabaseInstancesResult> results;
+        private @Nullable String type;
         public Builder() {}
         public Builder(GetFederatedDatabaseInstancesInvokeResult defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.id = defaults.id;
     	      this.projectId = defaults.projectId;
     	      this.results = defaults.results;
+    	      this.type = defaults.type;
         }
 
         @CustomType.Setter
@@ -90,11 +98,18 @@ public final class GetFederatedDatabaseInstancesInvokeResult {
         public Builder results(GetFederatedDatabaseInstancesResult... results) {
             return results(List.of(results));
         }
+        @CustomType.Setter
+        public Builder type(@Nullable String type) {
+
+            this.type = type;
+            return this;
+        }
         public GetFederatedDatabaseInstancesInvokeResult build() {
             final var _resultValue = new GetFederatedDatabaseInstancesInvokeResult();
             _resultValue.id = id;
             _resultValue.projectId = projectId;
             _resultValue.results = results;
+            _resultValue.type = type;
             return _resultValue;
         }
     }

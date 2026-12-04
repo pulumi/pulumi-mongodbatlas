@@ -65,11 +65,13 @@ import * as utilities from "./utilities";
  *
  * ## Import
  *
- * Network Peering Containers can be imported using project ID and network peering container id, in the format `PROJECTID-CONTAINER-ID`, e.g.
+ * Network Peering Containers can be imported using project ID and network peering container id, in the format `{project_id}/{container_id}`, e.g.
  *
  * ```sh
- * $ pulumi import mongodbatlas:index/networkContainer:NetworkContainer my_container 1112222b3bf99403840e8934-5cbf563d87d9d67253be590a
+ * $ pulumi import mongodbatlas:index/networkContainer:NetworkContainer my_container 1112222b3bf99403840e8934/5cbf563d87d9d67253be590a
  * ```
+ *
+ * The legacy `{project_id}-{container_id}` format is still accepted but deprecated.
  *
  * See detailed information for arguments and attributes: [MongoDB API Network Peering Container](https://www.mongodb.com/docs/atlas/reference/api/vpc-create-container/)
  */

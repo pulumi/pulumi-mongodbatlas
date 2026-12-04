@@ -44,7 +44,13 @@ import * as utilities from "./utilities";
  *
  * ## Import
  *
- * You can import the Flex Cluster resource by using the Project ID and Flex Cluster name, in the format `PROJECT_ID-FLEX_CLUSTER_NAME`. For example:
+ * You can import the Flex Cluster resource by using the Project ID and Flex Cluster name, in the format `{project_id}/{cluster_name}`.
+ *
+ * ```sh
+ * $ pulumi import mongodbatlas:index/flexCluster:FlexCluster test 6117ac2fe2a3d04ed27a987v/yourFlexClusterName
+ * ```
+ *
+ * The legacy `{project_id}-{cluster_name}` format is still accepted but deprecated.
  *
  * For more information see: [MongoDB Atlas API - Flex Cluster](https://www.mongodb.com/docs/atlas/reference/api-resources-spec/#tag/Flex-Clusters/operation/createFlexcluster) Documentation.
  */

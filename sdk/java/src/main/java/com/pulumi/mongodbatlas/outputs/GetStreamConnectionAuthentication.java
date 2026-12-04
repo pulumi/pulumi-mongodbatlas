@@ -17,7 +17,7 @@ public final class GetStreamConnectionAuthentication {
      */
     private GetStreamConnectionAuthenticationAws aws;
     /**
-     * @return Public identifier for the Kafka client.
+     * @return OAuth client ID of the Databricks service principal.
      * 
      */
     private String clientId;
@@ -71,7 +71,7 @@ public final class GetStreamConnectionAuthentication {
         return this.aws;
     }
     /**
-     * @return Public identifier for the Kafka client.
+     * @return OAuth client ID of the Databricks service principal.
      * 
      */
     public String clientId() {

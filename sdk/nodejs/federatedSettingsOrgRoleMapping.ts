@@ -56,11 +56,13 @@ import * as utilities from "./utilities";
  *
  * ## Import
  *
- * FederatedSettingsOrgRoleMapping can be imported using federation_settings_id-org_id-role_mapping_id, e.g.
+ * FederatedSettingsOrgRoleMapping can be imported using federation settings ID, org ID, and role mapping ID, in the format `{federation_settings_id}/{org_id}/{role_mapping_id}`.
  *
  * ```sh
- * $ pulumi import mongodbatlas:index/federatedSettingsOrgRoleMapping:FederatedSettingsOrgRoleMapping org_group_role_mapping_import 6287a663c7f7f7f71c441c6c-627a96837f7f7f7e306f14-628ae97f7f7468ea3727
+ * $ pulumi import mongodbatlas:index/federatedSettingsOrgRoleMapping:FederatedSettingsOrgRoleMapping org_group_role_mapping_import 6287a663c7f7f7f71c441c6c/627a96837f7f7f7e306f14/628ae97f7f7468ea3727
  * ```
+ *
+ * The legacy `{federation_settings_id}-{org_id}-{role_mapping_id}` format is still accepted but deprecated.
  *
  * For more information see: [MongoDB Atlas API Reference.](https://www.mongodb.com/docs/atlas/reference/api/federation-configuration/)
  */

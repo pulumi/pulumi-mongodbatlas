@@ -1933,11 +1933,13 @@ class Cluster(pulumi.CustomResource):
 
         ## Import
 
-        Clusters can be imported using project ID and cluster name, in the format `PROJECTID-CLUSTERNAME`, e.g.
+        Clusters can be imported using project ID and cluster name, in the format `{project_id}/{cluster_name}`, e.g.
 
         ```sh
-        $ pulumi import mongodbatlas:index/cluster:Cluster my_cluster 1112222b3bf99403840e8934-Cluster0
+        $ pulumi import mongodbatlas:index/cluster:Cluster my_cluster 1112222b3bf99403840e8934/Cluster0
         ```
+
+        The legacy `{project_id}-{name}` format is still accepted but deprecated.
 
         See detailed information for arguments and attributes: [MongoDB API Clusters](https://www.mongodb.com/docs/atlas/reference/api/clusters-create-one/)
 
@@ -2288,11 +2290,13 @@ class Cluster(pulumi.CustomResource):
 
         ## Import
 
-        Clusters can be imported using project ID and cluster name, in the format `PROJECTID-CLUSTERNAME`, e.g.
+        Clusters can be imported using project ID and cluster name, in the format `{project_id}/{cluster_name}`, e.g.
 
         ```sh
-        $ pulumi import mongodbatlas:index/cluster:Cluster my_cluster 1112222b3bf99403840e8934-Cluster0
+        $ pulumi import mongodbatlas:index/cluster:Cluster my_cluster 1112222b3bf99403840e8934/Cluster0
         ```
+
+        The legacy `{project_id}-{name}` format is still accepted but deprecated.
 
         See detailed information for arguments and attributes: [MongoDB API Clusters](https://www.mongodb.com/docs/atlas/reference/api/clusters-create-one/)
 

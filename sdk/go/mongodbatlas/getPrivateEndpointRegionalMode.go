@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// `privateEndpointRegionalMode` describes a Private Endpoint Regional Mode. This represents a Private Endpoint Regional Mode Connection that wants to retrieve settings of an Atlas project.
+// `PrivateEndpointRegionalMode` describes a Private Endpoint Regional Mode. This represents a Private Endpoint Regional Mode Connection that wants to retrieve settings of an Atlas project.
 //
 // ## Example Usage
 //
@@ -20,25 +20,23 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-private/sdk/go/private"
+//	"github.com/pulumi/pulumi-mongodbatlas/sdk/v4/go/mongodbatlas"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			testEndpointRegionalMode, err := private.NewEndpointRegionalMode(ctx, "test", &private.EndpointRegionalModeArgs{
-//				ProjectId: "<PROJECT-ID>",
+//			testPrivateEndpointRegionalMode, err := mongodbatlas.NewPrivateEndpointRegionalMode(ctx, "test", &mongodbatlas.PrivateEndpointRegionalModeArgs{
+//				ProjectId: pulumi.String("<PROJECT-ID>"),
+//				Enabled:   pulumi.Bool(true),
 //			})
 //			if err != nil {
 //				return err
 //			}
-//			_, err = private.EndpointRegionalMode(ctx, map[string]interface{}{
-//				"projectId": testEndpointRegionalMode.ProjectId,
+//			_ = mongodbatlas.GetPrivateEndpointRegionalModeOutput(ctx, mongodbatlas.GetPrivateEndpointRegionalModeOutputArgs{
+//				ProjectId: testPrivateEndpointRegionalMode.ProjectId,
 //			}, nil)
-//			if err != nil {
-//				return err
-//			}
 //			return nil
 //		})
 //	}
@@ -56,7 +54,7 @@ func LookupPrivateEndpointRegionalMode(ctx *pulumi.Context, args *LookupPrivateE
 
 // A collection of arguments for invoking getPrivateEndpointRegionalMode.
 type LookupPrivateEndpointRegionalModeArgs struct {
-	// Flag that indicates whether the regionalized private endpoitn setting is enabled for the project.
+	// Flag that indicates whether the regionalized private endpoint setting is enabled for the project.
 	Enabled *bool `pulumi:"enabled"`
 	// Unique identifier for the project, also known as `groupId` in the official documentation.
 	ProjectId string `pulumi:"projectId"`
@@ -77,7 +75,7 @@ func LookupPrivateEndpointRegionalModeOutput(ctx *pulumi.Context, args LookupPri
 
 // A collection of arguments for invoking getPrivateEndpointRegionalMode.
 type LookupPrivateEndpointRegionalModeOutputArgs struct {
-	// Flag that indicates whether the regionalized private endpoitn setting is enabled for the project.
+	// Flag that indicates whether the regionalized private endpoint setting is enabled for the project.
 	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
 	// Unique identifier for the project, also known as `groupId` in the official documentation.
 	ProjectId pulumi.StringInput `pulumi:"projectId"`

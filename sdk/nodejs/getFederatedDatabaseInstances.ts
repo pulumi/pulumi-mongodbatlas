@@ -24,11 +24,27 @@ import * as utilities from "./utilities";
  *     name: "TENANT NAME OF THE FEDERATED DATABASE INSTANCE",
  * });
  * ```
+ *
+ * ### Online Archive federated database instances
+ *
+ * Atlas creates a backing federated database instance of type `ONLINE_ARCHIVE` for every online archive. Set `type` to list them and read their `hostnames`:
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as mongodbatlas from "@pulumi/mongodbatlas";
+ *
+ * const archive = mongodbatlas.getFederatedDatabaseInstances({
+ *     projectId: "PROJECT ID",
+ *     type: "ONLINE_ARCHIVE",
+ * });
+ * export const archiveHostnames = archive.then(archive => archive.results.map(__item => __item.hostnames));
+ * ```
  */
 export function getFederatedDatabaseInstances(args: GetFederatedDatabaseInstancesArgs, opts?: pulumi.InvokeOptions): Promise<GetFederatedDatabaseInstancesResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("mongodbatlas:index/getFederatedDatabaseInstances:getFederatedDatabaseInstances", {
         "projectId": args.projectId,
+        "type": args.type,
     }, opts);
 }
 
@@ -40,6 +56,10 @@ export interface GetFederatedDatabaseInstancesArgs {
      * The unique ID for the project to create a Federated Database Instance, also known as `groupId` in the official documentation.
      */
     projectId: string;
+    /**
+     * Type of Federated Database Instances to return. Accepted values are `USER` and `ONLINE_ARCHIVE`. Defaults to `USER`.
+     */
+    type?: string;
 }
 
 /**
@@ -55,6 +75,7 @@ export interface GetFederatedDatabaseInstancesResult {
      * Includes Federated Database instance for each item detailed in the results array section.
      */
     readonly results: outputs.GetFederatedDatabaseInstancesResult[];
+    readonly type?: string;
 }
 /**
  * `mongodbatlas.getFederatedDatabaseInstances` provides a Federated Database Instance data source.
@@ -74,11 +95,27 @@ export interface GetFederatedDatabaseInstancesResult {
  *     name: "TENANT NAME OF THE FEDERATED DATABASE INSTANCE",
  * });
  * ```
+ *
+ * ### Online Archive federated database instances
+ *
+ * Atlas creates a backing federated database instance of type `ONLINE_ARCHIVE` for every online archive. Set `type` to list them and read their `hostnames`:
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as mongodbatlas from "@pulumi/mongodbatlas";
+ *
+ * const archive = mongodbatlas.getFederatedDatabaseInstances({
+ *     projectId: "PROJECT ID",
+ *     type: "ONLINE_ARCHIVE",
+ * });
+ * export const archiveHostnames = archive.then(archive => archive.results.map(__item => __item.hostnames));
+ * ```
  */
 export function getFederatedDatabaseInstancesOutput(args: GetFederatedDatabaseInstancesOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetFederatedDatabaseInstancesResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("mongodbatlas:index/getFederatedDatabaseInstances:getFederatedDatabaseInstances", {
         "projectId": args.projectId,
+        "type": args.type,
     }, opts);
 }
 
@@ -90,4 +127,8 @@ export interface GetFederatedDatabaseInstancesOutputArgs {
      * The unique ID for the project to create a Federated Database Instance, also known as `groupId` in the official documentation.
      */
     projectId: pulumi.Input<string>;
+    /**
+     * Type of Federated Database Instances to return. Accepted values are `USER` and `ONLINE_ARCHIVE`. Defaults to `USER`.
+     */
+    type?: pulumi.Input<string | undefined>;
 }

@@ -71,20 +71,22 @@ def get_private_endpoint_regional_mode(enabled: Optional[_builtins.bool] = None,
                                        project_id: Optional[_builtins.str] = None,
                                        opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetPrivateEndpointRegionalModeResult:
     """
-    `private_endpoint_regional_mode` describes a Private Endpoint Regional Mode. This represents a Private Endpoint Regional Mode Connection that wants to retrieve settings of an Atlas project.
+    `PrivateEndpointRegionalMode` describes a Private Endpoint Regional Mode. This represents a Private Endpoint Regional Mode Connection that wants to retrieve settings of an Atlas project.
 
     ## Example Usage
 
     ```python
     import pulumi
-    import pulumi_private as private
+    import pulumi_mongodbatlas as mongodbatlas
 
-    test_endpoint_regional_mode = private.EndpointRegionalMode("test", project_id=<PROJECT-ID>)
-    test = private.endpoint_regional_mode(project_id=test_endpoint_regional_mode["projectId"])
+    test_private_endpoint_regional_mode = mongodbatlas.PrivateEndpointRegionalMode("test",
+        project_id="<PROJECT-ID>",
+        enabled=True)
+    test = mongodbatlas.get_private_endpoint_regional_mode_output(project_id=test_private_endpoint_regional_mode.project_id)
     ```
 
 
-    :param _builtins.bool enabled: Flag that indicates whether the regionalized private endpoitn setting is enabled for the project.
+    :param _builtins.bool enabled: Flag that indicates whether the regionalized private endpoint setting is enabled for the project.
     :param _builtins.str project_id: Unique identifier for the project, also known as `groupId` in the official documentation.
     """
     __args__ = dict()
@@ -101,20 +103,22 @@ def get_private_endpoint_regional_mode_output(enabled: pulumi.Input[Optional[Opt
                                               project_id: pulumi.Input[Optional[_builtins.str]] = None,
                                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPrivateEndpointRegionalModeResult]:
     """
-    `private_endpoint_regional_mode` describes a Private Endpoint Regional Mode. This represents a Private Endpoint Regional Mode Connection that wants to retrieve settings of an Atlas project.
+    `PrivateEndpointRegionalMode` describes a Private Endpoint Regional Mode. This represents a Private Endpoint Regional Mode Connection that wants to retrieve settings of an Atlas project.
 
     ## Example Usage
 
     ```python
     import pulumi
-    import pulumi_private as private
+    import pulumi_mongodbatlas as mongodbatlas
 
-    test_endpoint_regional_mode = private.EndpointRegionalMode("test", project_id=<PROJECT-ID>)
-    test = private.endpoint_regional_mode(project_id=test_endpoint_regional_mode["projectId"])
+    test_private_endpoint_regional_mode = mongodbatlas.PrivateEndpointRegionalMode("test",
+        project_id="<PROJECT-ID>",
+        enabled=True)
+    test = mongodbatlas.get_private_endpoint_regional_mode_output(project_id=test_private_endpoint_regional_mode.project_id)
     ```
 
 
-    :param _builtins.bool enabled: Flag that indicates whether the regionalized private endpoitn setting is enabled for the project.
+    :param _builtins.bool enabled: Flag that indicates whether the regionalized private endpoint setting is enabled for the project.
     :param _builtins.str project_id: Unique identifier for the project, also known as `groupId` in the official documentation.
     """
     __args__ = dict()

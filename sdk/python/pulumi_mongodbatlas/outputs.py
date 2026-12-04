@@ -162,8 +162,11 @@ __all__ = [
     'StreamConnectionAuthenticationAws',
     'StreamConnectionAws',
     'StreamConnectionAzure',
+    'StreamConnectionDatabricks',
+    'StreamConnectionDatabricksAuthentication',
     'StreamConnectionDbRoleToExecute',
     'StreamConnectionFailoverAuthentication',
+    'StreamConnectionFailoverAuthenticationAws',
     'StreamConnectionFailoverDbRoleToExecute',
     'StreamConnectionFailoverNetworking',
     'StreamConnectionFailoverNetworkingAccess',
@@ -174,6 +177,8 @@ __all__ = [
     'StreamConnectionNetworkingAccess',
     'StreamConnectionSchemaRegistryAuthentication',
     'StreamConnectionSecurity',
+    'StreamConnectionSnowflake',
+    'StreamConnectionSnowflakeAuthentication',
     'StreamConnectionTimeouts',
     'StreamInstanceDataProcessRegion',
     'StreamInstanceStreamConfig',
@@ -508,14 +513,18 @@ __all__ = [
     'GetStreamConnectionAuthenticationAwsResult',
     'GetStreamConnectionAwsResult',
     'GetStreamConnectionAzureResult',
+    'GetStreamConnectionDatabricksResult',
+    'GetStreamConnectionDatabricksAuthenticationResult',
     'GetStreamConnectionDbRoleToExecuteResult',
     'GetStreamConnectionFailoverAuthenticationResult',
+    'GetStreamConnectionFailoverAuthenticationAwsResult',
     'GetStreamConnectionFailoverDbRoleToExecuteResult',
     'GetStreamConnectionFailoverNetworkingResult',
     'GetStreamConnectionFailoverNetworkingAccessResult',
     'GetStreamConnectionFailoverSecurityResult',
     'GetStreamConnectionFailoversResultResult',
     'GetStreamConnectionFailoversResultAuthenticationResult',
+    'GetStreamConnectionFailoversResultAuthenticationAwsResult',
     'GetStreamConnectionFailoversResultDbRoleToExecuteResult',
     'GetStreamConnectionFailoversResultNetworkingResult',
     'GetStreamConnectionFailoversResultNetworkingAccessResult',
@@ -525,17 +534,23 @@ __all__ = [
     'GetStreamConnectionNetworkingAccessResult',
     'GetStreamConnectionSchemaRegistryAuthenticationResult',
     'GetStreamConnectionSecurityResult',
+    'GetStreamConnectionSnowflakeResult',
+    'GetStreamConnectionSnowflakeAuthenticationResult',
     'GetStreamConnectionsResultResult',
     'GetStreamConnectionsResultAuthenticationResult',
     'GetStreamConnectionsResultAuthenticationAwsResult',
     'GetStreamConnectionsResultAwsResult',
     'GetStreamConnectionsResultAzureResult',
+    'GetStreamConnectionsResultDatabricksResult',
+    'GetStreamConnectionsResultDatabricksAuthenticationResult',
     'GetStreamConnectionsResultDbRoleToExecuteResult',
     'GetStreamConnectionsResultGcpResult',
     'GetStreamConnectionsResultNetworkingResult',
     'GetStreamConnectionsResultNetworkingAccessResult',
     'GetStreamConnectionsResultSchemaRegistryAuthenticationResult',
     'GetStreamConnectionsResultSecurityResult',
+    'GetStreamConnectionsResultSnowflakeResult',
+    'GetStreamConnectionsResultSnowflakeAuthenticationResult',
     'GetStreamInstanceDataProcessRegionResult',
     'GetStreamInstanceStreamConfigResult',
     'GetStreamInstancesResultResult',
@@ -10513,13 +10528,99 @@ class StreamConnectionAzure(dict):
 
 
 @pulumi.output_type
+class StreamConnectionDatabricks(dict):
+    def __init__(__self__, *,
+                 authentication: 'outputs.StreamConnectionDatabricksAuthentication'):
+        """
+        :param 'StreamConnectionDatabricksAuthenticationArgs' authentication: Credentials of the Databricks service principal used to authenticate to the Databricks Unity Catalog. See Databricks Authentication.
+        """
+        pulumi.set(__self__, "authentication", authentication)
+
+    @_builtins.property
+    @pulumi.getter
+    def authentication(self) -> 'outputs.StreamConnectionDatabricksAuthentication':
+        """
+        Credentials of the Databricks service principal used to authenticate to the Databricks Unity Catalog. See Databricks Authentication.
+        """
+        return pulumi.get(self, "authentication")
+
+
+@pulumi.output_type
+class StreamConnectionDatabricksAuthentication(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "clientId":
+            suggest = "client_id"
+        elif key == "clientSecretWo":
+            suggest = "client_secret_wo"
+        elif key == "clientSecretWoVersion":
+            suggest = "client_secret_wo_version"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in StreamConnectionDatabricksAuthentication. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        StreamConnectionDatabricksAuthentication.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        StreamConnectionDatabricksAuthentication.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 client_id: _builtins.str,
+                 client_secret_wo: Optional[_builtins.str] = None,
+                 client_secret_wo_version: Optional[_builtins.int] = None):
+        """
+        :param _builtins.str client_id: Public identifier for the Kafka client.
+        :param _builtins.str client_secret_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               OAuth client secret of the Databricks service principal. The secret is sent in requests but is **never persisted to the Terraform state**. Requires Terraform 1.11 or later. Atlas never returns the stored secret: to change it, set `client_secret_wo` and bump `client_secret_wo_version`; to keep the stored secret on update, leave them unchanged.
+        :param _builtins.int client_secret_wo_version: Version of the Databricks client secret used as a rotation trigger, since the write-only value itself is not stored. Change this number (e.g. increment it) whenever `client_secret_wo` changes.
+               
+               > **NOTE:** Changing `catalog_url` requires setting `client_secret_wo` again, because Atlas rejects a blank secret when the catalog URL changes. Bump `client_secret_wo_version` only when the secret value itself changes.
+        """
+        pulumi.set(__self__, "client_id", client_id)
+        if client_secret_wo is not None:
+            pulumi.set(__self__, "client_secret_wo", client_secret_wo)
+        if client_secret_wo_version is not None:
+            pulumi.set(__self__, "client_secret_wo_version", client_secret_wo_version)
+
+    @_builtins.property
+    @pulumi.getter(name="clientId")
+    def client_id(self) -> _builtins.str:
+        """
+        Public identifier for the Kafka client.
+        """
+        return pulumi.get(self, "client_id")
+
+    @_builtins.property
+    @pulumi.getter(name="clientSecretWo")
+    def client_secret_wo(self) -> Optional[_builtins.str]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        OAuth client secret of the Databricks service principal. The secret is sent in requests but is **never persisted to the Terraform state**. Requires Terraform 1.11 or later. Atlas never returns the stored secret: to change it, set `client_secret_wo` and bump `client_secret_wo_version`; to keep the stored secret on update, leave them unchanged.
+        """
+        return pulumi.get(self, "client_secret_wo")
+
+    @_builtins.property
+    @pulumi.getter(name="clientSecretWoVersion")
+    def client_secret_wo_version(self) -> Optional[_builtins.int]:
+        """
+        Version of the Databricks client secret used as a rotation trigger, since the write-only value itself is not stored. Change this number (e.g. increment it) whenever `client_secret_wo` changes.
+
+        > **NOTE:** Changing `catalog_url` requires setting `client_secret_wo` again, because Atlas rejects a blank secret when the catalog URL changes. Bump `client_secret_wo_version` only when the secret value itself changes.
+        """
+        return pulumi.get(self, "client_secret_wo_version")
+
+
+@pulumi.output_type
 class StreamConnectionDbRoleToExecute(dict):
     def __init__(__self__, *,
                  role: _builtins.str,
                  type: _builtins.str):
         """
-        :param _builtins.str role: The name of the role to use. Value can be  `atlasAdmin`, `readWriteAnyDatabase`, or `readAnyDatabase` if `type` is set to `BUILT_IN`, or the name of a user-defined role if `type` is set to `CUSTOM`.
-        :param _builtins.str type: Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
+        :param _builtins.str type: Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `DataCatalog`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
         """
         pulumi.set(__self__, "role", role)
         pulumi.set(__self__, "type", type)
@@ -10527,16 +10628,13 @@ class StreamConnectionDbRoleToExecute(dict):
     @_builtins.property
     @pulumi.getter
     def role(self) -> _builtins.str:
-        """
-        The name of the role to use. Value can be  `atlasAdmin`, `readWriteAnyDatabase`, or `readAnyDatabase` if `type` is set to `BUILT_IN`, or the name of a user-defined role if `type` is set to `CUSTOM`.
-        """
         return pulumi.get(self, "role")
 
     @_builtins.property
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
+        Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `DataCatalog`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
         """
         return pulumi.get(self, "type")
 
@@ -10573,6 +10671,7 @@ class StreamConnectionFailoverAuthentication(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
+                 aws: Optional['outputs.StreamConnectionFailoverAuthenticationAws'] = None,
                  client_id: Optional[_builtins.str] = None,
                  client_secret: Optional[_builtins.str] = None,
                  mechanism: Optional[_builtins.str] = None,
@@ -10586,9 +10685,10 @@ class StreamConnectionFailoverAuthentication(dict):
                  token_endpoint_url: Optional[_builtins.str] = None,
                  username: Optional[_builtins.str] = None):
         """
+        :param 'StreamConnectionFailoverAuthenticationAwsArgs' aws: AWS configurations for AWS-based connection types.
         :param _builtins.str client_id: OIDC client identifier for authentication to the Kafka cluster.
         :param _builtins.str client_secret: OIDC client secret for authentication to the Kafka cluster.
-        :param _builtins.str mechanism: Style of authentication. Can be one of PLAIN, SCRAM-256, SCRAM-512, or OAUTHBEARER.
+        :param _builtins.str mechanism: Method of authentication. Value can be `PLAIN`, `SCRAM-256`, `SCRAM-512`, `OAUTHBEARER`, or `AWS_MSK_IAM`.
         :param _builtins.str method: SASL OAUTHBEARER authentication method. Currently, only OIDC is supported.
         :param _builtins.str password: Password of the account to connect to the Kafka cluster.
         :param _builtins.str sasl_oauthbearer_extensions: SASL OAUTHBEARER extensions parameter for additional OAuth2 configuration.
@@ -10599,6 +10699,8 @@ class StreamConnectionFailoverAuthentication(dict):
         :param _builtins.str token_endpoint_url: OIDC token endpoint URL for obtaining access tokens.
         :param _builtins.str username: Username of the account to connect to the Kafka cluster.
         """
+        if aws is not None:
+            pulumi.set(__self__, "aws", aws)
         if client_id is not None:
             pulumi.set(__self__, "client_id", client_id)
         if client_secret is not None:
@@ -10625,6 +10727,14 @@ class StreamConnectionFailoverAuthentication(dict):
             pulumi.set(__self__, "username", username)
 
     @_builtins.property
+    @pulumi.getter
+    def aws(self) -> Optional['outputs.StreamConnectionFailoverAuthenticationAws']:
+        """
+        AWS configurations for AWS-based connection types.
+        """
+        return pulumi.get(self, "aws")
+
+    @_builtins.property
     @pulumi.getter(name="clientId")
     def client_id(self) -> Optional[_builtins.str]:
         """
@@ -10644,7 +10754,7 @@ class StreamConnectionFailoverAuthentication(dict):
     @pulumi.getter
     def mechanism(self) -> Optional[_builtins.str]:
         """
-        Style of authentication. Can be one of PLAIN, SCRAM-256, SCRAM-512, or OAUTHBEARER.
+        Method of authentication. Value can be `PLAIN`, `SCRAM-256`, `SCRAM-512`, `OAUTHBEARER`, or `AWS_MSK_IAM`.
         """
         return pulumi.get(self, "mechanism")
 
@@ -10722,6 +10832,41 @@ class StreamConnectionFailoverAuthentication(dict):
 
 
 @pulumi.output_type
+class StreamConnectionFailoverAuthenticationAws(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "roleArn":
+            suggest = "role_arn"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in StreamConnectionFailoverAuthenticationAws. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        StreamConnectionFailoverAuthenticationAws.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        StreamConnectionFailoverAuthenticationAws.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 role_arn: _builtins.str):
+        """
+        :param _builtins.str role_arn: Amazon Resource Name (ARN) that identifies the Amazon Web Services (AWS) Identity and Access Management (IAM) role that MongoDB Cloud assumes when it accesses resources in your AWS account.
+        """
+        pulumi.set(__self__, "role_arn", role_arn)
+
+    @_builtins.property
+    @pulumi.getter(name="roleArn")
+    def role_arn(self) -> _builtins.str:
+        """
+        Amazon Resource Name (ARN) that identifies the Amazon Web Services (AWS) Identity and Access Management (IAM) role that MongoDB Cloud assumes when it accesses resources in your AWS account.
+        """
+        return pulumi.get(self, "role_arn")
+
+
+@pulumi.output_type
 class StreamConnectionFailoverDbRoleToExecute(dict):
     def __init__(__self__, *,
                  role: _builtins.str,
@@ -10796,7 +10941,7 @@ class StreamConnectionFailoverNetworkingAccess(dict):
                  tgw_route_id: Optional[_builtins.str] = None,
                  type: Optional[_builtins.str] = None):
         """
-        :param _builtins.str connection_id: Reserved. Will be used by `PRIVATE_LINK` connection type.
+        :param _builtins.str connection_id: Reserved. Will be used by `PRIVATE_LINK` connection type. Setting this field with any other networking access type returns a validation error.
         :param _builtins.str name: Reserved. Will be used by `PRIVATE_LINK` connection type.
         :param _builtins.str tgw_route_id: Reserved. Will be used by `TRANSIT_GATEWAY` connection type.
         :param _builtins.str type: Selected networking type. Either `PUBLIC`, `VPC`, `PRIVATE_LINK`, or `TRANSIT_GATEWAY`. Defaults to `PUBLIC`. For VPC, ensure that VPC peering exists and connectivity has been established between Atlas VPC and the VPC where Kafka cluster is hosted for the connection to function properly. `TRANSIT_GATEWAY` support is coming soon.
@@ -10814,7 +10959,7 @@ class StreamConnectionFailoverNetworkingAccess(dict):
     @pulumi.getter(name="connectionId")
     def connection_id(self) -> Optional[_builtins.str]:
         """
-        Reserved. Will be used by `PRIVATE_LINK` connection type.
+        Reserved. Will be used by `PRIVATE_LINK` connection type. Setting this field with any other networking access type returns a validation error.
         """
         return pulumi.get(self, "connection_id")
 
@@ -11127,6 +11272,109 @@ class StreamConnectionSecurity(dict):
         Describes the transport type. Can be either `SASL_PLAINTEXT` or `SASL_SSL`.
         """
         return pulumi.get(self, "protocol")
+
+
+@pulumi.output_type
+class StreamConnectionSnowflake(dict):
+    def __init__(__self__, *,
+                 authentication: 'outputs.StreamConnectionSnowflakeAuthentication'):
+        """
+        :param 'StreamConnectionSnowflakeAuthenticationArgs' authentication: Credentials of the Snowflake service user used to authenticate to the Snowflake Horizon catalog. See Snowflake Authentication.
+        """
+        pulumi.set(__self__, "authentication", authentication)
+
+    @_builtins.property
+    @pulumi.getter
+    def authentication(self) -> 'outputs.StreamConnectionSnowflakeAuthentication':
+        """
+        Credentials of the Snowflake service user used to authenticate to the Snowflake Horizon catalog. See Snowflake Authentication.
+        """
+        return pulumi.get(self, "authentication")
+
+
+@pulumi.output_type
+class StreamConnectionSnowflakeAuthentication(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "privateKeyWo":
+            suggest = "private_key_wo"
+        elif key == "privateKeyWoVersion":
+            suggest = "private_key_wo_version"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in StreamConnectionSnowflakeAuthentication. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        StreamConnectionSnowflakeAuthentication.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        StreamConnectionSnowflakeAuthentication.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 account: _builtins.str,
+                 role: _builtins.str,
+                 user: _builtins.str,
+                 private_key_wo: Optional[_builtins.str] = None,
+                 private_key_wo_version: Optional[_builtins.int] = None):
+        """
+        :param _builtins.str account: Snowflake account identifier.
+        :param _builtins.str user: Snowflake service user.
+        :param _builtins.str private_key_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               Private key of the service user's key pair. The key is sent in requests but is **never persisted to the Terraform state**. Requires Terraform 1.11 or later. Atlas never returns the stored key: to change it, set `private_key_wo` and bump `private_key_wo_version`; to keep the stored key on update, leave them unchanged.
+        :param _builtins.int private_key_wo_version: Version of the Snowflake private key used as a rotation trigger, since the write-only value itself is not stored. Change this number (e.g. increment it) whenever `private_key_wo` changes.
+               
+               > **NOTE:** Changing `catalog_url` requires setting `private_key_wo` again, because Atlas rejects a blank private key when the catalog URL changes. Bump `private_key_wo_version` only when the private key itself changes.
+        """
+        pulumi.set(__self__, "account", account)
+        pulumi.set(__self__, "role", role)
+        pulumi.set(__self__, "user", user)
+        if private_key_wo is not None:
+            pulumi.set(__self__, "private_key_wo", private_key_wo)
+        if private_key_wo_version is not None:
+            pulumi.set(__self__, "private_key_wo_version", private_key_wo_version)
+
+    @_builtins.property
+    @pulumi.getter
+    def account(self) -> _builtins.str:
+        """
+        Snowflake account identifier.
+        """
+        return pulumi.get(self, "account")
+
+    @_builtins.property
+    @pulumi.getter
+    def role(self) -> _builtins.str:
+        return pulumi.get(self, "role")
+
+    @_builtins.property
+    @pulumi.getter
+    def user(self) -> _builtins.str:
+        """
+        Snowflake service user.
+        """
+        return pulumi.get(self, "user")
+
+    @_builtins.property
+    @pulumi.getter(name="privateKeyWo")
+    def private_key_wo(self) -> Optional[_builtins.str]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        Private key of the service user's key pair. The key is sent in requests but is **never persisted to the Terraform state**. Requires Terraform 1.11 or later. Atlas never returns the stored key: to change it, set `private_key_wo` and bump `private_key_wo_version`; to keep the stored key on update, leave them unchanged.
+        """
+        return pulumi.get(self, "private_key_wo")
+
+    @_builtins.property
+    @pulumi.getter(name="privateKeyWoVersion")
+    def private_key_wo_version(self) -> Optional[_builtins.int]:
+        """
+        Version of the Snowflake private key used as a rotation trigger, since the write-only value itself is not stored. Change this number (e.g. increment it) whenever `private_key_wo` changes.
+
+        > **NOTE:** Changing `catalog_url` requires setting `private_key_wo` again, because Atlas rejects a blank private key when the catalog URL changes. Bump `private_key_wo_version` only when the private key itself changes.
+        """
+        return pulumi.get(self, "private_key_wo_version")
 
 
 @pulumi.output_type
@@ -31632,7 +31880,7 @@ class GetStreamConnectionAuthenticationResult(dict):
                  username: _builtins.str):
         """
         :param 'GetStreamConnectionAuthenticationAwsArgs' aws: AWS configuration used for `AWS_MSK_IAM` authentication. See authentication AWS.
-        :param _builtins.str client_id: Public identifier for the Kafka client.
+        :param _builtins.str client_id: OAuth client ID of the Databricks service principal.
         :param _builtins.str client_secret: Secret known only to the Kafka client and the authorization server.
         :param _builtins.str mechanism: Method of authentication. Value can be `PLAIN`, `SCRAM-256`, `SCRAM-512`, `OAUTHBEARER`, or `AWS_MSK_IAM`.
         :param _builtins.str method: SASL OAUTHBEARER authentication method. Value must be OIDC.
@@ -31665,7 +31913,7 @@ class GetStreamConnectionAuthenticationResult(dict):
     @pulumi.getter(name="clientId")
     def client_id(self) -> _builtins.str:
         """
-        Public identifier for the Kafka client.
+        OAuth client ID of the Databricks service principal.
         """
         return pulumi.get(self, "client_id")
 
@@ -31811,12 +32059,70 @@ class GetStreamConnectionAzureResult(dict):
 
 
 @pulumi.output_type
+class GetStreamConnectionDatabricksResult(dict):
+    def __init__(__self__, *,
+                 authentication: 'outputs.GetStreamConnectionDatabricksAuthenticationResult'):
+        """
+        :param 'GetStreamConnectionDatabricksAuthenticationArgs' authentication: Credentials of the Snowflake service user used to authenticate to the Snowflake Horizon catalog. See Snowflake Authentication.
+        """
+        pulumi.set(__self__, "authentication", authentication)
+
+    @_builtins.property
+    @pulumi.getter
+    def authentication(self) -> 'outputs.GetStreamConnectionDatabricksAuthenticationResult':
+        """
+        Credentials of the Snowflake service user used to authenticate to the Snowflake Horizon catalog. See Snowflake Authentication.
+        """
+        return pulumi.get(self, "authentication")
+
+
+@pulumi.output_type
+class GetStreamConnectionDatabricksAuthenticationResult(dict):
+    def __init__(__self__, *,
+                 client_id: _builtins.str,
+                 client_secret_wo: _builtins.str,
+                 client_secret_wo_version: _builtins.int):
+        """
+        :param _builtins.str client_id: OAuth client ID of the Databricks service principal.
+        :param _builtins.str client_secret_wo: OAuth client secret of the Databricks service principal. Write-only on the resource. Atlas never returns it, so it is always `null` in the data source.
+        :param _builtins.int client_secret_wo_version: Version of the Databricks client secret used as a rotation trigger on the resource. Atlas never returns it, so it is always `null` in the data source.
+        """
+        pulumi.set(__self__, "client_id", client_id)
+        pulumi.set(__self__, "client_secret_wo", client_secret_wo)
+        pulumi.set(__self__, "client_secret_wo_version", client_secret_wo_version)
+
+    @_builtins.property
+    @pulumi.getter(name="clientId")
+    def client_id(self) -> _builtins.str:
+        """
+        OAuth client ID of the Databricks service principal.
+        """
+        return pulumi.get(self, "client_id")
+
+    @_builtins.property
+    @pulumi.getter(name="clientSecretWo")
+    def client_secret_wo(self) -> _builtins.str:
+        """
+        OAuth client secret of the Databricks service principal. Write-only on the resource. Atlas never returns it, so it is always `null` in the data source.
+        """
+        return pulumi.get(self, "client_secret_wo")
+
+    @_builtins.property
+    @pulumi.getter(name="clientSecretWoVersion")
+    def client_secret_wo_version(self) -> _builtins.int:
+        """
+        Version of the Databricks client secret used as a rotation trigger on the resource. Atlas never returns it, so it is always `null` in the data source.
+        """
+        return pulumi.get(self, "client_secret_wo_version")
+
+
+@pulumi.output_type
 class GetStreamConnectionDbRoleToExecuteResult(dict):
     def __init__(__self__, *,
                  role: _builtins.str,
                  type: _builtins.str):
         """
-        :param _builtins.str role: The name of the role to use. Can be a built in role or a custom role.
+        :param _builtins.str role: Snowflake role the service user assumes.
         :param _builtins.str type: Authentication type discriminator. Specifies the authentication mechanism for Confluent Schema Registry. Valid values are `USER_INFO` or `SASL_INHERIT`.
                * `USER_INFO` - Uses username and password authentication for Confluent Schema Registry.
                * `SASL_INHERIT` - Inherits the authentication configuration from Kafka for the Confluent Schema Registry.
@@ -31828,7 +32134,7 @@ class GetStreamConnectionDbRoleToExecuteResult(dict):
     @pulumi.getter
     def role(self) -> _builtins.str:
         """
-        The name of the role to use. Can be a built in role or a custom role.
+        Snowflake role the service user assumes.
         """
         return pulumi.get(self, "role")
 
@@ -31846,6 +32152,7 @@ class GetStreamConnectionDbRoleToExecuteResult(dict):
 @pulumi.output_type
 class GetStreamConnectionFailoverAuthenticationResult(dict):
     def __init__(__self__, *,
+                 aws: 'outputs.GetStreamConnectionFailoverAuthenticationAwsResult',
                  client_id: _builtins.str,
                  client_secret: _builtins.str,
                  mechanism: _builtins.str,
@@ -31859,9 +32166,10 @@ class GetStreamConnectionFailoverAuthenticationResult(dict):
                  token_endpoint_url: _builtins.str,
                  username: _builtins.str):
         """
+        :param 'GetStreamConnectionFailoverAuthenticationAwsArgs' aws: AWS configurations for AWS-based connection types.
         :param _builtins.str client_id: OIDC client identifier for authentication to the Kafka cluster.
         :param _builtins.str client_secret: OIDC client secret for authentication to the Kafka cluster.
-        :param _builtins.str mechanism: Style of authentication. Can be one of PLAIN, SCRAM-256, SCRAM-512, or OAUTHBEARER.
+        :param _builtins.str mechanism: Method of authentication. Value can be `PLAIN`, `SCRAM-256`, `SCRAM-512`, `OAUTHBEARER`, or `AWS_MSK_IAM`.
         :param _builtins.str method: SASL OAUTHBEARER authentication method. Currently, only OIDC is supported.
         :param _builtins.str password: Password of the account to connect to the Kafka cluster.
         :param _builtins.str sasl_oauthbearer_extensions: SASL OAUTHBEARER extensions parameter for additional OAuth2 configuration.
@@ -31872,6 +32180,7 @@ class GetStreamConnectionFailoverAuthenticationResult(dict):
         :param _builtins.str token_endpoint_url: OIDC token endpoint URL for obtaining access tokens.
         :param _builtins.str username: Username of the account to connect to the Kafka cluster.
         """
+        pulumi.set(__self__, "aws", aws)
         pulumi.set(__self__, "client_id", client_id)
         pulumi.set(__self__, "client_secret", client_secret)
         pulumi.set(__self__, "mechanism", mechanism)
@@ -31884,6 +32193,14 @@ class GetStreamConnectionFailoverAuthenticationResult(dict):
         pulumi.set(__self__, "ssl_key_password", ssl_key_password)
         pulumi.set(__self__, "token_endpoint_url", token_endpoint_url)
         pulumi.set(__self__, "username", username)
+
+    @_builtins.property
+    @pulumi.getter
+    def aws(self) -> 'outputs.GetStreamConnectionFailoverAuthenticationAwsResult':
+        """
+        AWS configurations for AWS-based connection types.
+        """
+        return pulumi.get(self, "aws")
 
     @_builtins.property
     @pulumi.getter(name="clientId")
@@ -31905,7 +32222,7 @@ class GetStreamConnectionFailoverAuthenticationResult(dict):
     @pulumi.getter
     def mechanism(self) -> _builtins.str:
         """
-        Style of authentication. Can be one of PLAIN, SCRAM-256, SCRAM-512, or OAUTHBEARER.
+        Method of authentication. Value can be `PLAIN`, `SCRAM-256`, `SCRAM-512`, `OAUTHBEARER`, or `AWS_MSK_IAM`.
         """
         return pulumi.get(self, "mechanism")
 
@@ -31983,6 +32300,24 @@ class GetStreamConnectionFailoverAuthenticationResult(dict):
 
 
 @pulumi.output_type
+class GetStreamConnectionFailoverAuthenticationAwsResult(dict):
+    def __init__(__self__, *,
+                 role_arn: _builtins.str):
+        """
+        :param _builtins.str role_arn: Amazon Resource Name (ARN) that identifies the Amazon Web Services (AWS) Identity and Access Management (IAM) role that MongoDB Cloud assumes when it accesses resources in your AWS account.
+        """
+        pulumi.set(__self__, "role_arn", role_arn)
+
+    @_builtins.property
+    @pulumi.getter(name="roleArn")
+    def role_arn(self) -> _builtins.str:
+        """
+        Amazon Resource Name (ARN) that identifies the Amazon Web Services (AWS) Identity and Access Management (IAM) role that MongoDB Cloud assumes when it accesses resources in your AWS account.
+        """
+        return pulumi.get(self, "role_arn")
+
+
+@pulumi.output_type
 class GetStreamConnectionFailoverDbRoleToExecuteResult(dict):
     def __init__(__self__, *,
                  role: _builtins.str,
@@ -32037,7 +32372,7 @@ class GetStreamConnectionFailoverNetworkingAccessResult(dict):
                  tgw_route_id: _builtins.str,
                  type: _builtins.str):
         """
-        :param _builtins.str connection_id: Reserved. Will be used by `PRIVATE_LINK` connection type.
+        :param _builtins.str connection_id: Reserved. Will be used by `PRIVATE_LINK` connection type. Setting this field with any other networking access type returns a validation error.
         :param _builtins.str name: Reserved. Will be used by `PRIVATE_LINK` connection type.
         :param _builtins.str tgw_route_id: Reserved. Will be used by `TRANSIT_GATEWAY` connection type.
         :param _builtins.str type: Selected networking type. Either `PUBLIC`, `VPC`, `PRIVATE_LINK`, or `TRANSIT_GATEWAY`. Defaults to `PUBLIC`. For VPC, ensure that VPC peering exists and connectivity has been established between Atlas VPC and the VPC where Kafka cluster is hosted for the connection to function properly. `TRANSIT_GATEWAY` support is coming soon.
@@ -32051,7 +32386,7 @@ class GetStreamConnectionFailoverNetworkingAccessResult(dict):
     @pulumi.getter(name="connectionId")
     def connection_id(self) -> _builtins.str:
         """
-        Reserved. Will be used by `PRIVATE_LINK` connection type.
+        Reserved. Will be used by `PRIVATE_LINK` connection type. Setting this field with any other networking access type returns a validation error.
         """
         return pulumi.get(self, "connection_id")
 
@@ -32251,6 +32586,7 @@ class GetStreamConnectionFailoversResultResult(dict):
 @pulumi.output_type
 class GetStreamConnectionFailoversResultAuthenticationResult(dict):
     def __init__(__self__, *,
+                 aws: 'outputs.GetStreamConnectionFailoversResultAuthenticationAwsResult',
                  client_id: _builtins.str,
                  client_secret: _builtins.str,
                  mechanism: _builtins.str,
@@ -32264,9 +32600,10 @@ class GetStreamConnectionFailoversResultAuthenticationResult(dict):
                  token_endpoint_url: _builtins.str,
                  username: _builtins.str):
         """
+        :param 'GetStreamConnectionFailoversResultAuthenticationAwsArgs' aws: AWS configurations for AWS-based connection types.
         :param _builtins.str client_id: OIDC client identifier for authentication to the Kafka cluster.
         :param _builtins.str client_secret: OIDC client secret for authentication to the Kafka cluster.
-        :param _builtins.str mechanism: Style of authentication. Can be one of PLAIN, SCRAM-256, SCRAM-512, or OAUTHBEARER.
+        :param _builtins.str mechanism: Method of authentication. Value can be `PLAIN`, `SCRAM-256`, `SCRAM-512`, `OAUTHBEARER`, or `AWS_MSK_IAM`.
         :param _builtins.str method: SASL OAUTHBEARER authentication method. Currently, only OIDC is supported.
         :param _builtins.str password: Password of the account to connect to the Kafka cluster.
         :param _builtins.str sasl_oauthbearer_extensions: SASL OAUTHBEARER extensions parameter for additional OAuth2 configuration.
@@ -32277,6 +32614,7 @@ class GetStreamConnectionFailoversResultAuthenticationResult(dict):
         :param _builtins.str token_endpoint_url: OIDC token endpoint URL for obtaining access tokens.
         :param _builtins.str username: Username of the account to connect to the Kafka cluster.
         """
+        pulumi.set(__self__, "aws", aws)
         pulumi.set(__self__, "client_id", client_id)
         pulumi.set(__self__, "client_secret", client_secret)
         pulumi.set(__self__, "mechanism", mechanism)
@@ -32289,6 +32627,14 @@ class GetStreamConnectionFailoversResultAuthenticationResult(dict):
         pulumi.set(__self__, "ssl_key_password", ssl_key_password)
         pulumi.set(__self__, "token_endpoint_url", token_endpoint_url)
         pulumi.set(__self__, "username", username)
+
+    @_builtins.property
+    @pulumi.getter
+    def aws(self) -> 'outputs.GetStreamConnectionFailoversResultAuthenticationAwsResult':
+        """
+        AWS configurations for AWS-based connection types.
+        """
+        return pulumi.get(self, "aws")
 
     @_builtins.property
     @pulumi.getter(name="clientId")
@@ -32310,7 +32656,7 @@ class GetStreamConnectionFailoversResultAuthenticationResult(dict):
     @pulumi.getter
     def mechanism(self) -> _builtins.str:
         """
-        Style of authentication. Can be one of PLAIN, SCRAM-256, SCRAM-512, or OAUTHBEARER.
+        Method of authentication. Value can be `PLAIN`, `SCRAM-256`, `SCRAM-512`, `OAUTHBEARER`, or `AWS_MSK_IAM`.
         """
         return pulumi.get(self, "mechanism")
 
@@ -32388,6 +32734,24 @@ class GetStreamConnectionFailoversResultAuthenticationResult(dict):
 
 
 @pulumi.output_type
+class GetStreamConnectionFailoversResultAuthenticationAwsResult(dict):
+    def __init__(__self__, *,
+                 role_arn: _builtins.str):
+        """
+        :param _builtins.str role_arn: Amazon Resource Name (ARN) that identifies the Amazon Web Services (AWS) Identity and Access Management (IAM) role that MongoDB Cloud assumes when it accesses resources in your AWS account.
+        """
+        pulumi.set(__self__, "role_arn", role_arn)
+
+    @_builtins.property
+    @pulumi.getter(name="roleArn")
+    def role_arn(self) -> _builtins.str:
+        """
+        Amazon Resource Name (ARN) that identifies the Amazon Web Services (AWS) Identity and Access Management (IAM) role that MongoDB Cloud assumes when it accesses resources in your AWS account.
+        """
+        return pulumi.get(self, "role_arn")
+
+
+@pulumi.output_type
 class GetStreamConnectionFailoversResultDbRoleToExecuteResult(dict):
     def __init__(__self__, *,
                  role: _builtins.str,
@@ -32442,7 +32806,7 @@ class GetStreamConnectionFailoversResultNetworkingAccessResult(dict):
                  tgw_route_id: _builtins.str,
                  type: _builtins.str):
         """
-        :param _builtins.str connection_id: Reserved. Will be used by `PRIVATE_LINK` connection type.
+        :param _builtins.str connection_id: Reserved. Will be used by `PRIVATE_LINK` connection type. Setting this field with any other networking access type returns a validation error.
         :param _builtins.str name: Reserved. Will be used by `PRIVATE_LINK` connection type.
         :param _builtins.str tgw_route_id: Reserved. Will be used by `TRANSIT_GATEWAY` connection type.
         :param _builtins.str type: Selected networking type. Either `PUBLIC`, `VPC`, `PRIVATE_LINK`, or `TRANSIT_GATEWAY`. Defaults to `PUBLIC`. For VPC, ensure that VPC peering exists and connectivity has been established between Atlas VPC and the VPC where Kafka cluster is hosted for the connection to function properly. `TRANSIT_GATEWAY` support is coming soon.
@@ -32456,7 +32820,7 @@ class GetStreamConnectionFailoversResultNetworkingAccessResult(dict):
     @pulumi.getter(name="connectionId")
     def connection_id(self) -> _builtins.str:
         """
-        Reserved. Will be used by `PRIVATE_LINK` connection type.
+        Reserved. Will be used by `PRIVATE_LINK` connection type. Setting this field with any other networking access type returns a validation error.
         """
         return pulumi.get(self, "connection_id")
 
@@ -32657,16 +33021,99 @@ class GetStreamConnectionSecurityResult(dict):
 
 
 @pulumi.output_type
+class GetStreamConnectionSnowflakeResult(dict):
+    def __init__(__self__, *,
+                 authentication: 'outputs.GetStreamConnectionSnowflakeAuthenticationResult'):
+        """
+        :param 'GetStreamConnectionSnowflakeAuthenticationArgs' authentication: Credentials of the Snowflake service user used to authenticate to the Snowflake Horizon catalog. See Snowflake Authentication.
+        """
+        pulumi.set(__self__, "authentication", authentication)
+
+    @_builtins.property
+    @pulumi.getter
+    def authentication(self) -> 'outputs.GetStreamConnectionSnowflakeAuthenticationResult':
+        """
+        Credentials of the Snowflake service user used to authenticate to the Snowflake Horizon catalog. See Snowflake Authentication.
+        """
+        return pulumi.get(self, "authentication")
+
+
+@pulumi.output_type
+class GetStreamConnectionSnowflakeAuthenticationResult(dict):
+    def __init__(__self__, *,
+                 account: _builtins.str,
+                 private_key_wo: _builtins.str,
+                 private_key_wo_version: _builtins.int,
+                 role: _builtins.str,
+                 user: _builtins.str):
+        """
+        :param _builtins.str account: Snowflake account identifier.
+        :param _builtins.str private_key_wo: Private key of the service user's key pair. Write-only on the resource; Atlas never returns it, so it is always `null` in the data source.
+        :param _builtins.int private_key_wo_version: Version of the Snowflake private key used as a rotation trigger on the resource. Atlas never returns it, so it is always `null` in the data source.
+        :param _builtins.str role: Snowflake role the service user assumes.
+        :param _builtins.str user: Snowflake service user.
+        """
+        pulumi.set(__self__, "account", account)
+        pulumi.set(__self__, "private_key_wo", private_key_wo)
+        pulumi.set(__self__, "private_key_wo_version", private_key_wo_version)
+        pulumi.set(__self__, "role", role)
+        pulumi.set(__self__, "user", user)
+
+    @_builtins.property
+    @pulumi.getter
+    def account(self) -> _builtins.str:
+        """
+        Snowflake account identifier.
+        """
+        return pulumi.get(self, "account")
+
+    @_builtins.property
+    @pulumi.getter(name="privateKeyWo")
+    def private_key_wo(self) -> _builtins.str:
+        """
+        Private key of the service user's key pair. Write-only on the resource; Atlas never returns it, so it is always `null` in the data source.
+        """
+        return pulumi.get(self, "private_key_wo")
+
+    @_builtins.property
+    @pulumi.getter(name="privateKeyWoVersion")
+    def private_key_wo_version(self) -> _builtins.int:
+        """
+        Version of the Snowflake private key used as a rotation trigger on the resource. Atlas never returns it, so it is always `null` in the data source.
+        """
+        return pulumi.get(self, "private_key_wo_version")
+
+    @_builtins.property
+    @pulumi.getter
+    def role(self) -> _builtins.str:
+        """
+        Snowflake role the service user assumes.
+        """
+        return pulumi.get(self, "role")
+
+    @_builtins.property
+    @pulumi.getter
+    def user(self) -> _builtins.str:
+        """
+        Snowflake service user.
+        """
+        return pulumi.get(self, "user")
+
+
+@pulumi.output_type
 class GetStreamConnectionsResultResult(dict):
     def __init__(__self__, *,
                  authentication: 'outputs.GetStreamConnectionsResultAuthenticationResult',
                  aws: 'outputs.GetStreamConnectionsResultAwsResult',
                  azure: 'outputs.GetStreamConnectionsResultAzureResult',
                  bootstrap_servers: _builtins.str,
+                 catalog_provider: _builtins.str,
+                 catalog_url: _builtins.str,
                  cluster_name: _builtins.str,
                  cluster_project_id: _builtins.str,
                  config: Mapping[str, _builtins.str],
                  connection_name: _builtins.str,
+                 databricks: 'outputs.GetStreamConnectionsResultDatabricksResult',
                  db_role_to_execute: 'outputs.GetStreamConnectionsResultDbRoleToExecuteResult',
                  gcp: 'outputs.GetStreamConnectionsResultGcpResult',
                  headers: Mapping[str, _builtins.str],
@@ -32678,6 +33125,7 @@ class GetStreamConnectionsResultResult(dict):
                  schema_registry_provider: _builtins.str,
                  schema_registry_urls: Sequence[_builtins.str],
                  security: 'outputs.GetStreamConnectionsResultSecurityResult',
+                 snowflake: 'outputs.GetStreamConnectionsResultSnowflakeResult',
                  type: _builtins.str,
                  url: _builtins.str,
                  workspace_name: _builtins.str):
@@ -32686,11 +33134,14 @@ class GetStreamConnectionsResultResult(dict):
         :param 'GetStreamConnectionsResultAwsArgs' aws: AWS configuration used for `AWS_MSK_IAM` authentication. See authentication AWS.
         :param 'GetStreamConnectionsResultAzureArgs' azure: The configuration for Azure Blob Storage connection. See Azure.
         :param _builtins.str bootstrap_servers: Comma separated list of server addresses.
+        :param _builtins.str catalog_provider: Catalog system the connection points at. Can be `DATABRICKS_UNITY` or `SNOWFLAKE_HORIZON`.
+        :param _builtins.str catalog_url: Base HTTPS URL of the catalog on the provider's domain.
         :param _builtins.str cluster_name: Name of the cluster configured for this connection.
         :param _builtins.str cluster_project_id: Unique 24-hexadecimal digit string that identifies the project that contains the configured cluster. Required if the ID does not match the project containing the streams instance. You must first enable the organization setting.
-        :param Mapping[str, _builtins.str] config: A map of Kafka key-value pairs for optional configuration. This is a flat object, and keys can have '.' characters.
+        :param Mapping[str, _builtins.str] config: Map of Kafka key-value pairs for optional configuration. This object is flat, and keys can have '.' characters.
         :param _builtins.str connection_name: Label that identifies the stream connection. In the case of the Sample type, this is the name of the sample source.
-        :param 'GetStreamConnectionsResultDbRoleToExecuteArgs' db_role_to_execute: The name of a Built in or Custom DB Role to connect to an Atlas Cluster. See DBRoleToExecute.
+        :param 'GetStreamConnectionsResultDatabricksArgs' databricks: Databricks settings for the connection. Only set when `catalog_provider` is `DATABRICKS_UNITY`. The write-only `client_secret_wo` is never returned by the API, so it is `null` in the data source.
+        :param 'GetStreamConnectionsResultDbRoleToExecuteArgs' db_role_to_execute: Name of a built-in or custom DB Role to connect to a MongoDB Cloud Cluster. See DBRoleToExecute.
         :param 'GetStreamConnectionsResultGcpArgs' gcp: The configuration for GCP Pub/Sub connection. See GCP.
         :param Mapping[str, _builtins.str] headers: A map of key-value pairs for optional headers.
         :param _builtins.str instance_name: Label that identifies the stream processing workspace. Attribute is deprecated and will be removed in following major versions in favor of `workspace_name`.
@@ -32700,6 +33151,7 @@ class GetStreamConnectionsResultResult(dict):
         :param _builtins.str schema_registry_provider: The Schema Registry provider. Must be set to `CONFLUENT`.
         :param Sequence[_builtins.str] schema_registry_urls: List of Schema Registry endpoint URLs used by this connection. Each URL must use the http or https scheme and specify a valid host and optional port.
         :param 'GetStreamConnectionsResultSecurityArgs' security: Properties for the secure transport connection to Kafka. For SASL_SSL, this can include the trusted certificate to use. See security.
+        :param 'GetStreamConnectionsResultSnowflakeArgs' snowflake: Snowflake settings for the connection. Only set when `catalog_provider` is `SNOWFLAKE_HORIZON`. The write-only `private_key_wo` is never returned by the API, so it is `null` in the data source.
         :param _builtins.str type: Authentication type discriminator. Specifies the authentication mechanism for Confluent Schema Registry. Valid values are `USER_INFO` or `SASL_INHERIT`.
                * `USER_INFO` - Uses username and password authentication for Confluent Schema Registry.
                * `SASL_INHERIT` - Inherits the authentication configuration from Kafka for the Confluent Schema Registry.
@@ -32712,10 +33164,13 @@ class GetStreamConnectionsResultResult(dict):
         pulumi.set(__self__, "aws", aws)
         pulumi.set(__self__, "azure", azure)
         pulumi.set(__self__, "bootstrap_servers", bootstrap_servers)
+        pulumi.set(__self__, "catalog_provider", catalog_provider)
+        pulumi.set(__self__, "catalog_url", catalog_url)
         pulumi.set(__self__, "cluster_name", cluster_name)
         pulumi.set(__self__, "cluster_project_id", cluster_project_id)
         pulumi.set(__self__, "config", config)
         pulumi.set(__self__, "connection_name", connection_name)
+        pulumi.set(__self__, "databricks", databricks)
         pulumi.set(__self__, "db_role_to_execute", db_role_to_execute)
         pulumi.set(__self__, "gcp", gcp)
         pulumi.set(__self__, "headers", headers)
@@ -32727,6 +33182,7 @@ class GetStreamConnectionsResultResult(dict):
         pulumi.set(__self__, "schema_registry_provider", schema_registry_provider)
         pulumi.set(__self__, "schema_registry_urls", schema_registry_urls)
         pulumi.set(__self__, "security", security)
+        pulumi.set(__self__, "snowflake", snowflake)
         pulumi.set(__self__, "type", type)
         pulumi.set(__self__, "url", url)
         pulumi.set(__self__, "workspace_name", workspace_name)
@@ -32764,6 +33220,22 @@ class GetStreamConnectionsResultResult(dict):
         return pulumi.get(self, "bootstrap_servers")
 
     @_builtins.property
+    @pulumi.getter(name="catalogProvider")
+    def catalog_provider(self) -> _builtins.str:
+        """
+        Catalog system the connection points at. Can be `DATABRICKS_UNITY` or `SNOWFLAKE_HORIZON`.
+        """
+        return pulumi.get(self, "catalog_provider")
+
+    @_builtins.property
+    @pulumi.getter(name="catalogUrl")
+    def catalog_url(self) -> _builtins.str:
+        """
+        Base HTTPS URL of the catalog on the provider's domain.
+        """
+        return pulumi.get(self, "catalog_url")
+
+    @_builtins.property
     @pulumi.getter(name="clusterName")
     def cluster_name(self) -> _builtins.str:
         """
@@ -32783,7 +33255,7 @@ class GetStreamConnectionsResultResult(dict):
     @pulumi.getter
     def config(self) -> Mapping[str, _builtins.str]:
         """
-        A map of Kafka key-value pairs for optional configuration. This is a flat object, and keys can have '.' characters.
+        Map of Kafka key-value pairs for optional configuration. This object is flat, and keys can have '.' characters.
         """
         return pulumi.get(self, "config")
 
@@ -32796,10 +33268,18 @@ class GetStreamConnectionsResultResult(dict):
         return pulumi.get(self, "connection_name")
 
     @_builtins.property
+    @pulumi.getter
+    def databricks(self) -> 'outputs.GetStreamConnectionsResultDatabricksResult':
+        """
+        Databricks settings for the connection. Only set when `catalog_provider` is `DATABRICKS_UNITY`. The write-only `client_secret_wo` is never returned by the API, so it is `null` in the data source.
+        """
+        return pulumi.get(self, "databricks")
+
+    @_builtins.property
     @pulumi.getter(name="dbRoleToExecute")
     def db_role_to_execute(self) -> 'outputs.GetStreamConnectionsResultDbRoleToExecuteResult':
         """
-        The name of a Built in or Custom DB Role to connect to an Atlas Cluster. See DBRoleToExecute.
+        Name of a built-in or custom DB Role to connect to a MongoDB Cloud Cluster. See DBRoleToExecute.
         """
         return pulumi.get(self, "db_role_to_execute")
 
@@ -32880,6 +33360,14 @@ class GetStreamConnectionsResultResult(dict):
         Properties for the secure transport connection to Kafka. For SASL_SSL, this can include the trusted certificate to use. See security.
         """
         return pulumi.get(self, "security")
+
+    @_builtins.property
+    @pulumi.getter
+    def snowflake(self) -> 'outputs.GetStreamConnectionsResultSnowflakeResult':
+        """
+        Snowflake settings for the connection. Only set when `catalog_provider` is `SNOWFLAKE_HORIZON`. The write-only `private_key_wo` is never returned by the API, so it is `null` in the data source.
+        """
+        return pulumi.get(self, "snowflake")
 
     @_builtins.property
     @pulumi.getter
@@ -33104,6 +33592,56 @@ class GetStreamConnectionsResultAzureResult(dict):
 
 
 @pulumi.output_type
+class GetStreamConnectionsResultDatabricksResult(dict):
+    def __init__(__self__, *,
+                 authentication: 'outputs.GetStreamConnectionsResultDatabricksAuthenticationResult'):
+        """
+        :param 'GetStreamConnectionsResultDatabricksAuthenticationArgs' authentication: User credentials required to connect to a Kafka cluster. Includes the authentication type, as well as the parameters for that authentication mode. See authentication.
+        """
+        pulumi.set(__self__, "authentication", authentication)
+
+    @_builtins.property
+    @pulumi.getter
+    def authentication(self) -> 'outputs.GetStreamConnectionsResultDatabricksAuthenticationResult':
+        """
+        User credentials required to connect to a Kafka cluster. Includes the authentication type, as well as the parameters for that authentication mode. See authentication.
+        """
+        return pulumi.get(self, "authentication")
+
+
+@pulumi.output_type
+class GetStreamConnectionsResultDatabricksAuthenticationResult(dict):
+    def __init__(__self__, *,
+                 client_id: _builtins.str,
+                 client_secret_wo: _builtins.str,
+                 client_secret_wo_version: _builtins.int):
+        """
+        :param _builtins.str client_id: Public identifier for the Kafka client.
+        """
+        pulumi.set(__self__, "client_id", client_id)
+        pulumi.set(__self__, "client_secret_wo", client_secret_wo)
+        pulumi.set(__self__, "client_secret_wo_version", client_secret_wo_version)
+
+    @_builtins.property
+    @pulumi.getter(name="clientId")
+    def client_id(self) -> _builtins.str:
+        """
+        Public identifier for the Kafka client.
+        """
+        return pulumi.get(self, "client_id")
+
+    @_builtins.property
+    @pulumi.getter(name="clientSecretWo")
+    def client_secret_wo(self) -> _builtins.str:
+        return pulumi.get(self, "client_secret_wo")
+
+    @_builtins.property
+    @pulumi.getter(name="clientSecretWoVersion")
+    def client_secret_wo_version(self) -> _builtins.int:
+        return pulumi.get(self, "client_secret_wo_version")
+
+
+@pulumi.output_type
 class GetStreamConnectionsResultDbRoleToExecuteResult(dict):
     def __init__(__self__, *,
                  role: _builtins.str,
@@ -33276,6 +33814,70 @@ class GetStreamConnectionsResultSecurityResult(dict):
         Describes the transport type. Can be either `SASL_PLAINTEXT` or `SASL_SSL`.
         """
         return pulumi.get(self, "protocol")
+
+
+@pulumi.output_type
+class GetStreamConnectionsResultSnowflakeResult(dict):
+    def __init__(__self__, *,
+                 authentication: 'outputs.GetStreamConnectionsResultSnowflakeAuthenticationResult'):
+        """
+        :param 'GetStreamConnectionsResultSnowflakeAuthenticationArgs' authentication: User credentials required to connect to a Kafka cluster. Includes the authentication type, as well as the parameters for that authentication mode. See authentication.
+        """
+        pulumi.set(__self__, "authentication", authentication)
+
+    @_builtins.property
+    @pulumi.getter
+    def authentication(self) -> 'outputs.GetStreamConnectionsResultSnowflakeAuthenticationResult':
+        """
+        User credentials required to connect to a Kafka cluster. Includes the authentication type, as well as the parameters for that authentication mode. See authentication.
+        """
+        return pulumi.get(self, "authentication")
+
+
+@pulumi.output_type
+class GetStreamConnectionsResultSnowflakeAuthenticationResult(dict):
+    def __init__(__self__, *,
+                 account: _builtins.str,
+                 private_key_wo: _builtins.str,
+                 private_key_wo_version: _builtins.int,
+                 role: _builtins.str,
+                 user: _builtins.str):
+        """
+        :param _builtins.str role: The name of the role to use. Can be a built in role or a custom role.
+        """
+        pulumi.set(__self__, "account", account)
+        pulumi.set(__self__, "private_key_wo", private_key_wo)
+        pulumi.set(__self__, "private_key_wo_version", private_key_wo_version)
+        pulumi.set(__self__, "role", role)
+        pulumi.set(__self__, "user", user)
+
+    @_builtins.property
+    @pulumi.getter
+    def account(self) -> _builtins.str:
+        return pulumi.get(self, "account")
+
+    @_builtins.property
+    @pulumi.getter(name="privateKeyWo")
+    def private_key_wo(self) -> _builtins.str:
+        return pulumi.get(self, "private_key_wo")
+
+    @_builtins.property
+    @pulumi.getter(name="privateKeyWoVersion")
+    def private_key_wo_version(self) -> _builtins.int:
+        return pulumi.get(self, "private_key_wo_version")
+
+    @_builtins.property
+    @pulumi.getter
+    def role(self) -> _builtins.str:
+        """
+        The name of the role to use. Can be a built in role or a custom role.
+        """
+        return pulumi.get(self, "role")
+
+    @_builtins.property
+    @pulumi.getter
+    def user(self) -> _builtins.str:
+        return pulumi.get(self, "user")
 
 
 @pulumi.output_type

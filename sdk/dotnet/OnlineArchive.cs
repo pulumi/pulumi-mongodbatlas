@@ -152,10 +152,9 @@ namespace Pulumi.Mongodbatlas
     /// 
     /// ## Import
     /// 
-    /// You can import online archives using `ProjectId`, `ClusterName`, and `ArchiveId` in one of the following formats:
+    /// You can import online archives using `ProjectId`, `ClusterName`, and `ArchiveId` in the format `{project_id}/{cluster_name}/{archive_id}`.
     /// 
-    /// 1. `ProjectId`/`ClusterName`/`ArchiveId` (recommended)
-    /// 2. `ProjectId`-`ClusterName`-`ArchiveId` (legacy)
+    /// The legacy `{project_id}-{cluster_name}-{archive_id}` format is still accepted but deprecated.
     /// 
     /// See [MongoDB Atlas API](https://www.mongodb.com/docs/atlas/reference/api/online-archive-create-one/) Documentation for more information.
     /// </summary>

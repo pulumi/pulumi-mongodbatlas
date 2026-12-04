@@ -23099,10 +23099,333 @@ func (o StreamConnectionAzurePtrOutput) StorageAccountName() pulumi.StringPtrOut
 	}).(pulumi.StringPtrOutput)
 }
 
+type StreamConnectionDatabricks struct {
+	// Credentials of the Databricks service principal used to authenticate to the Databricks Unity Catalog. See Databricks Authentication.
+	Authentication StreamConnectionDatabricksAuthentication `pulumi:"authentication"`
+}
+
+// StreamConnectionDatabricksInput is an input type that accepts StreamConnectionDatabricksArgs and StreamConnectionDatabricksOutput values.
+// You can construct a concrete instance of `StreamConnectionDatabricksInput` via:
+//
+//	StreamConnectionDatabricksArgs{...}
+type StreamConnectionDatabricksInput interface {
+	pulumi.Input
+
+	ToStreamConnectionDatabricksOutput() StreamConnectionDatabricksOutput
+	ToStreamConnectionDatabricksOutputWithContext(context.Context) StreamConnectionDatabricksOutput
+}
+
+type StreamConnectionDatabricksArgs struct {
+	// Credentials of the Databricks service principal used to authenticate to the Databricks Unity Catalog. See Databricks Authentication.
+	Authentication StreamConnectionDatabricksAuthenticationInput `pulumi:"authentication"`
+}
+
+func (StreamConnectionDatabricksArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*StreamConnectionDatabricks)(nil)).Elem()
+}
+
+func (i StreamConnectionDatabricksArgs) ToStreamConnectionDatabricksOutput() StreamConnectionDatabricksOutput {
+	return i.ToStreamConnectionDatabricksOutputWithContext(context.Background())
+}
+
+func (i StreamConnectionDatabricksArgs) ToStreamConnectionDatabricksOutputWithContext(ctx context.Context) StreamConnectionDatabricksOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StreamConnectionDatabricksOutput)
+}
+
+func (i StreamConnectionDatabricksArgs) ToStreamConnectionDatabricksPtrOutput() StreamConnectionDatabricksPtrOutput {
+	return i.ToStreamConnectionDatabricksPtrOutputWithContext(context.Background())
+}
+
+func (i StreamConnectionDatabricksArgs) ToStreamConnectionDatabricksPtrOutputWithContext(ctx context.Context) StreamConnectionDatabricksPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StreamConnectionDatabricksOutput).ToStreamConnectionDatabricksPtrOutputWithContext(ctx)
+}
+
+// StreamConnectionDatabricksPtrInput is an input type that accepts StreamConnectionDatabricksArgs, StreamConnectionDatabricksPtr and StreamConnectionDatabricksPtrOutput values.
+// You can construct a concrete instance of `StreamConnectionDatabricksPtrInput` via:
+//
+//	        StreamConnectionDatabricksArgs{...}
+//
+//	or:
+//
+//	        nil
+type StreamConnectionDatabricksPtrInput interface {
+	pulumi.Input
+
+	ToStreamConnectionDatabricksPtrOutput() StreamConnectionDatabricksPtrOutput
+	ToStreamConnectionDatabricksPtrOutputWithContext(context.Context) StreamConnectionDatabricksPtrOutput
+}
+
+type streamConnectionDatabricksPtrType StreamConnectionDatabricksArgs
+
+func StreamConnectionDatabricksPtr(v *StreamConnectionDatabricksArgs) StreamConnectionDatabricksPtrInput {
+	return (*streamConnectionDatabricksPtrType)(v)
+}
+
+func (*streamConnectionDatabricksPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**StreamConnectionDatabricks)(nil)).Elem()
+}
+
+func (i *streamConnectionDatabricksPtrType) ToStreamConnectionDatabricksPtrOutput() StreamConnectionDatabricksPtrOutput {
+	return i.ToStreamConnectionDatabricksPtrOutputWithContext(context.Background())
+}
+
+func (i *streamConnectionDatabricksPtrType) ToStreamConnectionDatabricksPtrOutputWithContext(ctx context.Context) StreamConnectionDatabricksPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StreamConnectionDatabricksPtrOutput)
+}
+
+type StreamConnectionDatabricksOutput struct{ *pulumi.OutputState }
+
+func (StreamConnectionDatabricksOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*StreamConnectionDatabricks)(nil)).Elem()
+}
+
+func (o StreamConnectionDatabricksOutput) ToStreamConnectionDatabricksOutput() StreamConnectionDatabricksOutput {
+	return o
+}
+
+func (o StreamConnectionDatabricksOutput) ToStreamConnectionDatabricksOutputWithContext(ctx context.Context) StreamConnectionDatabricksOutput {
+	return o
+}
+
+func (o StreamConnectionDatabricksOutput) ToStreamConnectionDatabricksPtrOutput() StreamConnectionDatabricksPtrOutput {
+	return o.ToStreamConnectionDatabricksPtrOutputWithContext(context.Background())
+}
+
+func (o StreamConnectionDatabricksOutput) ToStreamConnectionDatabricksPtrOutputWithContext(ctx context.Context) StreamConnectionDatabricksPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v StreamConnectionDatabricks) *StreamConnectionDatabricks {
+		return &v
+	}).(StreamConnectionDatabricksPtrOutput)
+}
+
+// Credentials of the Databricks service principal used to authenticate to the Databricks Unity Catalog. See Databricks Authentication.
+func (o StreamConnectionDatabricksOutput) Authentication() StreamConnectionDatabricksAuthenticationOutput {
+	return o.ApplyT(func(v StreamConnectionDatabricks) StreamConnectionDatabricksAuthentication { return v.Authentication }).(StreamConnectionDatabricksAuthenticationOutput)
+}
+
+type StreamConnectionDatabricksPtrOutput struct{ *pulumi.OutputState }
+
+func (StreamConnectionDatabricksPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**StreamConnectionDatabricks)(nil)).Elem()
+}
+
+func (o StreamConnectionDatabricksPtrOutput) ToStreamConnectionDatabricksPtrOutput() StreamConnectionDatabricksPtrOutput {
+	return o
+}
+
+func (o StreamConnectionDatabricksPtrOutput) ToStreamConnectionDatabricksPtrOutputWithContext(ctx context.Context) StreamConnectionDatabricksPtrOutput {
+	return o
+}
+
+func (o StreamConnectionDatabricksPtrOutput) Elem() StreamConnectionDatabricksOutput {
+	return o.ApplyT(func(v *StreamConnectionDatabricks) StreamConnectionDatabricks {
+		if v != nil {
+			return *v
+		}
+		var ret StreamConnectionDatabricks
+		return ret
+	}).(StreamConnectionDatabricksOutput)
+}
+
+// Credentials of the Databricks service principal used to authenticate to the Databricks Unity Catalog. See Databricks Authentication.
+func (o StreamConnectionDatabricksPtrOutput) Authentication() StreamConnectionDatabricksAuthenticationPtrOutput {
+	return o.ApplyT(func(v *StreamConnectionDatabricks) *StreamConnectionDatabricksAuthentication {
+		if v == nil {
+			return nil
+		}
+		return &v.Authentication
+	}).(StreamConnectionDatabricksAuthenticationPtrOutput)
+}
+
+type StreamConnectionDatabricksAuthentication struct {
+	// Public identifier for the Kafka client.
+	ClientId string `pulumi:"clientId"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// OAuth client secret of the Databricks service principal. The secret is sent in requests but is **never persisted to the Terraform state**. Requires Terraform 1.11 or later. Atlas never returns the stored secret: to change it, set `clientSecretWo` and bump `clientSecretWoVersion`; to keep the stored secret on update, leave them unchanged.
+	ClientSecretWo *string `pulumi:"clientSecretWo"`
+	// Version of the Databricks client secret used as a rotation trigger, since the write-only value itself is not stored. Change this number (e.g. increment it) whenever `clientSecretWo` changes.
+	//
+	// > **NOTE:** Changing `catalogUrl` requires setting `clientSecretWo` again, because Atlas rejects a blank secret when the catalog URL changes. Bump `clientSecretWoVersion` only when the secret value itself changes.
+	ClientSecretWoVersion *int `pulumi:"clientSecretWoVersion"`
+}
+
+// StreamConnectionDatabricksAuthenticationInput is an input type that accepts StreamConnectionDatabricksAuthenticationArgs and StreamConnectionDatabricksAuthenticationOutput values.
+// You can construct a concrete instance of `StreamConnectionDatabricksAuthenticationInput` via:
+//
+//	StreamConnectionDatabricksAuthenticationArgs{...}
+type StreamConnectionDatabricksAuthenticationInput interface {
+	pulumi.Input
+
+	ToStreamConnectionDatabricksAuthenticationOutput() StreamConnectionDatabricksAuthenticationOutput
+	ToStreamConnectionDatabricksAuthenticationOutputWithContext(context.Context) StreamConnectionDatabricksAuthenticationOutput
+}
+
+type StreamConnectionDatabricksAuthenticationArgs struct {
+	// Public identifier for the Kafka client.
+	ClientId pulumi.StringInput `pulumi:"clientId"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// OAuth client secret of the Databricks service principal. The secret is sent in requests but is **never persisted to the Terraform state**. Requires Terraform 1.11 or later. Atlas never returns the stored secret: to change it, set `clientSecretWo` and bump `clientSecretWoVersion`; to keep the stored secret on update, leave them unchanged.
+	ClientSecretWo pulumi.StringPtrInput `pulumi:"clientSecretWo"`
+	// Version of the Databricks client secret used as a rotation trigger, since the write-only value itself is not stored. Change this number (e.g. increment it) whenever `clientSecretWo` changes.
+	//
+	// > **NOTE:** Changing `catalogUrl` requires setting `clientSecretWo` again, because Atlas rejects a blank secret when the catalog URL changes. Bump `clientSecretWoVersion` only when the secret value itself changes.
+	ClientSecretWoVersion pulumi.IntPtrInput `pulumi:"clientSecretWoVersion"`
+}
+
+func (StreamConnectionDatabricksAuthenticationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*StreamConnectionDatabricksAuthentication)(nil)).Elem()
+}
+
+func (i StreamConnectionDatabricksAuthenticationArgs) ToStreamConnectionDatabricksAuthenticationOutput() StreamConnectionDatabricksAuthenticationOutput {
+	return i.ToStreamConnectionDatabricksAuthenticationOutputWithContext(context.Background())
+}
+
+func (i StreamConnectionDatabricksAuthenticationArgs) ToStreamConnectionDatabricksAuthenticationOutputWithContext(ctx context.Context) StreamConnectionDatabricksAuthenticationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StreamConnectionDatabricksAuthenticationOutput)
+}
+
+func (i StreamConnectionDatabricksAuthenticationArgs) ToStreamConnectionDatabricksAuthenticationPtrOutput() StreamConnectionDatabricksAuthenticationPtrOutput {
+	return i.ToStreamConnectionDatabricksAuthenticationPtrOutputWithContext(context.Background())
+}
+
+func (i StreamConnectionDatabricksAuthenticationArgs) ToStreamConnectionDatabricksAuthenticationPtrOutputWithContext(ctx context.Context) StreamConnectionDatabricksAuthenticationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StreamConnectionDatabricksAuthenticationOutput).ToStreamConnectionDatabricksAuthenticationPtrOutputWithContext(ctx)
+}
+
+// StreamConnectionDatabricksAuthenticationPtrInput is an input type that accepts StreamConnectionDatabricksAuthenticationArgs, StreamConnectionDatabricksAuthenticationPtr and StreamConnectionDatabricksAuthenticationPtrOutput values.
+// You can construct a concrete instance of `StreamConnectionDatabricksAuthenticationPtrInput` via:
+//
+//	        StreamConnectionDatabricksAuthenticationArgs{...}
+//
+//	or:
+//
+//	        nil
+type StreamConnectionDatabricksAuthenticationPtrInput interface {
+	pulumi.Input
+
+	ToStreamConnectionDatabricksAuthenticationPtrOutput() StreamConnectionDatabricksAuthenticationPtrOutput
+	ToStreamConnectionDatabricksAuthenticationPtrOutputWithContext(context.Context) StreamConnectionDatabricksAuthenticationPtrOutput
+}
+
+type streamConnectionDatabricksAuthenticationPtrType StreamConnectionDatabricksAuthenticationArgs
+
+func StreamConnectionDatabricksAuthenticationPtr(v *StreamConnectionDatabricksAuthenticationArgs) StreamConnectionDatabricksAuthenticationPtrInput {
+	return (*streamConnectionDatabricksAuthenticationPtrType)(v)
+}
+
+func (*streamConnectionDatabricksAuthenticationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**StreamConnectionDatabricksAuthentication)(nil)).Elem()
+}
+
+func (i *streamConnectionDatabricksAuthenticationPtrType) ToStreamConnectionDatabricksAuthenticationPtrOutput() StreamConnectionDatabricksAuthenticationPtrOutput {
+	return i.ToStreamConnectionDatabricksAuthenticationPtrOutputWithContext(context.Background())
+}
+
+func (i *streamConnectionDatabricksAuthenticationPtrType) ToStreamConnectionDatabricksAuthenticationPtrOutputWithContext(ctx context.Context) StreamConnectionDatabricksAuthenticationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StreamConnectionDatabricksAuthenticationPtrOutput)
+}
+
+type StreamConnectionDatabricksAuthenticationOutput struct{ *pulumi.OutputState }
+
+func (StreamConnectionDatabricksAuthenticationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*StreamConnectionDatabricksAuthentication)(nil)).Elem()
+}
+
+func (o StreamConnectionDatabricksAuthenticationOutput) ToStreamConnectionDatabricksAuthenticationOutput() StreamConnectionDatabricksAuthenticationOutput {
+	return o
+}
+
+func (o StreamConnectionDatabricksAuthenticationOutput) ToStreamConnectionDatabricksAuthenticationOutputWithContext(ctx context.Context) StreamConnectionDatabricksAuthenticationOutput {
+	return o
+}
+
+func (o StreamConnectionDatabricksAuthenticationOutput) ToStreamConnectionDatabricksAuthenticationPtrOutput() StreamConnectionDatabricksAuthenticationPtrOutput {
+	return o.ToStreamConnectionDatabricksAuthenticationPtrOutputWithContext(context.Background())
+}
+
+func (o StreamConnectionDatabricksAuthenticationOutput) ToStreamConnectionDatabricksAuthenticationPtrOutputWithContext(ctx context.Context) StreamConnectionDatabricksAuthenticationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v StreamConnectionDatabricksAuthentication) *StreamConnectionDatabricksAuthentication {
+		return &v
+	}).(StreamConnectionDatabricksAuthenticationPtrOutput)
+}
+
+// Public identifier for the Kafka client.
+func (o StreamConnectionDatabricksAuthenticationOutput) ClientId() pulumi.StringOutput {
+	return o.ApplyT(func(v StreamConnectionDatabricksAuthentication) string { return v.ClientId }).(pulumi.StringOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// OAuth client secret of the Databricks service principal. The secret is sent in requests but is **never persisted to the Terraform state**. Requires Terraform 1.11 or later. Atlas never returns the stored secret: to change it, set `clientSecretWo` and bump `clientSecretWoVersion`; to keep the stored secret on update, leave them unchanged.
+func (o StreamConnectionDatabricksAuthenticationOutput) ClientSecretWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v StreamConnectionDatabricksAuthentication) *string { return v.ClientSecretWo }).(pulumi.StringPtrOutput)
+}
+
+// Version of the Databricks client secret used as a rotation trigger, since the write-only value itself is not stored. Change this number (e.g. increment it) whenever `clientSecretWo` changes.
+//
+// > **NOTE:** Changing `catalogUrl` requires setting `clientSecretWo` again, because Atlas rejects a blank secret when the catalog URL changes. Bump `clientSecretWoVersion` only when the secret value itself changes.
+func (o StreamConnectionDatabricksAuthenticationOutput) ClientSecretWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v StreamConnectionDatabricksAuthentication) *int { return v.ClientSecretWoVersion }).(pulumi.IntPtrOutput)
+}
+
+type StreamConnectionDatabricksAuthenticationPtrOutput struct{ *pulumi.OutputState }
+
+func (StreamConnectionDatabricksAuthenticationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**StreamConnectionDatabricksAuthentication)(nil)).Elem()
+}
+
+func (o StreamConnectionDatabricksAuthenticationPtrOutput) ToStreamConnectionDatabricksAuthenticationPtrOutput() StreamConnectionDatabricksAuthenticationPtrOutput {
+	return o
+}
+
+func (o StreamConnectionDatabricksAuthenticationPtrOutput) ToStreamConnectionDatabricksAuthenticationPtrOutputWithContext(ctx context.Context) StreamConnectionDatabricksAuthenticationPtrOutput {
+	return o
+}
+
+func (o StreamConnectionDatabricksAuthenticationPtrOutput) Elem() StreamConnectionDatabricksAuthenticationOutput {
+	return o.ApplyT(func(v *StreamConnectionDatabricksAuthentication) StreamConnectionDatabricksAuthentication {
+		if v != nil {
+			return *v
+		}
+		var ret StreamConnectionDatabricksAuthentication
+		return ret
+	}).(StreamConnectionDatabricksAuthenticationOutput)
+}
+
+// Public identifier for the Kafka client.
+func (o StreamConnectionDatabricksAuthenticationPtrOutput) ClientId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *StreamConnectionDatabricksAuthentication) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.ClientId
+	}).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// OAuth client secret of the Databricks service principal. The secret is sent in requests but is **never persisted to the Terraform state**. Requires Terraform 1.11 or later. Atlas never returns the stored secret: to change it, set `clientSecretWo` and bump `clientSecretWoVersion`; to keep the stored secret on update, leave them unchanged.
+func (o StreamConnectionDatabricksAuthenticationPtrOutput) ClientSecretWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *StreamConnectionDatabricksAuthentication) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ClientSecretWo
+	}).(pulumi.StringPtrOutput)
+}
+
+// Version of the Databricks client secret used as a rotation trigger, since the write-only value itself is not stored. Change this number (e.g. increment it) whenever `clientSecretWo` changes.
+//
+// > **NOTE:** Changing `catalogUrl` requires setting `clientSecretWo` again, because Atlas rejects a blank secret when the catalog URL changes. Bump `clientSecretWoVersion` only when the secret value itself changes.
+func (o StreamConnectionDatabricksAuthenticationPtrOutput) ClientSecretWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *StreamConnectionDatabricksAuthentication) *int {
+		if v == nil {
+			return nil
+		}
+		return v.ClientSecretWoVersion
+	}).(pulumi.IntPtrOutput)
+}
+
 type StreamConnectionDbRoleToExecute struct {
-	// The name of the role to use. Value can be  `atlasAdmin`, `readWriteAnyDatabase`, or `readAnyDatabase` if `type` is set to `BUILT_IN`, or the name of a user-defined role if `type` is set to `CUSTOM`.
 	Role string `pulumi:"role"`
-	// Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
+	// Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `DataCatalog`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
 	Type string `pulumi:"type"`
 }
 
@@ -23118,9 +23441,8 @@ type StreamConnectionDbRoleToExecuteInput interface {
 }
 
 type StreamConnectionDbRoleToExecuteArgs struct {
-	// The name of the role to use. Value can be  `atlasAdmin`, `readWriteAnyDatabase`, or `readAnyDatabase` if `type` is set to `BUILT_IN`, or the name of a user-defined role if `type` is set to `CUSTOM`.
 	Role pulumi.StringInput `pulumi:"role"`
-	// Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
+	// Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `DataCatalog`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -23201,12 +23523,11 @@ func (o StreamConnectionDbRoleToExecuteOutput) ToStreamConnectionDbRoleToExecute
 	}).(StreamConnectionDbRoleToExecutePtrOutput)
 }
 
-// The name of the role to use. Value can be  `atlasAdmin`, `readWriteAnyDatabase`, or `readAnyDatabase` if `type` is set to `BUILT_IN`, or the name of a user-defined role if `type` is set to `CUSTOM`.
 func (o StreamConnectionDbRoleToExecuteOutput) Role() pulumi.StringOutput {
 	return o.ApplyT(func(v StreamConnectionDbRoleToExecute) string { return v.Role }).(pulumi.StringOutput)
 }
 
-// Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
+// Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `DataCatalog`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
 func (o StreamConnectionDbRoleToExecuteOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v StreamConnectionDbRoleToExecute) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -23235,7 +23556,6 @@ func (o StreamConnectionDbRoleToExecutePtrOutput) Elem() StreamConnectionDbRoleT
 	}).(StreamConnectionDbRoleToExecuteOutput)
 }
 
-// The name of the role to use. Value can be  `atlasAdmin`, `readWriteAnyDatabase`, or `readAnyDatabase` if `type` is set to `BUILT_IN`, or the name of a user-defined role if `type` is set to `CUSTOM`.
 func (o StreamConnectionDbRoleToExecutePtrOutput) Role() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *StreamConnectionDbRoleToExecute) *string {
 		if v == nil {
@@ -23245,7 +23565,7 @@ func (o StreamConnectionDbRoleToExecutePtrOutput) Role() pulumi.StringPtrOutput 
 	}).(pulumi.StringPtrOutput)
 }
 
-// Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
+// Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `DataCatalog`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
 func (o StreamConnectionDbRoleToExecutePtrOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *StreamConnectionDbRoleToExecute) *string {
 		if v == nil {
@@ -23256,11 +23576,13 @@ func (o StreamConnectionDbRoleToExecutePtrOutput) Type() pulumi.StringPtrOutput 
 }
 
 type StreamConnectionFailoverAuthentication struct {
+	// AWS configurations for AWS-based connection types.
+	Aws *StreamConnectionFailoverAuthenticationAws `pulumi:"aws"`
 	// OIDC client identifier for authentication to the Kafka cluster.
 	ClientId *string `pulumi:"clientId"`
 	// OIDC client secret for authentication to the Kafka cluster.
 	ClientSecret *string `pulumi:"clientSecret"`
-	// Style of authentication. Can be one of PLAIN, SCRAM-256, SCRAM-512, or OAUTHBEARER.
+	// Method of authentication. Value can be `PLAIN`, `SCRAM-256`, `SCRAM-512`, `OAUTHBEARER`, or `AWS_MSK_IAM`.
 	Mechanism *string `pulumi:"mechanism"`
 	// SASL OAUTHBEARER authentication method. Currently, only OIDC is supported.
 	Method *string `pulumi:"method"`
@@ -23294,11 +23616,13 @@ type StreamConnectionFailoverAuthenticationInput interface {
 }
 
 type StreamConnectionFailoverAuthenticationArgs struct {
+	// AWS configurations for AWS-based connection types.
+	Aws StreamConnectionFailoverAuthenticationAwsPtrInput `pulumi:"aws"`
 	// OIDC client identifier for authentication to the Kafka cluster.
 	ClientId pulumi.StringPtrInput `pulumi:"clientId"`
 	// OIDC client secret for authentication to the Kafka cluster.
 	ClientSecret pulumi.StringPtrInput `pulumi:"clientSecret"`
-	// Style of authentication. Can be one of PLAIN, SCRAM-256, SCRAM-512, or OAUTHBEARER.
+	// Method of authentication. Value can be `PLAIN`, `SCRAM-256`, `SCRAM-512`, `OAUTHBEARER`, or `AWS_MSK_IAM`.
 	Mechanism pulumi.StringPtrInput `pulumi:"mechanism"`
 	// SASL OAUTHBEARER authentication method. Currently, only OIDC is supported.
 	Method pulumi.StringPtrInput `pulumi:"method"`
@@ -23397,6 +23721,13 @@ func (o StreamConnectionFailoverAuthenticationOutput) ToStreamConnectionFailover
 	}).(StreamConnectionFailoverAuthenticationPtrOutput)
 }
 
+// AWS configurations for AWS-based connection types.
+func (o StreamConnectionFailoverAuthenticationOutput) Aws() StreamConnectionFailoverAuthenticationAwsPtrOutput {
+	return o.ApplyT(func(v StreamConnectionFailoverAuthentication) *StreamConnectionFailoverAuthenticationAws {
+		return v.Aws
+	}).(StreamConnectionFailoverAuthenticationAwsPtrOutput)
+}
+
 // OIDC client identifier for authentication to the Kafka cluster.
 func (o StreamConnectionFailoverAuthenticationOutput) ClientId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StreamConnectionFailoverAuthentication) *string { return v.ClientId }).(pulumi.StringPtrOutput)
@@ -23407,7 +23738,7 @@ func (o StreamConnectionFailoverAuthenticationOutput) ClientSecret() pulumi.Stri
 	return o.ApplyT(func(v StreamConnectionFailoverAuthentication) *string { return v.ClientSecret }).(pulumi.StringPtrOutput)
 }
 
-// Style of authentication. Can be one of PLAIN, SCRAM-256, SCRAM-512, or OAUTHBEARER.
+// Method of authentication. Value can be `PLAIN`, `SCRAM-256`, `SCRAM-512`, `OAUTHBEARER`, or `AWS_MSK_IAM`.
 func (o StreamConnectionFailoverAuthenticationOutput) Mechanism() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StreamConnectionFailoverAuthentication) *string { return v.Mechanism }).(pulumi.StringPtrOutput)
 }
@@ -23481,6 +23812,16 @@ func (o StreamConnectionFailoverAuthenticationPtrOutput) Elem() StreamConnection
 	}).(StreamConnectionFailoverAuthenticationOutput)
 }
 
+// AWS configurations for AWS-based connection types.
+func (o StreamConnectionFailoverAuthenticationPtrOutput) Aws() StreamConnectionFailoverAuthenticationAwsPtrOutput {
+	return o.ApplyT(func(v *StreamConnectionFailoverAuthentication) *StreamConnectionFailoverAuthenticationAws {
+		if v == nil {
+			return nil
+		}
+		return v.Aws
+	}).(StreamConnectionFailoverAuthenticationAwsPtrOutput)
+}
+
 // OIDC client identifier for authentication to the Kafka cluster.
 func (o StreamConnectionFailoverAuthenticationPtrOutput) ClientId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *StreamConnectionFailoverAuthentication) *string {
@@ -23501,7 +23842,7 @@ func (o StreamConnectionFailoverAuthenticationPtrOutput) ClientSecret() pulumi.S
 	}).(pulumi.StringPtrOutput)
 }
 
-// Style of authentication. Can be one of PLAIN, SCRAM-256, SCRAM-512, or OAUTHBEARER.
+// Method of authentication. Value can be `PLAIN`, `SCRAM-256`, `SCRAM-512`, `OAUTHBEARER`, or `AWS_MSK_IAM`.
 func (o StreamConnectionFailoverAuthenticationPtrOutput) Mechanism() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *StreamConnectionFailoverAuthentication) *string {
 		if v == nil {
@@ -23598,6 +23939,143 @@ func (o StreamConnectionFailoverAuthenticationPtrOutput) Username() pulumi.Strin
 			return nil
 		}
 		return v.Username
+	}).(pulumi.StringPtrOutput)
+}
+
+type StreamConnectionFailoverAuthenticationAws struct {
+	// Amazon Resource Name (ARN) that identifies the Amazon Web Services (AWS) Identity and Access Management (IAM) role that MongoDB Cloud assumes when it accesses resources in your AWS account.
+	RoleArn string `pulumi:"roleArn"`
+}
+
+// StreamConnectionFailoverAuthenticationAwsInput is an input type that accepts StreamConnectionFailoverAuthenticationAwsArgs and StreamConnectionFailoverAuthenticationAwsOutput values.
+// You can construct a concrete instance of `StreamConnectionFailoverAuthenticationAwsInput` via:
+//
+//	StreamConnectionFailoverAuthenticationAwsArgs{...}
+type StreamConnectionFailoverAuthenticationAwsInput interface {
+	pulumi.Input
+
+	ToStreamConnectionFailoverAuthenticationAwsOutput() StreamConnectionFailoverAuthenticationAwsOutput
+	ToStreamConnectionFailoverAuthenticationAwsOutputWithContext(context.Context) StreamConnectionFailoverAuthenticationAwsOutput
+}
+
+type StreamConnectionFailoverAuthenticationAwsArgs struct {
+	// Amazon Resource Name (ARN) that identifies the Amazon Web Services (AWS) Identity and Access Management (IAM) role that MongoDB Cloud assumes when it accesses resources in your AWS account.
+	RoleArn pulumi.StringInput `pulumi:"roleArn"`
+}
+
+func (StreamConnectionFailoverAuthenticationAwsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*StreamConnectionFailoverAuthenticationAws)(nil)).Elem()
+}
+
+func (i StreamConnectionFailoverAuthenticationAwsArgs) ToStreamConnectionFailoverAuthenticationAwsOutput() StreamConnectionFailoverAuthenticationAwsOutput {
+	return i.ToStreamConnectionFailoverAuthenticationAwsOutputWithContext(context.Background())
+}
+
+func (i StreamConnectionFailoverAuthenticationAwsArgs) ToStreamConnectionFailoverAuthenticationAwsOutputWithContext(ctx context.Context) StreamConnectionFailoverAuthenticationAwsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StreamConnectionFailoverAuthenticationAwsOutput)
+}
+
+func (i StreamConnectionFailoverAuthenticationAwsArgs) ToStreamConnectionFailoverAuthenticationAwsPtrOutput() StreamConnectionFailoverAuthenticationAwsPtrOutput {
+	return i.ToStreamConnectionFailoverAuthenticationAwsPtrOutputWithContext(context.Background())
+}
+
+func (i StreamConnectionFailoverAuthenticationAwsArgs) ToStreamConnectionFailoverAuthenticationAwsPtrOutputWithContext(ctx context.Context) StreamConnectionFailoverAuthenticationAwsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StreamConnectionFailoverAuthenticationAwsOutput).ToStreamConnectionFailoverAuthenticationAwsPtrOutputWithContext(ctx)
+}
+
+// StreamConnectionFailoverAuthenticationAwsPtrInput is an input type that accepts StreamConnectionFailoverAuthenticationAwsArgs, StreamConnectionFailoverAuthenticationAwsPtr and StreamConnectionFailoverAuthenticationAwsPtrOutput values.
+// You can construct a concrete instance of `StreamConnectionFailoverAuthenticationAwsPtrInput` via:
+//
+//	        StreamConnectionFailoverAuthenticationAwsArgs{...}
+//
+//	or:
+//
+//	        nil
+type StreamConnectionFailoverAuthenticationAwsPtrInput interface {
+	pulumi.Input
+
+	ToStreamConnectionFailoverAuthenticationAwsPtrOutput() StreamConnectionFailoverAuthenticationAwsPtrOutput
+	ToStreamConnectionFailoverAuthenticationAwsPtrOutputWithContext(context.Context) StreamConnectionFailoverAuthenticationAwsPtrOutput
+}
+
+type streamConnectionFailoverAuthenticationAwsPtrType StreamConnectionFailoverAuthenticationAwsArgs
+
+func StreamConnectionFailoverAuthenticationAwsPtr(v *StreamConnectionFailoverAuthenticationAwsArgs) StreamConnectionFailoverAuthenticationAwsPtrInput {
+	return (*streamConnectionFailoverAuthenticationAwsPtrType)(v)
+}
+
+func (*streamConnectionFailoverAuthenticationAwsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**StreamConnectionFailoverAuthenticationAws)(nil)).Elem()
+}
+
+func (i *streamConnectionFailoverAuthenticationAwsPtrType) ToStreamConnectionFailoverAuthenticationAwsPtrOutput() StreamConnectionFailoverAuthenticationAwsPtrOutput {
+	return i.ToStreamConnectionFailoverAuthenticationAwsPtrOutputWithContext(context.Background())
+}
+
+func (i *streamConnectionFailoverAuthenticationAwsPtrType) ToStreamConnectionFailoverAuthenticationAwsPtrOutputWithContext(ctx context.Context) StreamConnectionFailoverAuthenticationAwsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StreamConnectionFailoverAuthenticationAwsPtrOutput)
+}
+
+type StreamConnectionFailoverAuthenticationAwsOutput struct{ *pulumi.OutputState }
+
+func (StreamConnectionFailoverAuthenticationAwsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*StreamConnectionFailoverAuthenticationAws)(nil)).Elem()
+}
+
+func (o StreamConnectionFailoverAuthenticationAwsOutput) ToStreamConnectionFailoverAuthenticationAwsOutput() StreamConnectionFailoverAuthenticationAwsOutput {
+	return o
+}
+
+func (o StreamConnectionFailoverAuthenticationAwsOutput) ToStreamConnectionFailoverAuthenticationAwsOutputWithContext(ctx context.Context) StreamConnectionFailoverAuthenticationAwsOutput {
+	return o
+}
+
+func (o StreamConnectionFailoverAuthenticationAwsOutput) ToStreamConnectionFailoverAuthenticationAwsPtrOutput() StreamConnectionFailoverAuthenticationAwsPtrOutput {
+	return o.ToStreamConnectionFailoverAuthenticationAwsPtrOutputWithContext(context.Background())
+}
+
+func (o StreamConnectionFailoverAuthenticationAwsOutput) ToStreamConnectionFailoverAuthenticationAwsPtrOutputWithContext(ctx context.Context) StreamConnectionFailoverAuthenticationAwsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v StreamConnectionFailoverAuthenticationAws) *StreamConnectionFailoverAuthenticationAws {
+		return &v
+	}).(StreamConnectionFailoverAuthenticationAwsPtrOutput)
+}
+
+// Amazon Resource Name (ARN) that identifies the Amazon Web Services (AWS) Identity and Access Management (IAM) role that MongoDB Cloud assumes when it accesses resources in your AWS account.
+func (o StreamConnectionFailoverAuthenticationAwsOutput) RoleArn() pulumi.StringOutput {
+	return o.ApplyT(func(v StreamConnectionFailoverAuthenticationAws) string { return v.RoleArn }).(pulumi.StringOutput)
+}
+
+type StreamConnectionFailoverAuthenticationAwsPtrOutput struct{ *pulumi.OutputState }
+
+func (StreamConnectionFailoverAuthenticationAwsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**StreamConnectionFailoverAuthenticationAws)(nil)).Elem()
+}
+
+func (o StreamConnectionFailoverAuthenticationAwsPtrOutput) ToStreamConnectionFailoverAuthenticationAwsPtrOutput() StreamConnectionFailoverAuthenticationAwsPtrOutput {
+	return o
+}
+
+func (o StreamConnectionFailoverAuthenticationAwsPtrOutput) ToStreamConnectionFailoverAuthenticationAwsPtrOutputWithContext(ctx context.Context) StreamConnectionFailoverAuthenticationAwsPtrOutput {
+	return o
+}
+
+func (o StreamConnectionFailoverAuthenticationAwsPtrOutput) Elem() StreamConnectionFailoverAuthenticationAwsOutput {
+	return o.ApplyT(func(v *StreamConnectionFailoverAuthenticationAws) StreamConnectionFailoverAuthenticationAws {
+		if v != nil {
+			return *v
+		}
+		var ret StreamConnectionFailoverAuthenticationAws
+		return ret
+	}).(StreamConnectionFailoverAuthenticationAwsOutput)
+}
+
+// Amazon Resource Name (ARN) that identifies the Amazon Web Services (AWS) Identity and Access Management (IAM) role that MongoDB Cloud assumes when it accesses resources in your AWS account.
+func (o StreamConnectionFailoverAuthenticationAwsPtrOutput) RoleArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *StreamConnectionFailoverAuthenticationAws) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.RoleArn
 	}).(pulumi.StringPtrOutput)
 }
 
@@ -23895,7 +24373,7 @@ func (o StreamConnectionFailoverNetworkingPtrOutput) Access() StreamConnectionFa
 }
 
 type StreamConnectionFailoverNetworkingAccess struct {
-	// Reserved. Will be used by `PRIVATE_LINK` connection type.
+	// Reserved. Will be used by `PRIVATE_LINK` connection type. Setting this field with any other networking access type returns a validation error.
 	ConnectionId *string `pulumi:"connectionId"`
 	// Reserved. Will be used by `PRIVATE_LINK` connection type.
 	Name *string `pulumi:"name"`
@@ -23917,7 +24395,7 @@ type StreamConnectionFailoverNetworkingAccessInput interface {
 }
 
 type StreamConnectionFailoverNetworkingAccessArgs struct {
-	// Reserved. Will be used by `PRIVATE_LINK` connection type.
+	// Reserved. Will be used by `PRIVATE_LINK` connection type. Setting this field with any other networking access type returns a validation error.
 	ConnectionId pulumi.StringPtrInput `pulumi:"connectionId"`
 	// Reserved. Will be used by `PRIVATE_LINK` connection type.
 	Name pulumi.StringPtrInput `pulumi:"name"`
@@ -24004,7 +24482,7 @@ func (o StreamConnectionFailoverNetworkingAccessOutput) ToStreamConnectionFailov
 	}).(StreamConnectionFailoverNetworkingAccessPtrOutput)
 }
 
-// Reserved. Will be used by `PRIVATE_LINK` connection type.
+// Reserved. Will be used by `PRIVATE_LINK` connection type. Setting this field with any other networking access type returns a validation error.
 func (o StreamConnectionFailoverNetworkingAccessOutput) ConnectionId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StreamConnectionFailoverNetworkingAccess) *string { return v.ConnectionId }).(pulumi.StringPtrOutput)
 }
@@ -24048,7 +24526,7 @@ func (o StreamConnectionFailoverNetworkingAccessPtrOutput) Elem() StreamConnecti
 	}).(StreamConnectionFailoverNetworkingAccessOutput)
 }
 
-// Reserved. Will be used by `PRIVATE_LINK` connection type.
+// Reserved. Will be used by `PRIVATE_LINK` connection type. Setting this field with any other networking access type returns a validation error.
 func (o StreamConnectionFailoverNetworkingAccessPtrOutput) ConnectionId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *StreamConnectionFailoverNetworkingAccess) *string {
 		if v == nil {
@@ -25185,6 +25663,364 @@ func (o StreamConnectionSecurityPtrOutput) Protocol() pulumi.StringPtrOutput {
 			return nil
 		}
 		return v.Protocol
+	}).(pulumi.StringPtrOutput)
+}
+
+type StreamConnectionSnowflake struct {
+	// Credentials of the Snowflake service user used to authenticate to the Snowflake Horizon catalog. See Snowflake Authentication.
+	Authentication StreamConnectionSnowflakeAuthentication `pulumi:"authentication"`
+}
+
+// StreamConnectionSnowflakeInput is an input type that accepts StreamConnectionSnowflakeArgs and StreamConnectionSnowflakeOutput values.
+// You can construct a concrete instance of `StreamConnectionSnowflakeInput` via:
+//
+//	StreamConnectionSnowflakeArgs{...}
+type StreamConnectionSnowflakeInput interface {
+	pulumi.Input
+
+	ToStreamConnectionSnowflakeOutput() StreamConnectionSnowflakeOutput
+	ToStreamConnectionSnowflakeOutputWithContext(context.Context) StreamConnectionSnowflakeOutput
+}
+
+type StreamConnectionSnowflakeArgs struct {
+	// Credentials of the Snowflake service user used to authenticate to the Snowflake Horizon catalog. See Snowflake Authentication.
+	Authentication StreamConnectionSnowflakeAuthenticationInput `pulumi:"authentication"`
+}
+
+func (StreamConnectionSnowflakeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*StreamConnectionSnowflake)(nil)).Elem()
+}
+
+func (i StreamConnectionSnowflakeArgs) ToStreamConnectionSnowflakeOutput() StreamConnectionSnowflakeOutput {
+	return i.ToStreamConnectionSnowflakeOutputWithContext(context.Background())
+}
+
+func (i StreamConnectionSnowflakeArgs) ToStreamConnectionSnowflakeOutputWithContext(ctx context.Context) StreamConnectionSnowflakeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StreamConnectionSnowflakeOutput)
+}
+
+func (i StreamConnectionSnowflakeArgs) ToStreamConnectionSnowflakePtrOutput() StreamConnectionSnowflakePtrOutput {
+	return i.ToStreamConnectionSnowflakePtrOutputWithContext(context.Background())
+}
+
+func (i StreamConnectionSnowflakeArgs) ToStreamConnectionSnowflakePtrOutputWithContext(ctx context.Context) StreamConnectionSnowflakePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StreamConnectionSnowflakeOutput).ToStreamConnectionSnowflakePtrOutputWithContext(ctx)
+}
+
+// StreamConnectionSnowflakePtrInput is an input type that accepts StreamConnectionSnowflakeArgs, StreamConnectionSnowflakePtr and StreamConnectionSnowflakePtrOutput values.
+// You can construct a concrete instance of `StreamConnectionSnowflakePtrInput` via:
+//
+//	        StreamConnectionSnowflakeArgs{...}
+//
+//	or:
+//
+//	        nil
+type StreamConnectionSnowflakePtrInput interface {
+	pulumi.Input
+
+	ToStreamConnectionSnowflakePtrOutput() StreamConnectionSnowflakePtrOutput
+	ToStreamConnectionSnowflakePtrOutputWithContext(context.Context) StreamConnectionSnowflakePtrOutput
+}
+
+type streamConnectionSnowflakePtrType StreamConnectionSnowflakeArgs
+
+func StreamConnectionSnowflakePtr(v *StreamConnectionSnowflakeArgs) StreamConnectionSnowflakePtrInput {
+	return (*streamConnectionSnowflakePtrType)(v)
+}
+
+func (*streamConnectionSnowflakePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**StreamConnectionSnowflake)(nil)).Elem()
+}
+
+func (i *streamConnectionSnowflakePtrType) ToStreamConnectionSnowflakePtrOutput() StreamConnectionSnowflakePtrOutput {
+	return i.ToStreamConnectionSnowflakePtrOutputWithContext(context.Background())
+}
+
+func (i *streamConnectionSnowflakePtrType) ToStreamConnectionSnowflakePtrOutputWithContext(ctx context.Context) StreamConnectionSnowflakePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StreamConnectionSnowflakePtrOutput)
+}
+
+type StreamConnectionSnowflakeOutput struct{ *pulumi.OutputState }
+
+func (StreamConnectionSnowflakeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*StreamConnectionSnowflake)(nil)).Elem()
+}
+
+func (o StreamConnectionSnowflakeOutput) ToStreamConnectionSnowflakeOutput() StreamConnectionSnowflakeOutput {
+	return o
+}
+
+func (o StreamConnectionSnowflakeOutput) ToStreamConnectionSnowflakeOutputWithContext(ctx context.Context) StreamConnectionSnowflakeOutput {
+	return o
+}
+
+func (o StreamConnectionSnowflakeOutput) ToStreamConnectionSnowflakePtrOutput() StreamConnectionSnowflakePtrOutput {
+	return o.ToStreamConnectionSnowflakePtrOutputWithContext(context.Background())
+}
+
+func (o StreamConnectionSnowflakeOutput) ToStreamConnectionSnowflakePtrOutputWithContext(ctx context.Context) StreamConnectionSnowflakePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v StreamConnectionSnowflake) *StreamConnectionSnowflake {
+		return &v
+	}).(StreamConnectionSnowflakePtrOutput)
+}
+
+// Credentials of the Snowflake service user used to authenticate to the Snowflake Horizon catalog. See Snowflake Authentication.
+func (o StreamConnectionSnowflakeOutput) Authentication() StreamConnectionSnowflakeAuthenticationOutput {
+	return o.ApplyT(func(v StreamConnectionSnowflake) StreamConnectionSnowflakeAuthentication { return v.Authentication }).(StreamConnectionSnowflakeAuthenticationOutput)
+}
+
+type StreamConnectionSnowflakePtrOutput struct{ *pulumi.OutputState }
+
+func (StreamConnectionSnowflakePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**StreamConnectionSnowflake)(nil)).Elem()
+}
+
+func (o StreamConnectionSnowflakePtrOutput) ToStreamConnectionSnowflakePtrOutput() StreamConnectionSnowflakePtrOutput {
+	return o
+}
+
+func (o StreamConnectionSnowflakePtrOutput) ToStreamConnectionSnowflakePtrOutputWithContext(ctx context.Context) StreamConnectionSnowflakePtrOutput {
+	return o
+}
+
+func (o StreamConnectionSnowflakePtrOutput) Elem() StreamConnectionSnowflakeOutput {
+	return o.ApplyT(func(v *StreamConnectionSnowflake) StreamConnectionSnowflake {
+		if v != nil {
+			return *v
+		}
+		var ret StreamConnectionSnowflake
+		return ret
+	}).(StreamConnectionSnowflakeOutput)
+}
+
+// Credentials of the Snowflake service user used to authenticate to the Snowflake Horizon catalog. See Snowflake Authentication.
+func (o StreamConnectionSnowflakePtrOutput) Authentication() StreamConnectionSnowflakeAuthenticationPtrOutput {
+	return o.ApplyT(func(v *StreamConnectionSnowflake) *StreamConnectionSnowflakeAuthentication {
+		if v == nil {
+			return nil
+		}
+		return &v.Authentication
+	}).(StreamConnectionSnowflakeAuthenticationPtrOutput)
+}
+
+type StreamConnectionSnowflakeAuthentication struct {
+	// Snowflake account identifier.
+	Account string `pulumi:"account"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Private key of the service user's key pair. The key is sent in requests but is **never persisted to the Terraform state**. Requires Terraform 1.11 or later. Atlas never returns the stored key: to change it, set `privateKeyWo` and bump `privateKeyWoVersion`; to keep the stored key on update, leave them unchanged.
+	PrivateKeyWo *string `pulumi:"privateKeyWo"`
+	// Version of the Snowflake private key used as a rotation trigger, since the write-only value itself is not stored. Change this number (e.g. increment it) whenever `privateKeyWo` changes.
+	//
+	// > **NOTE:** Changing `catalogUrl` requires setting `privateKeyWo` again, because Atlas rejects a blank private key when the catalog URL changes. Bump `privateKeyWoVersion` only when the private key itself changes.
+	PrivateKeyWoVersion *int   `pulumi:"privateKeyWoVersion"`
+	Role                string `pulumi:"role"`
+	// Snowflake service user.
+	User string `pulumi:"user"`
+}
+
+// StreamConnectionSnowflakeAuthenticationInput is an input type that accepts StreamConnectionSnowflakeAuthenticationArgs and StreamConnectionSnowflakeAuthenticationOutput values.
+// You can construct a concrete instance of `StreamConnectionSnowflakeAuthenticationInput` via:
+//
+//	StreamConnectionSnowflakeAuthenticationArgs{...}
+type StreamConnectionSnowflakeAuthenticationInput interface {
+	pulumi.Input
+
+	ToStreamConnectionSnowflakeAuthenticationOutput() StreamConnectionSnowflakeAuthenticationOutput
+	ToStreamConnectionSnowflakeAuthenticationOutputWithContext(context.Context) StreamConnectionSnowflakeAuthenticationOutput
+}
+
+type StreamConnectionSnowflakeAuthenticationArgs struct {
+	// Snowflake account identifier.
+	Account pulumi.StringInput `pulumi:"account"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Private key of the service user's key pair. The key is sent in requests but is **never persisted to the Terraform state**. Requires Terraform 1.11 or later. Atlas never returns the stored key: to change it, set `privateKeyWo` and bump `privateKeyWoVersion`; to keep the stored key on update, leave them unchanged.
+	PrivateKeyWo pulumi.StringPtrInput `pulumi:"privateKeyWo"`
+	// Version of the Snowflake private key used as a rotation trigger, since the write-only value itself is not stored. Change this number (e.g. increment it) whenever `privateKeyWo` changes.
+	//
+	// > **NOTE:** Changing `catalogUrl` requires setting `privateKeyWo` again, because Atlas rejects a blank private key when the catalog URL changes. Bump `privateKeyWoVersion` only when the private key itself changes.
+	PrivateKeyWoVersion pulumi.IntPtrInput `pulumi:"privateKeyWoVersion"`
+	Role                pulumi.StringInput `pulumi:"role"`
+	// Snowflake service user.
+	User pulumi.StringInput `pulumi:"user"`
+}
+
+func (StreamConnectionSnowflakeAuthenticationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*StreamConnectionSnowflakeAuthentication)(nil)).Elem()
+}
+
+func (i StreamConnectionSnowflakeAuthenticationArgs) ToStreamConnectionSnowflakeAuthenticationOutput() StreamConnectionSnowflakeAuthenticationOutput {
+	return i.ToStreamConnectionSnowflakeAuthenticationOutputWithContext(context.Background())
+}
+
+func (i StreamConnectionSnowflakeAuthenticationArgs) ToStreamConnectionSnowflakeAuthenticationOutputWithContext(ctx context.Context) StreamConnectionSnowflakeAuthenticationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StreamConnectionSnowflakeAuthenticationOutput)
+}
+
+func (i StreamConnectionSnowflakeAuthenticationArgs) ToStreamConnectionSnowflakeAuthenticationPtrOutput() StreamConnectionSnowflakeAuthenticationPtrOutput {
+	return i.ToStreamConnectionSnowflakeAuthenticationPtrOutputWithContext(context.Background())
+}
+
+func (i StreamConnectionSnowflakeAuthenticationArgs) ToStreamConnectionSnowflakeAuthenticationPtrOutputWithContext(ctx context.Context) StreamConnectionSnowflakeAuthenticationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StreamConnectionSnowflakeAuthenticationOutput).ToStreamConnectionSnowflakeAuthenticationPtrOutputWithContext(ctx)
+}
+
+// StreamConnectionSnowflakeAuthenticationPtrInput is an input type that accepts StreamConnectionSnowflakeAuthenticationArgs, StreamConnectionSnowflakeAuthenticationPtr and StreamConnectionSnowflakeAuthenticationPtrOutput values.
+// You can construct a concrete instance of `StreamConnectionSnowflakeAuthenticationPtrInput` via:
+//
+//	        StreamConnectionSnowflakeAuthenticationArgs{...}
+//
+//	or:
+//
+//	        nil
+type StreamConnectionSnowflakeAuthenticationPtrInput interface {
+	pulumi.Input
+
+	ToStreamConnectionSnowflakeAuthenticationPtrOutput() StreamConnectionSnowflakeAuthenticationPtrOutput
+	ToStreamConnectionSnowflakeAuthenticationPtrOutputWithContext(context.Context) StreamConnectionSnowflakeAuthenticationPtrOutput
+}
+
+type streamConnectionSnowflakeAuthenticationPtrType StreamConnectionSnowflakeAuthenticationArgs
+
+func StreamConnectionSnowflakeAuthenticationPtr(v *StreamConnectionSnowflakeAuthenticationArgs) StreamConnectionSnowflakeAuthenticationPtrInput {
+	return (*streamConnectionSnowflakeAuthenticationPtrType)(v)
+}
+
+func (*streamConnectionSnowflakeAuthenticationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**StreamConnectionSnowflakeAuthentication)(nil)).Elem()
+}
+
+func (i *streamConnectionSnowflakeAuthenticationPtrType) ToStreamConnectionSnowflakeAuthenticationPtrOutput() StreamConnectionSnowflakeAuthenticationPtrOutput {
+	return i.ToStreamConnectionSnowflakeAuthenticationPtrOutputWithContext(context.Background())
+}
+
+func (i *streamConnectionSnowflakeAuthenticationPtrType) ToStreamConnectionSnowflakeAuthenticationPtrOutputWithContext(ctx context.Context) StreamConnectionSnowflakeAuthenticationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StreamConnectionSnowflakeAuthenticationPtrOutput)
+}
+
+type StreamConnectionSnowflakeAuthenticationOutput struct{ *pulumi.OutputState }
+
+func (StreamConnectionSnowflakeAuthenticationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*StreamConnectionSnowflakeAuthentication)(nil)).Elem()
+}
+
+func (o StreamConnectionSnowflakeAuthenticationOutput) ToStreamConnectionSnowflakeAuthenticationOutput() StreamConnectionSnowflakeAuthenticationOutput {
+	return o
+}
+
+func (o StreamConnectionSnowflakeAuthenticationOutput) ToStreamConnectionSnowflakeAuthenticationOutputWithContext(ctx context.Context) StreamConnectionSnowflakeAuthenticationOutput {
+	return o
+}
+
+func (o StreamConnectionSnowflakeAuthenticationOutput) ToStreamConnectionSnowflakeAuthenticationPtrOutput() StreamConnectionSnowflakeAuthenticationPtrOutput {
+	return o.ToStreamConnectionSnowflakeAuthenticationPtrOutputWithContext(context.Background())
+}
+
+func (o StreamConnectionSnowflakeAuthenticationOutput) ToStreamConnectionSnowflakeAuthenticationPtrOutputWithContext(ctx context.Context) StreamConnectionSnowflakeAuthenticationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v StreamConnectionSnowflakeAuthentication) *StreamConnectionSnowflakeAuthentication {
+		return &v
+	}).(StreamConnectionSnowflakeAuthenticationPtrOutput)
+}
+
+// Snowflake account identifier.
+func (o StreamConnectionSnowflakeAuthenticationOutput) Account() pulumi.StringOutput {
+	return o.ApplyT(func(v StreamConnectionSnowflakeAuthentication) string { return v.Account }).(pulumi.StringOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// Private key of the service user's key pair. The key is sent in requests but is **never persisted to the Terraform state**. Requires Terraform 1.11 or later. Atlas never returns the stored key: to change it, set `privateKeyWo` and bump `privateKeyWoVersion`; to keep the stored key on update, leave them unchanged.
+func (o StreamConnectionSnowflakeAuthenticationOutput) PrivateKeyWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v StreamConnectionSnowflakeAuthentication) *string { return v.PrivateKeyWo }).(pulumi.StringPtrOutput)
+}
+
+// Version of the Snowflake private key used as a rotation trigger, since the write-only value itself is not stored. Change this number (e.g. increment it) whenever `privateKeyWo` changes.
+//
+// > **NOTE:** Changing `catalogUrl` requires setting `privateKeyWo` again, because Atlas rejects a blank private key when the catalog URL changes. Bump `privateKeyWoVersion` only when the private key itself changes.
+func (o StreamConnectionSnowflakeAuthenticationOutput) PrivateKeyWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v StreamConnectionSnowflakeAuthentication) *int { return v.PrivateKeyWoVersion }).(pulumi.IntPtrOutput)
+}
+
+func (o StreamConnectionSnowflakeAuthenticationOutput) Role() pulumi.StringOutput {
+	return o.ApplyT(func(v StreamConnectionSnowflakeAuthentication) string { return v.Role }).(pulumi.StringOutput)
+}
+
+// Snowflake service user.
+func (o StreamConnectionSnowflakeAuthenticationOutput) User() pulumi.StringOutput {
+	return o.ApplyT(func(v StreamConnectionSnowflakeAuthentication) string { return v.User }).(pulumi.StringOutput)
+}
+
+type StreamConnectionSnowflakeAuthenticationPtrOutput struct{ *pulumi.OutputState }
+
+func (StreamConnectionSnowflakeAuthenticationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**StreamConnectionSnowflakeAuthentication)(nil)).Elem()
+}
+
+func (o StreamConnectionSnowflakeAuthenticationPtrOutput) ToStreamConnectionSnowflakeAuthenticationPtrOutput() StreamConnectionSnowflakeAuthenticationPtrOutput {
+	return o
+}
+
+func (o StreamConnectionSnowflakeAuthenticationPtrOutput) ToStreamConnectionSnowflakeAuthenticationPtrOutputWithContext(ctx context.Context) StreamConnectionSnowflakeAuthenticationPtrOutput {
+	return o
+}
+
+func (o StreamConnectionSnowflakeAuthenticationPtrOutput) Elem() StreamConnectionSnowflakeAuthenticationOutput {
+	return o.ApplyT(func(v *StreamConnectionSnowflakeAuthentication) StreamConnectionSnowflakeAuthentication {
+		if v != nil {
+			return *v
+		}
+		var ret StreamConnectionSnowflakeAuthentication
+		return ret
+	}).(StreamConnectionSnowflakeAuthenticationOutput)
+}
+
+// Snowflake account identifier.
+func (o StreamConnectionSnowflakeAuthenticationPtrOutput) Account() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *StreamConnectionSnowflakeAuthentication) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Account
+	}).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// Private key of the service user's key pair. The key is sent in requests but is **never persisted to the Terraform state**. Requires Terraform 1.11 or later. Atlas never returns the stored key: to change it, set `privateKeyWo` and bump `privateKeyWoVersion`; to keep the stored key on update, leave them unchanged.
+func (o StreamConnectionSnowflakeAuthenticationPtrOutput) PrivateKeyWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *StreamConnectionSnowflakeAuthentication) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PrivateKeyWo
+	}).(pulumi.StringPtrOutput)
+}
+
+// Version of the Snowflake private key used as a rotation trigger, since the write-only value itself is not stored. Change this number (e.g. increment it) whenever `privateKeyWo` changes.
+//
+// > **NOTE:** Changing `catalogUrl` requires setting `privateKeyWo` again, because Atlas rejects a blank private key when the catalog URL changes. Bump `privateKeyWoVersion` only when the private key itself changes.
+func (o StreamConnectionSnowflakeAuthenticationPtrOutput) PrivateKeyWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *StreamConnectionSnowflakeAuthentication) *int {
+		if v == nil {
+			return nil
+		}
+		return v.PrivateKeyWoVersion
+	}).(pulumi.IntPtrOutput)
+}
+
+func (o StreamConnectionSnowflakeAuthenticationPtrOutput) Role() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *StreamConnectionSnowflakeAuthentication) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Role
+	}).(pulumi.StringPtrOutput)
+}
+
+// Snowflake service user.
+func (o StreamConnectionSnowflakeAuthenticationPtrOutput) User() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *StreamConnectionSnowflakeAuthentication) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.User
 	}).(pulumi.StringPtrOutput)
 }
 
@@ -67817,7 +68653,7 @@ func (o GetSharedTierSnapshotsResultArrayOutput) Index(i pulumi.IntInput) GetSha
 type GetStreamConnectionAuthentication struct {
 	// AWS configuration used for `AWS_MSK_IAM` authentication. See authentication AWS.
 	Aws GetStreamConnectionAuthenticationAws `pulumi:"aws"`
-	// Public identifier for the Kafka client.
+	// OAuth client ID of the Databricks service principal.
 	ClientId string `pulumi:"clientId"`
 	// Secret known only to the Kafka client and the authorization server.
 	ClientSecret string `pulumi:"clientSecret"`
@@ -67851,7 +68687,7 @@ type GetStreamConnectionAuthenticationInput interface {
 type GetStreamConnectionAuthenticationArgs struct {
 	// AWS configuration used for `AWS_MSK_IAM` authentication. See authentication AWS.
 	Aws GetStreamConnectionAuthenticationAwsInput `pulumi:"aws"`
-	// Public identifier for the Kafka client.
+	// OAuth client ID of the Databricks service principal.
 	ClientId pulumi.StringInput `pulumi:"clientId"`
 	// Secret known only to the Kafka client and the authorization server.
 	ClientSecret pulumi.StringInput `pulumi:"clientSecret"`
@@ -67902,7 +68738,7 @@ func (o GetStreamConnectionAuthenticationOutput) Aws() GetStreamConnectionAuthen
 	return o.ApplyT(func(v GetStreamConnectionAuthentication) GetStreamConnectionAuthenticationAws { return v.Aws }).(GetStreamConnectionAuthenticationAwsOutput)
 }
 
-// Public identifier for the Kafka client.
+// OAuth client ID of the Databricks service principal.
 func (o GetStreamConnectionAuthenticationOutput) ClientId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStreamConnectionAuthentication) string { return v.ClientId }).(pulumi.StringOutput)
 }
@@ -68121,681 +68957,128 @@ func (o GetStreamConnectionAzureOutput) StorageAccountName() pulumi.StringOutput
 	return o.ApplyT(func(v GetStreamConnectionAzure) string { return v.StorageAccountName }).(pulumi.StringOutput)
 }
 
-type GetStreamConnectionDbRoleToExecute struct {
-	// The name of the role to use. Can be a built in role or a custom role.
-	Role string `pulumi:"role"`
-	// Authentication type discriminator. Specifies the authentication mechanism for Confluent Schema Registry. Valid values are `USER_INFO` or `SASL_INHERIT`.
-	// * `USER_INFO` - Uses username and password authentication for Confluent Schema Registry.
-	// * `SASL_INHERIT` - Inherits the authentication configuration from Kafka for the Confluent Schema Registry.
-	Type string `pulumi:"type"`
+type GetStreamConnectionDatabricks struct {
+	// Credentials of the Snowflake service user used to authenticate to the Snowflake Horizon catalog. See Snowflake Authentication.
+	Authentication GetStreamConnectionDatabricksAuthentication `pulumi:"authentication"`
 }
 
-// GetStreamConnectionDbRoleToExecuteInput is an input type that accepts GetStreamConnectionDbRoleToExecuteArgs and GetStreamConnectionDbRoleToExecuteOutput values.
-// You can construct a concrete instance of `GetStreamConnectionDbRoleToExecuteInput` via:
+// GetStreamConnectionDatabricksInput is an input type that accepts GetStreamConnectionDatabricksArgs and GetStreamConnectionDatabricksOutput values.
+// You can construct a concrete instance of `GetStreamConnectionDatabricksInput` via:
 //
-//	GetStreamConnectionDbRoleToExecuteArgs{...}
-type GetStreamConnectionDbRoleToExecuteInput interface {
+//	GetStreamConnectionDatabricksArgs{...}
+type GetStreamConnectionDatabricksInput interface {
 	pulumi.Input
 
-	ToGetStreamConnectionDbRoleToExecuteOutput() GetStreamConnectionDbRoleToExecuteOutput
-	ToGetStreamConnectionDbRoleToExecuteOutputWithContext(context.Context) GetStreamConnectionDbRoleToExecuteOutput
+	ToGetStreamConnectionDatabricksOutput() GetStreamConnectionDatabricksOutput
+	ToGetStreamConnectionDatabricksOutputWithContext(context.Context) GetStreamConnectionDatabricksOutput
 }
 
-type GetStreamConnectionDbRoleToExecuteArgs struct {
-	// The name of the role to use. Can be a built in role or a custom role.
-	Role pulumi.StringInput `pulumi:"role"`
-	// Authentication type discriminator. Specifies the authentication mechanism for Confluent Schema Registry. Valid values are `USER_INFO` or `SASL_INHERIT`.
-	// * `USER_INFO` - Uses username and password authentication for Confluent Schema Registry.
-	// * `SASL_INHERIT` - Inherits the authentication configuration from Kafka for the Confluent Schema Registry.
-	Type pulumi.StringInput `pulumi:"type"`
+type GetStreamConnectionDatabricksArgs struct {
+	// Credentials of the Snowflake service user used to authenticate to the Snowflake Horizon catalog. See Snowflake Authentication.
+	Authentication GetStreamConnectionDatabricksAuthenticationInput `pulumi:"authentication"`
 }
 
-func (GetStreamConnectionDbRoleToExecuteArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetStreamConnectionDbRoleToExecute)(nil)).Elem()
+func (GetStreamConnectionDatabricksArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetStreamConnectionDatabricks)(nil)).Elem()
 }
 
-func (i GetStreamConnectionDbRoleToExecuteArgs) ToGetStreamConnectionDbRoleToExecuteOutput() GetStreamConnectionDbRoleToExecuteOutput {
-	return i.ToGetStreamConnectionDbRoleToExecuteOutputWithContext(context.Background())
+func (i GetStreamConnectionDatabricksArgs) ToGetStreamConnectionDatabricksOutput() GetStreamConnectionDatabricksOutput {
+	return i.ToGetStreamConnectionDatabricksOutputWithContext(context.Background())
 }
 
-func (i GetStreamConnectionDbRoleToExecuteArgs) ToGetStreamConnectionDbRoleToExecuteOutputWithContext(ctx context.Context) GetStreamConnectionDbRoleToExecuteOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetStreamConnectionDbRoleToExecuteOutput)
+func (i GetStreamConnectionDatabricksArgs) ToGetStreamConnectionDatabricksOutputWithContext(ctx context.Context) GetStreamConnectionDatabricksOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetStreamConnectionDatabricksOutput)
 }
 
-type GetStreamConnectionDbRoleToExecuteOutput struct{ *pulumi.OutputState }
+type GetStreamConnectionDatabricksOutput struct{ *pulumi.OutputState }
 
-func (GetStreamConnectionDbRoleToExecuteOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetStreamConnectionDbRoleToExecute)(nil)).Elem()
+func (GetStreamConnectionDatabricksOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetStreamConnectionDatabricks)(nil)).Elem()
 }
 
-func (o GetStreamConnectionDbRoleToExecuteOutput) ToGetStreamConnectionDbRoleToExecuteOutput() GetStreamConnectionDbRoleToExecuteOutput {
+func (o GetStreamConnectionDatabricksOutput) ToGetStreamConnectionDatabricksOutput() GetStreamConnectionDatabricksOutput {
 	return o
 }
 
-func (o GetStreamConnectionDbRoleToExecuteOutput) ToGetStreamConnectionDbRoleToExecuteOutputWithContext(ctx context.Context) GetStreamConnectionDbRoleToExecuteOutput {
+func (o GetStreamConnectionDatabricksOutput) ToGetStreamConnectionDatabricksOutputWithContext(ctx context.Context) GetStreamConnectionDatabricksOutput {
 	return o
 }
 
-// The name of the role to use. Can be a built in role or a custom role.
-func (o GetStreamConnectionDbRoleToExecuteOutput) Role() pulumi.StringOutput {
-	return o.ApplyT(func(v GetStreamConnectionDbRoleToExecute) string { return v.Role }).(pulumi.StringOutput)
-}
-
-// Authentication type discriminator. Specifies the authentication mechanism for Confluent Schema Registry. Valid values are `USER_INFO` or `SASL_INHERIT`.
-// * `USER_INFO` - Uses username and password authentication for Confluent Schema Registry.
-// * `SASL_INHERIT` - Inherits the authentication configuration from Kafka for the Confluent Schema Registry.
-func (o GetStreamConnectionDbRoleToExecuteOutput) Type() pulumi.StringOutput {
-	return o.ApplyT(func(v GetStreamConnectionDbRoleToExecute) string { return v.Type }).(pulumi.StringOutput)
-}
-
-type GetStreamConnectionFailoverAuthentication struct {
-	// OIDC client identifier for authentication to the Kafka cluster.
-	ClientId string `pulumi:"clientId"`
-	// OIDC client secret for authentication to the Kafka cluster.
-	ClientSecret string `pulumi:"clientSecret"`
-	// Style of authentication. Can be one of PLAIN, SCRAM-256, SCRAM-512, or OAUTHBEARER.
-	Mechanism string `pulumi:"mechanism"`
-	// SASL OAUTHBEARER authentication method. Currently, only OIDC is supported.
-	Method string `pulumi:"method"`
-	// Password of the account to connect to the Kafka cluster.
-	Password string `pulumi:"password"`
-	// SASL OAUTHBEARER extensions parameter for additional OAuth2 configuration.
-	SaslOauthbearerExtensions string `pulumi:"saslOauthbearerExtensions"`
-	// OIDC scope parameter defining the access permissions requested.
-	Scope string `pulumi:"scope"`
-	// SSL certificate for client authentication to Kafka.
-	SslCertificate string `pulumi:"sslCertificate"`
-	// SSL key for client authentication to Kafka.
-	SslKey string `pulumi:"sslKey"`
-	// Password for the SSL key, if it is password protected.
-	SslKeyPassword string `pulumi:"sslKeyPassword"`
-	// OIDC token endpoint URL for obtaining access tokens.
-	TokenEndpointUrl string `pulumi:"tokenEndpointUrl"`
-	// Username of the account to connect to the Kafka cluster.
-	Username string `pulumi:"username"`
-}
-
-// GetStreamConnectionFailoverAuthenticationInput is an input type that accepts GetStreamConnectionFailoverAuthenticationArgs and GetStreamConnectionFailoverAuthenticationOutput values.
-// You can construct a concrete instance of `GetStreamConnectionFailoverAuthenticationInput` via:
-//
-//	GetStreamConnectionFailoverAuthenticationArgs{...}
-type GetStreamConnectionFailoverAuthenticationInput interface {
-	pulumi.Input
-
-	ToGetStreamConnectionFailoverAuthenticationOutput() GetStreamConnectionFailoverAuthenticationOutput
-	ToGetStreamConnectionFailoverAuthenticationOutputWithContext(context.Context) GetStreamConnectionFailoverAuthenticationOutput
-}
-
-type GetStreamConnectionFailoverAuthenticationArgs struct {
-	// OIDC client identifier for authentication to the Kafka cluster.
-	ClientId pulumi.StringInput `pulumi:"clientId"`
-	// OIDC client secret for authentication to the Kafka cluster.
-	ClientSecret pulumi.StringInput `pulumi:"clientSecret"`
-	// Style of authentication. Can be one of PLAIN, SCRAM-256, SCRAM-512, or OAUTHBEARER.
-	Mechanism pulumi.StringInput `pulumi:"mechanism"`
-	// SASL OAUTHBEARER authentication method. Currently, only OIDC is supported.
-	Method pulumi.StringInput `pulumi:"method"`
-	// Password of the account to connect to the Kafka cluster.
-	Password pulumi.StringInput `pulumi:"password"`
-	// SASL OAUTHBEARER extensions parameter for additional OAuth2 configuration.
-	SaslOauthbearerExtensions pulumi.StringInput `pulumi:"saslOauthbearerExtensions"`
-	// OIDC scope parameter defining the access permissions requested.
-	Scope pulumi.StringInput `pulumi:"scope"`
-	// SSL certificate for client authentication to Kafka.
-	SslCertificate pulumi.StringInput `pulumi:"sslCertificate"`
-	// SSL key for client authentication to Kafka.
-	SslKey pulumi.StringInput `pulumi:"sslKey"`
-	// Password for the SSL key, if it is password protected.
-	SslKeyPassword pulumi.StringInput `pulumi:"sslKeyPassword"`
-	// OIDC token endpoint URL for obtaining access tokens.
-	TokenEndpointUrl pulumi.StringInput `pulumi:"tokenEndpointUrl"`
-	// Username of the account to connect to the Kafka cluster.
-	Username pulumi.StringInput `pulumi:"username"`
-}
-
-func (GetStreamConnectionFailoverAuthenticationArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetStreamConnectionFailoverAuthentication)(nil)).Elem()
-}
-
-func (i GetStreamConnectionFailoverAuthenticationArgs) ToGetStreamConnectionFailoverAuthenticationOutput() GetStreamConnectionFailoverAuthenticationOutput {
-	return i.ToGetStreamConnectionFailoverAuthenticationOutputWithContext(context.Background())
-}
-
-func (i GetStreamConnectionFailoverAuthenticationArgs) ToGetStreamConnectionFailoverAuthenticationOutputWithContext(ctx context.Context) GetStreamConnectionFailoverAuthenticationOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetStreamConnectionFailoverAuthenticationOutput)
-}
-
-type GetStreamConnectionFailoverAuthenticationOutput struct{ *pulumi.OutputState }
-
-func (GetStreamConnectionFailoverAuthenticationOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetStreamConnectionFailoverAuthentication)(nil)).Elem()
-}
-
-func (o GetStreamConnectionFailoverAuthenticationOutput) ToGetStreamConnectionFailoverAuthenticationOutput() GetStreamConnectionFailoverAuthenticationOutput {
-	return o
-}
-
-func (o GetStreamConnectionFailoverAuthenticationOutput) ToGetStreamConnectionFailoverAuthenticationOutputWithContext(ctx context.Context) GetStreamConnectionFailoverAuthenticationOutput {
-	return o
-}
-
-// OIDC client identifier for authentication to the Kafka cluster.
-func (o GetStreamConnectionFailoverAuthenticationOutput) ClientId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetStreamConnectionFailoverAuthentication) string { return v.ClientId }).(pulumi.StringOutput)
-}
-
-// OIDC client secret for authentication to the Kafka cluster.
-func (o GetStreamConnectionFailoverAuthenticationOutput) ClientSecret() pulumi.StringOutput {
-	return o.ApplyT(func(v GetStreamConnectionFailoverAuthentication) string { return v.ClientSecret }).(pulumi.StringOutput)
-}
-
-// Style of authentication. Can be one of PLAIN, SCRAM-256, SCRAM-512, or OAUTHBEARER.
-func (o GetStreamConnectionFailoverAuthenticationOutput) Mechanism() pulumi.StringOutput {
-	return o.ApplyT(func(v GetStreamConnectionFailoverAuthentication) string { return v.Mechanism }).(pulumi.StringOutput)
-}
-
-// SASL OAUTHBEARER authentication method. Currently, only OIDC is supported.
-func (o GetStreamConnectionFailoverAuthenticationOutput) Method() pulumi.StringOutput {
-	return o.ApplyT(func(v GetStreamConnectionFailoverAuthentication) string { return v.Method }).(pulumi.StringOutput)
-}
-
-// Password of the account to connect to the Kafka cluster.
-func (o GetStreamConnectionFailoverAuthenticationOutput) Password() pulumi.StringOutput {
-	return o.ApplyT(func(v GetStreamConnectionFailoverAuthentication) string { return v.Password }).(pulumi.StringOutput)
-}
-
-// SASL OAUTHBEARER extensions parameter for additional OAuth2 configuration.
-func (o GetStreamConnectionFailoverAuthenticationOutput) SaslOauthbearerExtensions() pulumi.StringOutput {
-	return o.ApplyT(func(v GetStreamConnectionFailoverAuthentication) string { return v.SaslOauthbearerExtensions }).(pulumi.StringOutput)
-}
-
-// OIDC scope parameter defining the access permissions requested.
-func (o GetStreamConnectionFailoverAuthenticationOutput) Scope() pulumi.StringOutput {
-	return o.ApplyT(func(v GetStreamConnectionFailoverAuthentication) string { return v.Scope }).(pulumi.StringOutput)
-}
-
-// SSL certificate for client authentication to Kafka.
-func (o GetStreamConnectionFailoverAuthenticationOutput) SslCertificate() pulumi.StringOutput {
-	return o.ApplyT(func(v GetStreamConnectionFailoverAuthentication) string { return v.SslCertificate }).(pulumi.StringOutput)
-}
-
-// SSL key for client authentication to Kafka.
-func (o GetStreamConnectionFailoverAuthenticationOutput) SslKey() pulumi.StringOutput {
-	return o.ApplyT(func(v GetStreamConnectionFailoverAuthentication) string { return v.SslKey }).(pulumi.StringOutput)
-}
-
-// Password for the SSL key, if it is password protected.
-func (o GetStreamConnectionFailoverAuthenticationOutput) SslKeyPassword() pulumi.StringOutput {
-	return o.ApplyT(func(v GetStreamConnectionFailoverAuthentication) string { return v.SslKeyPassword }).(pulumi.StringOutput)
-}
-
-// OIDC token endpoint URL for obtaining access tokens.
-func (o GetStreamConnectionFailoverAuthenticationOutput) TokenEndpointUrl() pulumi.StringOutput {
-	return o.ApplyT(func(v GetStreamConnectionFailoverAuthentication) string { return v.TokenEndpointUrl }).(pulumi.StringOutput)
-}
-
-// Username of the account to connect to the Kafka cluster.
-func (o GetStreamConnectionFailoverAuthenticationOutput) Username() pulumi.StringOutput {
-	return o.ApplyT(func(v GetStreamConnectionFailoverAuthentication) string { return v.Username }).(pulumi.StringOutput)
-}
-
-type GetStreamConnectionFailoverDbRoleToExecute struct {
-	// The name of the role to use. Can be a built in role or a custom role.
-	Role string `pulumi:"role"`
-	// Type of the DB role. Can be either Built In or Custom.
-	Type string `pulumi:"type"`
-}
-
-// GetStreamConnectionFailoverDbRoleToExecuteInput is an input type that accepts GetStreamConnectionFailoverDbRoleToExecuteArgs and GetStreamConnectionFailoverDbRoleToExecuteOutput values.
-// You can construct a concrete instance of `GetStreamConnectionFailoverDbRoleToExecuteInput` via:
-//
-//	GetStreamConnectionFailoverDbRoleToExecuteArgs{...}
-type GetStreamConnectionFailoverDbRoleToExecuteInput interface {
-	pulumi.Input
-
-	ToGetStreamConnectionFailoverDbRoleToExecuteOutput() GetStreamConnectionFailoverDbRoleToExecuteOutput
-	ToGetStreamConnectionFailoverDbRoleToExecuteOutputWithContext(context.Context) GetStreamConnectionFailoverDbRoleToExecuteOutput
-}
-
-type GetStreamConnectionFailoverDbRoleToExecuteArgs struct {
-	// The name of the role to use. Can be a built in role or a custom role.
-	Role pulumi.StringInput `pulumi:"role"`
-	// Type of the DB role. Can be either Built In or Custom.
-	Type pulumi.StringInput `pulumi:"type"`
-}
-
-func (GetStreamConnectionFailoverDbRoleToExecuteArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetStreamConnectionFailoverDbRoleToExecute)(nil)).Elem()
-}
-
-func (i GetStreamConnectionFailoverDbRoleToExecuteArgs) ToGetStreamConnectionFailoverDbRoleToExecuteOutput() GetStreamConnectionFailoverDbRoleToExecuteOutput {
-	return i.ToGetStreamConnectionFailoverDbRoleToExecuteOutputWithContext(context.Background())
-}
-
-func (i GetStreamConnectionFailoverDbRoleToExecuteArgs) ToGetStreamConnectionFailoverDbRoleToExecuteOutputWithContext(ctx context.Context) GetStreamConnectionFailoverDbRoleToExecuteOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetStreamConnectionFailoverDbRoleToExecuteOutput)
-}
-
-type GetStreamConnectionFailoverDbRoleToExecuteOutput struct{ *pulumi.OutputState }
-
-func (GetStreamConnectionFailoverDbRoleToExecuteOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetStreamConnectionFailoverDbRoleToExecute)(nil)).Elem()
-}
-
-func (o GetStreamConnectionFailoverDbRoleToExecuteOutput) ToGetStreamConnectionFailoverDbRoleToExecuteOutput() GetStreamConnectionFailoverDbRoleToExecuteOutput {
-	return o
-}
-
-func (o GetStreamConnectionFailoverDbRoleToExecuteOutput) ToGetStreamConnectionFailoverDbRoleToExecuteOutputWithContext(ctx context.Context) GetStreamConnectionFailoverDbRoleToExecuteOutput {
-	return o
-}
-
-// The name of the role to use. Can be a built in role or a custom role.
-func (o GetStreamConnectionFailoverDbRoleToExecuteOutput) Role() pulumi.StringOutput {
-	return o.ApplyT(func(v GetStreamConnectionFailoverDbRoleToExecute) string { return v.Role }).(pulumi.StringOutput)
-}
-
-// Type of the DB role. Can be either Built In or Custom.
-func (o GetStreamConnectionFailoverDbRoleToExecuteOutput) Type() pulumi.StringOutput {
-	return o.ApplyT(func(v GetStreamConnectionFailoverDbRoleToExecute) string { return v.Type }).(pulumi.StringOutput)
-}
-
-type GetStreamConnectionFailoverNetworking struct {
-	// Information about networking access.
-	Access GetStreamConnectionFailoverNetworkingAccess `pulumi:"access"`
-}
-
-// GetStreamConnectionFailoverNetworkingInput is an input type that accepts GetStreamConnectionFailoverNetworkingArgs and GetStreamConnectionFailoverNetworkingOutput values.
-// You can construct a concrete instance of `GetStreamConnectionFailoverNetworkingInput` via:
-//
-//	GetStreamConnectionFailoverNetworkingArgs{...}
-type GetStreamConnectionFailoverNetworkingInput interface {
-	pulumi.Input
-
-	ToGetStreamConnectionFailoverNetworkingOutput() GetStreamConnectionFailoverNetworkingOutput
-	ToGetStreamConnectionFailoverNetworkingOutputWithContext(context.Context) GetStreamConnectionFailoverNetworkingOutput
-}
-
-type GetStreamConnectionFailoverNetworkingArgs struct {
-	// Information about networking access.
-	Access GetStreamConnectionFailoverNetworkingAccessInput `pulumi:"access"`
-}
-
-func (GetStreamConnectionFailoverNetworkingArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetStreamConnectionFailoverNetworking)(nil)).Elem()
-}
-
-func (i GetStreamConnectionFailoverNetworkingArgs) ToGetStreamConnectionFailoverNetworkingOutput() GetStreamConnectionFailoverNetworkingOutput {
-	return i.ToGetStreamConnectionFailoverNetworkingOutputWithContext(context.Background())
-}
-
-func (i GetStreamConnectionFailoverNetworkingArgs) ToGetStreamConnectionFailoverNetworkingOutputWithContext(ctx context.Context) GetStreamConnectionFailoverNetworkingOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetStreamConnectionFailoverNetworkingOutput)
-}
-
-type GetStreamConnectionFailoverNetworkingOutput struct{ *pulumi.OutputState }
-
-func (GetStreamConnectionFailoverNetworkingOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetStreamConnectionFailoverNetworking)(nil)).Elem()
-}
-
-func (o GetStreamConnectionFailoverNetworkingOutput) ToGetStreamConnectionFailoverNetworkingOutput() GetStreamConnectionFailoverNetworkingOutput {
-	return o
-}
-
-func (o GetStreamConnectionFailoverNetworkingOutput) ToGetStreamConnectionFailoverNetworkingOutputWithContext(ctx context.Context) GetStreamConnectionFailoverNetworkingOutput {
-	return o
-}
-
-// Information about networking access.
-func (o GetStreamConnectionFailoverNetworkingOutput) Access() GetStreamConnectionFailoverNetworkingAccessOutput {
-	return o.ApplyT(func(v GetStreamConnectionFailoverNetworking) GetStreamConnectionFailoverNetworkingAccess {
-		return v.Access
-	}).(GetStreamConnectionFailoverNetworkingAccessOutput)
-}
-
-type GetStreamConnectionFailoverNetworkingAccess struct {
-	// Reserved. Will be used by `PRIVATE_LINK` connection type.
-	ConnectionId string `pulumi:"connectionId"`
-	// Reserved. Will be used by `PRIVATE_LINK` connection type.
-	Name string `pulumi:"name"`
-	// Reserved. Will be used by `TRANSIT_GATEWAY` connection type.
-	TgwRouteId string `pulumi:"tgwRouteId"`
-	// Selected networking type. Either `PUBLIC`, `VPC`, `PRIVATE_LINK`, or `TRANSIT_GATEWAY`. Defaults to `PUBLIC`. For VPC, ensure that VPC peering exists and connectivity has been established between Atlas VPC and the VPC where Kafka cluster is hosted for the connection to function properly. `TRANSIT_GATEWAY` support is coming soon.
-	Type string `pulumi:"type"`
-}
-
-// GetStreamConnectionFailoverNetworkingAccessInput is an input type that accepts GetStreamConnectionFailoverNetworkingAccessArgs and GetStreamConnectionFailoverNetworkingAccessOutput values.
-// You can construct a concrete instance of `GetStreamConnectionFailoverNetworkingAccessInput` via:
-//
-//	GetStreamConnectionFailoverNetworkingAccessArgs{...}
-type GetStreamConnectionFailoverNetworkingAccessInput interface {
-	pulumi.Input
-
-	ToGetStreamConnectionFailoverNetworkingAccessOutput() GetStreamConnectionFailoverNetworkingAccessOutput
-	ToGetStreamConnectionFailoverNetworkingAccessOutputWithContext(context.Context) GetStreamConnectionFailoverNetworkingAccessOutput
-}
-
-type GetStreamConnectionFailoverNetworkingAccessArgs struct {
-	// Reserved. Will be used by `PRIVATE_LINK` connection type.
-	ConnectionId pulumi.StringInput `pulumi:"connectionId"`
-	// Reserved. Will be used by `PRIVATE_LINK` connection type.
-	Name pulumi.StringInput `pulumi:"name"`
-	// Reserved. Will be used by `TRANSIT_GATEWAY` connection type.
-	TgwRouteId pulumi.StringInput `pulumi:"tgwRouteId"`
-	// Selected networking type. Either `PUBLIC`, `VPC`, `PRIVATE_LINK`, or `TRANSIT_GATEWAY`. Defaults to `PUBLIC`. For VPC, ensure that VPC peering exists and connectivity has been established between Atlas VPC and the VPC where Kafka cluster is hosted for the connection to function properly. `TRANSIT_GATEWAY` support is coming soon.
-	Type pulumi.StringInput `pulumi:"type"`
-}
-
-func (GetStreamConnectionFailoverNetworkingAccessArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetStreamConnectionFailoverNetworkingAccess)(nil)).Elem()
-}
-
-func (i GetStreamConnectionFailoverNetworkingAccessArgs) ToGetStreamConnectionFailoverNetworkingAccessOutput() GetStreamConnectionFailoverNetworkingAccessOutput {
-	return i.ToGetStreamConnectionFailoverNetworkingAccessOutputWithContext(context.Background())
-}
-
-func (i GetStreamConnectionFailoverNetworkingAccessArgs) ToGetStreamConnectionFailoverNetworkingAccessOutputWithContext(ctx context.Context) GetStreamConnectionFailoverNetworkingAccessOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetStreamConnectionFailoverNetworkingAccessOutput)
-}
-
-type GetStreamConnectionFailoverNetworkingAccessOutput struct{ *pulumi.OutputState }
-
-func (GetStreamConnectionFailoverNetworkingAccessOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetStreamConnectionFailoverNetworkingAccess)(nil)).Elem()
-}
-
-func (o GetStreamConnectionFailoverNetworkingAccessOutput) ToGetStreamConnectionFailoverNetworkingAccessOutput() GetStreamConnectionFailoverNetworkingAccessOutput {
-	return o
-}
-
-func (o GetStreamConnectionFailoverNetworkingAccessOutput) ToGetStreamConnectionFailoverNetworkingAccessOutputWithContext(ctx context.Context) GetStreamConnectionFailoverNetworkingAccessOutput {
-	return o
-}
-
-// Reserved. Will be used by `PRIVATE_LINK` connection type.
-func (o GetStreamConnectionFailoverNetworkingAccessOutput) ConnectionId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetStreamConnectionFailoverNetworkingAccess) string { return v.ConnectionId }).(pulumi.StringOutput)
-}
-
-// Reserved. Will be used by `PRIVATE_LINK` connection type.
-func (o GetStreamConnectionFailoverNetworkingAccessOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v GetStreamConnectionFailoverNetworkingAccess) string { return v.Name }).(pulumi.StringOutput)
-}
-
-// Reserved. Will be used by `TRANSIT_GATEWAY` connection type.
-func (o GetStreamConnectionFailoverNetworkingAccessOutput) TgwRouteId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetStreamConnectionFailoverNetworkingAccess) string { return v.TgwRouteId }).(pulumi.StringOutput)
-}
-
-// Selected networking type. Either `PUBLIC`, `VPC`, `PRIVATE_LINK`, or `TRANSIT_GATEWAY`. Defaults to `PUBLIC`. For VPC, ensure that VPC peering exists and connectivity has been established between Atlas VPC and the VPC where Kafka cluster is hosted for the connection to function properly. `TRANSIT_GATEWAY` support is coming soon.
-func (o GetStreamConnectionFailoverNetworkingAccessOutput) Type() pulumi.StringOutput {
-	return o.ApplyT(func(v GetStreamConnectionFailoverNetworkingAccess) string { return v.Type }).(pulumi.StringOutput)
-}
-
-type GetStreamConnectionFailoverSecurity struct {
-	// A trusted, public x509 certificate for connecting to Kafka over SSL.
-	BrokerPublicCertificate string `pulumi:"brokerPublicCertificate"`
-	// Describes the transport type. Can be either `SASL_PLAINTEXT`, `SASL_SSL`, or `SSL`.
-	Protocol string `pulumi:"protocol"`
-}
-
-// GetStreamConnectionFailoverSecurityInput is an input type that accepts GetStreamConnectionFailoverSecurityArgs and GetStreamConnectionFailoverSecurityOutput values.
-// You can construct a concrete instance of `GetStreamConnectionFailoverSecurityInput` via:
-//
-//	GetStreamConnectionFailoverSecurityArgs{...}
-type GetStreamConnectionFailoverSecurityInput interface {
-	pulumi.Input
-
-	ToGetStreamConnectionFailoverSecurityOutput() GetStreamConnectionFailoverSecurityOutput
-	ToGetStreamConnectionFailoverSecurityOutputWithContext(context.Context) GetStreamConnectionFailoverSecurityOutput
-}
-
-type GetStreamConnectionFailoverSecurityArgs struct {
-	// A trusted, public x509 certificate for connecting to Kafka over SSL.
-	BrokerPublicCertificate pulumi.StringInput `pulumi:"brokerPublicCertificate"`
-	// Describes the transport type. Can be either `SASL_PLAINTEXT`, `SASL_SSL`, or `SSL`.
-	Protocol pulumi.StringInput `pulumi:"protocol"`
-}
-
-func (GetStreamConnectionFailoverSecurityArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetStreamConnectionFailoverSecurity)(nil)).Elem()
-}
-
-func (i GetStreamConnectionFailoverSecurityArgs) ToGetStreamConnectionFailoverSecurityOutput() GetStreamConnectionFailoverSecurityOutput {
-	return i.ToGetStreamConnectionFailoverSecurityOutputWithContext(context.Background())
-}
-
-func (i GetStreamConnectionFailoverSecurityArgs) ToGetStreamConnectionFailoverSecurityOutputWithContext(ctx context.Context) GetStreamConnectionFailoverSecurityOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetStreamConnectionFailoverSecurityOutput)
-}
-
-type GetStreamConnectionFailoverSecurityOutput struct{ *pulumi.OutputState }
-
-func (GetStreamConnectionFailoverSecurityOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetStreamConnectionFailoverSecurity)(nil)).Elem()
-}
-
-func (o GetStreamConnectionFailoverSecurityOutput) ToGetStreamConnectionFailoverSecurityOutput() GetStreamConnectionFailoverSecurityOutput {
-	return o
-}
-
-func (o GetStreamConnectionFailoverSecurityOutput) ToGetStreamConnectionFailoverSecurityOutputWithContext(ctx context.Context) GetStreamConnectionFailoverSecurityOutput {
-	return o
-}
-
-// A trusted, public x509 certificate for connecting to Kafka over SSL.
-func (o GetStreamConnectionFailoverSecurityOutput) BrokerPublicCertificate() pulumi.StringOutput {
-	return o.ApplyT(func(v GetStreamConnectionFailoverSecurity) string { return v.BrokerPublicCertificate }).(pulumi.StringOutput)
-}
-
-// Describes the transport type. Can be either `SASL_PLAINTEXT`, `SASL_SSL`, or `SSL`.
-func (o GetStreamConnectionFailoverSecurityOutput) Protocol() pulumi.StringOutput {
-	return o.ApplyT(func(v GetStreamConnectionFailoverSecurity) string { return v.Protocol }).(pulumi.StringOutput)
-}
-
-type GetStreamConnectionFailoversResult struct {
-	// Applies to type: Kafka. User credentials required to connect to a Kafka Cluster. Includes the authentication type, as well as the parameters for that authentication mode.
-	Authentication GetStreamConnectionFailoversResultAuthentication `pulumi:"authentication"`
-	// Applies to type: Kafka. Comma separated list of server addresses.
-	BootstrapServers string `pulumi:"bootstrapServers"`
-	// Applies to type: Cluster. Name of the cluster configured for this connection.
-	ClusterName string `pulumi:"clusterName"`
-	// Applies to type: Cluster. Unique 24-hexadecimal digit string that identifies the project that contains the configured cluster. Required if the ID does not match the project containing the streams workspace. You must first enable the organization setting.
-	ClusterProjectId string `pulumi:"clusterProjectId"`
-	// Applies to type: Kafka. Map of Kafka key-value pairs for optional configuration. This object is flat, and keys can have '.' characters.
-	Config map[string]string `pulumi:"config"`
-	// Applies to type: Cluster. Name of a built-in or custom DB Role to connect to a MongoDB Cloud Cluster.
-	DbRoleToExecute GetStreamConnectionFailoversResultDbRoleToExecute `pulumi:"dbRoleToExecute"`
-	// Unique identifier of the connection.
-	FailoverConnectionId string `pulumi:"failoverConnectionId"`
-	// Applies to type: Kafka. Networking configuration for Streams connections.
-	Networking GetStreamConnectionFailoversResultNetworking `pulumi:"networking"`
-	// Connection region.
-	Region string `pulumi:"region"`
-	// Applies to type: Kafka. Properties for the secure transport connection to Kafka. For SSL, this can include the trusted certificate to use.
-	Security GetStreamConnectionFailoversResultSecurity `pulumi:"security"`
-	// Connection state.
-	State string `pulumi:"state"`
-	// Connection type.
-	Type string `pulumi:"type"`
-}
-
-// GetStreamConnectionFailoversResultInput is an input type that accepts GetStreamConnectionFailoversResultArgs and GetStreamConnectionFailoversResultOutput values.
-// You can construct a concrete instance of `GetStreamConnectionFailoversResultInput` via:
-//
-//	GetStreamConnectionFailoversResultArgs{...}
-type GetStreamConnectionFailoversResultInput interface {
-	pulumi.Input
-
-	ToGetStreamConnectionFailoversResultOutput() GetStreamConnectionFailoversResultOutput
-	ToGetStreamConnectionFailoversResultOutputWithContext(context.Context) GetStreamConnectionFailoversResultOutput
-}
-
-type GetStreamConnectionFailoversResultArgs struct {
-	// Applies to type: Kafka. User credentials required to connect to a Kafka Cluster. Includes the authentication type, as well as the parameters for that authentication mode.
-	Authentication GetStreamConnectionFailoversResultAuthenticationInput `pulumi:"authentication"`
-	// Applies to type: Kafka. Comma separated list of server addresses.
-	BootstrapServers pulumi.StringInput `pulumi:"bootstrapServers"`
-	// Applies to type: Cluster. Name of the cluster configured for this connection.
-	ClusterName pulumi.StringInput `pulumi:"clusterName"`
-	// Applies to type: Cluster. Unique 24-hexadecimal digit string that identifies the project that contains the configured cluster. Required if the ID does not match the project containing the streams workspace. You must first enable the organization setting.
-	ClusterProjectId pulumi.StringInput `pulumi:"clusterProjectId"`
-	// Applies to type: Kafka. Map of Kafka key-value pairs for optional configuration. This object is flat, and keys can have '.' characters.
-	Config pulumi.StringMapInput `pulumi:"config"`
-	// Applies to type: Cluster. Name of a built-in or custom DB Role to connect to a MongoDB Cloud Cluster.
-	DbRoleToExecute GetStreamConnectionFailoversResultDbRoleToExecuteInput `pulumi:"dbRoleToExecute"`
-	// Unique identifier of the connection.
-	FailoverConnectionId pulumi.StringInput `pulumi:"failoverConnectionId"`
-	// Applies to type: Kafka. Networking configuration for Streams connections.
-	Networking GetStreamConnectionFailoversResultNetworkingInput `pulumi:"networking"`
-	// Connection region.
-	Region pulumi.StringInput `pulumi:"region"`
-	// Applies to type: Kafka. Properties for the secure transport connection to Kafka. For SSL, this can include the trusted certificate to use.
-	Security GetStreamConnectionFailoversResultSecurityInput `pulumi:"security"`
-	// Connection state.
-	State pulumi.StringInput `pulumi:"state"`
-	// Connection type.
-	Type pulumi.StringInput `pulumi:"type"`
-}
-
-func (GetStreamConnectionFailoversResultArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetStreamConnectionFailoversResult)(nil)).Elem()
-}
-
-func (i GetStreamConnectionFailoversResultArgs) ToGetStreamConnectionFailoversResultOutput() GetStreamConnectionFailoversResultOutput {
-	return i.ToGetStreamConnectionFailoversResultOutputWithContext(context.Background())
-}
-
-func (i GetStreamConnectionFailoversResultArgs) ToGetStreamConnectionFailoversResultOutputWithContext(ctx context.Context) GetStreamConnectionFailoversResultOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetStreamConnectionFailoversResultOutput)
-}
-
-// GetStreamConnectionFailoversResultArrayInput is an input type that accepts GetStreamConnectionFailoversResultArray and GetStreamConnectionFailoversResultArrayOutput values.
-// You can construct a concrete instance of `GetStreamConnectionFailoversResultArrayInput` via:
-//
-//	GetStreamConnectionFailoversResultArray{ GetStreamConnectionFailoversResultArgs{...} }
-type GetStreamConnectionFailoversResultArrayInput interface {
-	pulumi.Input
-
-	ToGetStreamConnectionFailoversResultArrayOutput() GetStreamConnectionFailoversResultArrayOutput
-	ToGetStreamConnectionFailoversResultArrayOutputWithContext(context.Context) GetStreamConnectionFailoversResultArrayOutput
-}
-
-type GetStreamConnectionFailoversResultArray []GetStreamConnectionFailoversResultInput
-
-func (GetStreamConnectionFailoversResultArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetStreamConnectionFailoversResult)(nil)).Elem()
-}
-
-func (i GetStreamConnectionFailoversResultArray) ToGetStreamConnectionFailoversResultArrayOutput() GetStreamConnectionFailoversResultArrayOutput {
-	return i.ToGetStreamConnectionFailoversResultArrayOutputWithContext(context.Background())
-}
-
-func (i GetStreamConnectionFailoversResultArray) ToGetStreamConnectionFailoversResultArrayOutputWithContext(ctx context.Context) GetStreamConnectionFailoversResultArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetStreamConnectionFailoversResultArrayOutput)
-}
-
-type GetStreamConnectionFailoversResultOutput struct{ *pulumi.OutputState }
-
-func (GetStreamConnectionFailoversResultOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetStreamConnectionFailoversResult)(nil)).Elem()
-}
-
-func (o GetStreamConnectionFailoversResultOutput) ToGetStreamConnectionFailoversResultOutput() GetStreamConnectionFailoversResultOutput {
-	return o
-}
-
-func (o GetStreamConnectionFailoversResultOutput) ToGetStreamConnectionFailoversResultOutputWithContext(ctx context.Context) GetStreamConnectionFailoversResultOutput {
-	return o
-}
-
-// Applies to type: Kafka. User credentials required to connect to a Kafka Cluster. Includes the authentication type, as well as the parameters for that authentication mode.
-func (o GetStreamConnectionFailoversResultOutput) Authentication() GetStreamConnectionFailoversResultAuthenticationOutput {
-	return o.ApplyT(func(v GetStreamConnectionFailoversResult) GetStreamConnectionFailoversResultAuthentication {
+// Credentials of the Snowflake service user used to authenticate to the Snowflake Horizon catalog. See Snowflake Authentication.
+func (o GetStreamConnectionDatabricksOutput) Authentication() GetStreamConnectionDatabricksAuthenticationOutput {
+	return o.ApplyT(func(v GetStreamConnectionDatabricks) GetStreamConnectionDatabricksAuthentication {
 		return v.Authentication
-	}).(GetStreamConnectionFailoversResultAuthenticationOutput)
+	}).(GetStreamConnectionDatabricksAuthenticationOutput)
 }
 
-// Applies to type: Kafka. Comma separated list of server addresses.
-func (o GetStreamConnectionFailoversResultOutput) BootstrapServers() pulumi.StringOutput {
-	return o.ApplyT(func(v GetStreamConnectionFailoversResult) string { return v.BootstrapServers }).(pulumi.StringOutput)
+type GetStreamConnectionDatabricksAuthentication struct {
+	// OAuth client ID of the Databricks service principal.
+	ClientId string `pulumi:"clientId"`
+	// OAuth client secret of the Databricks service principal. Write-only on the resource. Atlas never returns it, so it is always `null` in the data source.
+	ClientSecretWo string `pulumi:"clientSecretWo"`
+	// Version of the Databricks client secret used as a rotation trigger on the resource. Atlas never returns it, so it is always `null` in the data source.
+	ClientSecretWoVersion int `pulumi:"clientSecretWoVersion"`
 }
 
-// Applies to type: Cluster. Name of the cluster configured for this connection.
-func (o GetStreamConnectionFailoversResultOutput) ClusterName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetStreamConnectionFailoversResult) string { return v.ClusterName }).(pulumi.StringOutput)
+// GetStreamConnectionDatabricksAuthenticationInput is an input type that accepts GetStreamConnectionDatabricksAuthenticationArgs and GetStreamConnectionDatabricksAuthenticationOutput values.
+// You can construct a concrete instance of `GetStreamConnectionDatabricksAuthenticationInput` via:
+//
+//	GetStreamConnectionDatabricksAuthenticationArgs{...}
+type GetStreamConnectionDatabricksAuthenticationInput interface {
+	pulumi.Input
+
+	ToGetStreamConnectionDatabricksAuthenticationOutput() GetStreamConnectionDatabricksAuthenticationOutput
+	ToGetStreamConnectionDatabricksAuthenticationOutputWithContext(context.Context) GetStreamConnectionDatabricksAuthenticationOutput
 }
 
-// Applies to type: Cluster. Unique 24-hexadecimal digit string that identifies the project that contains the configured cluster. Required if the ID does not match the project containing the streams workspace. You must first enable the organization setting.
-func (o GetStreamConnectionFailoversResultOutput) ClusterProjectId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetStreamConnectionFailoversResult) string { return v.ClusterProjectId }).(pulumi.StringOutput)
+type GetStreamConnectionDatabricksAuthenticationArgs struct {
+	// OAuth client ID of the Databricks service principal.
+	ClientId pulumi.StringInput `pulumi:"clientId"`
+	// OAuth client secret of the Databricks service principal. Write-only on the resource. Atlas never returns it, so it is always `null` in the data source.
+	ClientSecretWo pulumi.StringInput `pulumi:"clientSecretWo"`
+	// Version of the Databricks client secret used as a rotation trigger on the resource. Atlas never returns it, so it is always `null` in the data source.
+	ClientSecretWoVersion pulumi.IntInput `pulumi:"clientSecretWoVersion"`
 }
 
-// Applies to type: Kafka. Map of Kafka key-value pairs for optional configuration. This object is flat, and keys can have '.' characters.
-func (o GetStreamConnectionFailoversResultOutput) Config() pulumi.StringMapOutput {
-	return o.ApplyT(func(v GetStreamConnectionFailoversResult) map[string]string { return v.Config }).(pulumi.StringMapOutput)
+func (GetStreamConnectionDatabricksAuthenticationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetStreamConnectionDatabricksAuthentication)(nil)).Elem()
 }
 
-// Applies to type: Cluster. Name of a built-in or custom DB Role to connect to a MongoDB Cloud Cluster.
-func (o GetStreamConnectionFailoversResultOutput) DbRoleToExecute() GetStreamConnectionFailoversResultDbRoleToExecuteOutput {
-	return o.ApplyT(func(v GetStreamConnectionFailoversResult) GetStreamConnectionFailoversResultDbRoleToExecute {
-		return v.DbRoleToExecute
-	}).(GetStreamConnectionFailoversResultDbRoleToExecuteOutput)
+func (i GetStreamConnectionDatabricksAuthenticationArgs) ToGetStreamConnectionDatabricksAuthenticationOutput() GetStreamConnectionDatabricksAuthenticationOutput {
+	return i.ToGetStreamConnectionDatabricksAuthenticationOutputWithContext(context.Background())
 }
 
-// Unique identifier of the connection.
-func (o GetStreamConnectionFailoversResultOutput) FailoverConnectionId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetStreamConnectionFailoversResult) string { return v.FailoverConnectionId }).(pulumi.StringOutput)
+func (i GetStreamConnectionDatabricksAuthenticationArgs) ToGetStreamConnectionDatabricksAuthenticationOutputWithContext(ctx context.Context) GetStreamConnectionDatabricksAuthenticationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetStreamConnectionDatabricksAuthenticationOutput)
 }
 
-// Applies to type: Kafka. Networking configuration for Streams connections.
-func (o GetStreamConnectionFailoversResultOutput) Networking() GetStreamConnectionFailoversResultNetworkingOutput {
-	return o.ApplyT(func(v GetStreamConnectionFailoversResult) GetStreamConnectionFailoversResultNetworking {
-		return v.Networking
-	}).(GetStreamConnectionFailoversResultNetworkingOutput)
+type GetStreamConnectionDatabricksAuthenticationOutput struct{ *pulumi.OutputState }
+
+func (GetStreamConnectionDatabricksAuthenticationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetStreamConnectionDatabricksAuthentication)(nil)).Elem()
 }
 
-// Connection region.
-func (o GetStreamConnectionFailoversResultOutput) Region() pulumi.StringOutput {
-	return o.ApplyT(func(v GetStreamConnectionFailoversResult) string { return v.Region }).(pulumi.StringOutput)
-}
-
-// Applies to type: Kafka. Properties for the secure transport connection to Kafka. For SSL, this can include the trusted certificate to use.
-func (o GetStreamConnectionFailoversResultOutput) Security() GetStreamConnectionFailoversResultSecurityOutput {
-	return o.ApplyT(func(v GetStreamConnectionFailoversResult) GetStreamConnectionFailoversResultSecurity {
-		return v.Security
-	}).(GetStreamConnectionFailoversResultSecurityOutput)
-}
-
-// Connection state.
-func (o GetStreamConnectionFailoversResultOutput) State() pulumi.StringOutput {
-	return o.ApplyT(func(v GetStreamConnectionFailoversResult) string { return v.State }).(pulumi.StringOutput)
-}
-
-// Connection type.
-func (o GetStreamConnectionFailoversResultOutput) Type() pulumi.StringOutput {
-	return o.ApplyT(func(v GetStreamConnectionFailoversResult) string { return v.Type }).(pulumi.StringOutput)
-}
-
-type GetStreamConnectionFailoversResultArrayOutput struct{ *pulumi.OutputState }
-
-func (GetStreamConnectionFailoversResultArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetStreamConnectionFailoversResult)(nil)).Elem()
-}
-
-func (o GetStreamConnectionFailoversResultArrayOutput) ToGetStreamConnectionFailoversResultArrayOutput() GetStreamConnectionFailoversResultArrayOutput {
+func (o GetStreamConnectionDatabricksAuthenticationOutput) ToGetStreamConnectionDatabricksAuthenticationOutput() GetStreamConnectionDatabricksAuthenticationOutput {
 	return o
 }
 
-func (o GetStreamConnectionFailoversResultArrayOutput) ToGetStreamConnectionFailoversResultArrayOutputWithContext(ctx context.Context) GetStreamConnectionFailoversResultArrayOutput {
+func (o GetStreamConnectionDatabricksAuthenticationOutput) ToGetStreamConnectionDatabricksAuthenticationOutputWithContext(ctx context.Context) GetStreamConnectionDatabricksAuthenticationOutput {
 	return o
 }
 
-func (o GetStreamConnectionFailoversResultArrayOutput) Index(i pulumi.IntInput) GetStreamConnectionFailoversResultOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetStreamConnectionFailoversResult {
-		return vs[0].([]GetStreamConnectionFailoversResult)[vs[1].(int)]
-	}).(GetStreamConnectionFailoversResultOutput)
+// OAuth client ID of the Databricks service principal.
+func (o GetStreamConnectionDatabricksAuthenticationOutput) ClientId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetStreamConnectionDatabricksAuthentication) string { return v.ClientId }).(pulumi.StringOutput)
+}
+
+// OAuth client secret of the Databricks service principal. Write-only on the resource. Atlas never returns it, so it is always `null` in the data source.
+func (o GetStreamConnectionDatabricksAuthenticationOutput) ClientSecretWo() pulumi.StringOutput {
+	return o.ApplyT(func(v GetStreamConnectionDatabricksAuthentication) string { return v.ClientSecretWo }).(pulumi.StringOutput)
+}
+
+// Version of the Databricks client secret used as a rotation trigger on the resource. Atlas never returns it, so it is always `null` in the data source.
+func (o GetStreamConnectionDatabricksAuthenticationOutput) ClientSecretWoVersion() pulumi.IntOutput {
+	return o.ApplyT(func(v GetStreamConnectionDatabricksAuthentication) int { return v.ClientSecretWoVersion }).(pulumi.IntOutput)
 }
 
 func init() {
@@ -69093,10 +69376,16 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*StreamConnectionAwsPtrInput)(nil)).Elem(), StreamConnectionAwsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*StreamConnectionAzureInput)(nil)).Elem(), StreamConnectionAzureArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*StreamConnectionAzurePtrInput)(nil)).Elem(), StreamConnectionAzureArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*StreamConnectionDatabricksInput)(nil)).Elem(), StreamConnectionDatabricksArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*StreamConnectionDatabricksPtrInput)(nil)).Elem(), StreamConnectionDatabricksArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*StreamConnectionDatabricksAuthenticationInput)(nil)).Elem(), StreamConnectionDatabricksAuthenticationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*StreamConnectionDatabricksAuthenticationPtrInput)(nil)).Elem(), StreamConnectionDatabricksAuthenticationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*StreamConnectionDbRoleToExecuteInput)(nil)).Elem(), StreamConnectionDbRoleToExecuteArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*StreamConnectionDbRoleToExecutePtrInput)(nil)).Elem(), StreamConnectionDbRoleToExecuteArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*StreamConnectionFailoverAuthenticationInput)(nil)).Elem(), StreamConnectionFailoverAuthenticationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*StreamConnectionFailoverAuthenticationPtrInput)(nil)).Elem(), StreamConnectionFailoverAuthenticationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*StreamConnectionFailoverAuthenticationAwsInput)(nil)).Elem(), StreamConnectionFailoverAuthenticationAwsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*StreamConnectionFailoverAuthenticationAwsPtrInput)(nil)).Elem(), StreamConnectionFailoverAuthenticationAwsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*StreamConnectionFailoverDbRoleToExecuteInput)(nil)).Elem(), StreamConnectionFailoverDbRoleToExecuteArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*StreamConnectionFailoverDbRoleToExecutePtrInput)(nil)).Elem(), StreamConnectionFailoverDbRoleToExecuteArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*StreamConnectionFailoverNetworkingInput)(nil)).Elem(), StreamConnectionFailoverNetworkingArgs{})
@@ -69117,6 +69406,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*StreamConnectionSchemaRegistryAuthenticationPtrInput)(nil)).Elem(), StreamConnectionSchemaRegistryAuthenticationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*StreamConnectionSecurityInput)(nil)).Elem(), StreamConnectionSecurityArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*StreamConnectionSecurityPtrInput)(nil)).Elem(), StreamConnectionSecurityArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*StreamConnectionSnowflakeInput)(nil)).Elem(), StreamConnectionSnowflakeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*StreamConnectionSnowflakePtrInput)(nil)).Elem(), StreamConnectionSnowflakeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*StreamConnectionSnowflakeAuthenticationInput)(nil)).Elem(), StreamConnectionSnowflakeAuthenticationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*StreamConnectionSnowflakeAuthenticationPtrInput)(nil)).Elem(), StreamConnectionSnowflakeAuthenticationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*StreamConnectionTimeoutsInput)(nil)).Elem(), StreamConnectionTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*StreamConnectionTimeoutsPtrInput)(nil)).Elem(), StreamConnectionTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*StreamInstanceDataProcessRegionInput)(nil)).Elem(), StreamInstanceDataProcessRegionArgs{})
@@ -69724,14 +70017,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetStreamConnectionAuthenticationAwsInput)(nil)).Elem(), GetStreamConnectionAuthenticationAwsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetStreamConnectionAwsInput)(nil)).Elem(), GetStreamConnectionAwsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetStreamConnectionAzureInput)(nil)).Elem(), GetStreamConnectionAzureArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetStreamConnectionDbRoleToExecuteInput)(nil)).Elem(), GetStreamConnectionDbRoleToExecuteArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetStreamConnectionFailoverAuthenticationInput)(nil)).Elem(), GetStreamConnectionFailoverAuthenticationArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetStreamConnectionFailoverDbRoleToExecuteInput)(nil)).Elem(), GetStreamConnectionFailoverDbRoleToExecuteArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetStreamConnectionFailoverNetworkingInput)(nil)).Elem(), GetStreamConnectionFailoverNetworkingArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetStreamConnectionFailoverNetworkingAccessInput)(nil)).Elem(), GetStreamConnectionFailoverNetworkingAccessArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetStreamConnectionFailoverSecurityInput)(nil)).Elem(), GetStreamConnectionFailoverSecurityArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetStreamConnectionFailoversResultInput)(nil)).Elem(), GetStreamConnectionFailoversResultArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetStreamConnectionFailoversResultArrayInput)(nil)).Elem(), GetStreamConnectionFailoversResultArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetStreamConnectionDatabricksInput)(nil)).Elem(), GetStreamConnectionDatabricksArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetStreamConnectionDatabricksAuthenticationInput)(nil)).Elem(), GetStreamConnectionDatabricksAuthenticationArgs{})
 	pulumi.RegisterOutputType(AdvancedClusterAdvancedConfigurationOutput{})
 	pulumi.RegisterOutputType(AdvancedClusterAdvancedConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(AdvancedClusterBiConnectorConfigOutput{})
@@ -70026,10 +70313,16 @@ func init() {
 	pulumi.RegisterOutputType(StreamConnectionAwsPtrOutput{})
 	pulumi.RegisterOutputType(StreamConnectionAzureOutput{})
 	pulumi.RegisterOutputType(StreamConnectionAzurePtrOutput{})
+	pulumi.RegisterOutputType(StreamConnectionDatabricksOutput{})
+	pulumi.RegisterOutputType(StreamConnectionDatabricksPtrOutput{})
+	pulumi.RegisterOutputType(StreamConnectionDatabricksAuthenticationOutput{})
+	pulumi.RegisterOutputType(StreamConnectionDatabricksAuthenticationPtrOutput{})
 	pulumi.RegisterOutputType(StreamConnectionDbRoleToExecuteOutput{})
 	pulumi.RegisterOutputType(StreamConnectionDbRoleToExecutePtrOutput{})
 	pulumi.RegisterOutputType(StreamConnectionFailoverAuthenticationOutput{})
 	pulumi.RegisterOutputType(StreamConnectionFailoverAuthenticationPtrOutput{})
+	pulumi.RegisterOutputType(StreamConnectionFailoverAuthenticationAwsOutput{})
+	pulumi.RegisterOutputType(StreamConnectionFailoverAuthenticationAwsPtrOutput{})
 	pulumi.RegisterOutputType(StreamConnectionFailoverDbRoleToExecuteOutput{})
 	pulumi.RegisterOutputType(StreamConnectionFailoverDbRoleToExecutePtrOutput{})
 	pulumi.RegisterOutputType(StreamConnectionFailoverNetworkingOutput{})
@@ -70050,6 +70343,10 @@ func init() {
 	pulumi.RegisterOutputType(StreamConnectionSchemaRegistryAuthenticationPtrOutput{})
 	pulumi.RegisterOutputType(StreamConnectionSecurityOutput{})
 	pulumi.RegisterOutputType(StreamConnectionSecurityPtrOutput{})
+	pulumi.RegisterOutputType(StreamConnectionSnowflakeOutput{})
+	pulumi.RegisterOutputType(StreamConnectionSnowflakePtrOutput{})
+	pulumi.RegisterOutputType(StreamConnectionSnowflakeAuthenticationOutput{})
+	pulumi.RegisterOutputType(StreamConnectionSnowflakeAuthenticationPtrOutput{})
 	pulumi.RegisterOutputType(StreamConnectionTimeoutsOutput{})
 	pulumi.RegisterOutputType(StreamConnectionTimeoutsPtrOutput{})
 	pulumi.RegisterOutputType(StreamInstanceDataProcessRegionOutput{})
@@ -70657,12 +70954,6 @@ func init() {
 	pulumi.RegisterOutputType(GetStreamConnectionAuthenticationAwsOutput{})
 	pulumi.RegisterOutputType(GetStreamConnectionAwsOutput{})
 	pulumi.RegisterOutputType(GetStreamConnectionAzureOutput{})
-	pulumi.RegisterOutputType(GetStreamConnectionDbRoleToExecuteOutput{})
-	pulumi.RegisterOutputType(GetStreamConnectionFailoverAuthenticationOutput{})
-	pulumi.RegisterOutputType(GetStreamConnectionFailoverDbRoleToExecuteOutput{})
-	pulumi.RegisterOutputType(GetStreamConnectionFailoverNetworkingOutput{})
-	pulumi.RegisterOutputType(GetStreamConnectionFailoverNetworkingAccessOutput{})
-	pulumi.RegisterOutputType(GetStreamConnectionFailoverSecurityOutput{})
-	pulumi.RegisterOutputType(GetStreamConnectionFailoversResultOutput{})
-	pulumi.RegisterOutputType(GetStreamConnectionFailoversResultArrayOutput{})
+	pulumi.RegisterOutputType(GetStreamConnectionDatabricksOutput{})
+	pulumi.RegisterOutputType(GetStreamConnectionDatabricksAuthenticationOutput{})
 }

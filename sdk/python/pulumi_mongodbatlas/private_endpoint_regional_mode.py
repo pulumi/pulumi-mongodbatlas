@@ -127,6 +127,117 @@ class PrivateEndpointRegionalMode(pulumi.CustomResource):
 
         > **WARNING:** Your [connection strings](https://www.mongodb.com/docs/atlas/reference/faq/connection-changes/#std-label-connstring-privatelink) to existing multi-region and global sharded clusters change when you enable this setting. You must update your applications to use the new connection strings. This might cause downtime.
 
+        ## Example AWS Global Cluster with multiple Private Endpoint
+
+        ```python
+        import pulumi
+        import pulumi_aws as aws
+        import pulumi_mongodbatlas as mongodbatlas
+
+        test = mongodbatlas.PrivateEndpointRegionalMode("test",
+            project_id=atlasprojectid,
+            enabled=True)
+        test_west = mongodbatlas.PrivateLinkEndpoint("test_west",
+            project_id=atlasprojectid,
+            provider_name="AWS",
+            region="US_WEST_1")
+        test_west_vpc_endpoint = aws.VpcEndpoint("test_west",
+            vpc_id=vpc-7fc0a543,
+            service_name=test_west.endpoint_service_name,
+            vpc_endpoint_type=Interface,
+            subnet_ids=[subnet-de0406d2],
+            security_group_ids=[sg-3f238186])
+        test_west_private_link_endpoint_service = mongodbatlas.PrivateLinkEndpointService("test_west",
+            project_id=test_west.project_id,
+            private_link_id=test_west.private_link_id,
+            endpoint_service_id=test_west_vpc_endpoint["id"],
+            provider_name="AWS")
+        test_east = mongodbatlas.PrivateLinkEndpoint("test_east",
+            project_id=atlasprojectid,
+            provider_name="AWS",
+            region="US_EAST_1")
+        test_east_vpc_endpoint = aws.VpcEndpoint("test_east",
+            vpc_id=vpc-345a0cf7,
+            service_name=test_east.endpoint_service_name,
+            vpc_endpoint_type=Interface,
+            subnet_ids=[subnet-2d6040ed],
+            security_group_ids=[sg-681832f3])
+        test_east_private_link_endpoint_service = mongodbatlas.PrivateLinkEndpointService("test_east",
+            project_id=test_east.project_id,
+            private_link_id=test_east.private_link_id,
+            endpoint_service_id=test_east_vpc_endpoint["id"],
+            provider_name="AWS")
+        cluster_atlas = mongodbatlas.AdvancedCluster("cluster_atlas",
+            project_id=atlasprojectid,
+            name=cluster_name,
+            cluster_type="GEOSHARDED",
+            backup_enabled=True,
+            replication_specs=[
+                {
+                    "zone_name": "Zone 1",
+                    "region_configs": [
+                        {
+                            "electable_specs": {
+                                "instance_size": "M30",
+                                "node_count": 3,
+                            },
+                            "provider_name": "AWS",
+                            "priority": 7,
+                            "region_name": atlas_region_east,
+                        },
+                        {
+                            "electable_specs": {
+                                "instance_size": "M30",
+                                "node_count": 2,
+                            },
+                            "provider_name": "AWS",
+                            "priority": 6,
+                            "region_name": atlas_region_west,
+                        },
+                    ],
+                },
+                {
+                    "zone_name": "Zone 1",
+                    "region_configs": [
+                        {
+                            "electable_specs": {
+                                "instance_size": "M30",
+                                "node_count": 3,
+                            },
+                            "provider_name": "AWS",
+                            "priority": 7,
+                            "region_name": atlas_region_east,
+                        },
+                        {
+                            "electable_specs": {
+                                "instance_size": "M30",
+                                "node_count": 2,
+                            },
+                            "provider_name": "AWS",
+                            "priority": 6,
+                            "region_name": atlas_region_west,
+                        },
+                    ],
+                },
+            ],
+            opts = pulumi.ResourceOptions(depends_on=[
+                    test_west_private_link_endpoint_service,
+                    test_east_private_link_endpoint_service,
+                    test,
+                ]))
+        ```
+
+        ### Further Examples
+        - AWS PrivateLink Geosharded Cluster
+
+        ## Additional Reference
+
+        In addition to the example shown above, keep in mind:
+        * `mongodbatlas_advanced_cluster.cluster_atlas.depends_on` - Make your cluster dependent on the project's `PrivateEndpointRegionalMode` as well as any relevant `PrivateLinkEndpointService` resources.  See an example.
+        * `mongodbatlas_advanced_cluster.cluster_atlas.connection_strings` will differ based on the value of `mongodbatlas_private_endpoint_regional_mode.test.enabled`.
+        * For more information on usage with GCP, see our Privatelink Endpoint Service documentation: Example with GCP
+        * For more information on usage with Azure, see our Privatelink Endpoint Service documentation: Examples with Azure
+
         ## Import
 
         Private Endpoint Regional Mode can be imported using project id in format `{project_id}`, e.g.
@@ -160,6 +271,117 @@ class PrivateEndpointRegionalMode(pulumi.CustomResource):
         > **IMPORTANT:** You must have one of the following roles to successfully handle the resource: <br> - Organization Owner <br> - Project Owner
 
         > **WARNING:** Your [connection strings](https://www.mongodb.com/docs/atlas/reference/faq/connection-changes/#std-label-connstring-privatelink) to existing multi-region and global sharded clusters change when you enable this setting. You must update your applications to use the new connection strings. This might cause downtime.
+
+        ## Example AWS Global Cluster with multiple Private Endpoint
+
+        ```python
+        import pulumi
+        import pulumi_aws as aws
+        import pulumi_mongodbatlas as mongodbatlas
+
+        test = mongodbatlas.PrivateEndpointRegionalMode("test",
+            project_id=atlasprojectid,
+            enabled=True)
+        test_west = mongodbatlas.PrivateLinkEndpoint("test_west",
+            project_id=atlasprojectid,
+            provider_name="AWS",
+            region="US_WEST_1")
+        test_west_vpc_endpoint = aws.VpcEndpoint("test_west",
+            vpc_id=vpc-7fc0a543,
+            service_name=test_west.endpoint_service_name,
+            vpc_endpoint_type=Interface,
+            subnet_ids=[subnet-de0406d2],
+            security_group_ids=[sg-3f238186])
+        test_west_private_link_endpoint_service = mongodbatlas.PrivateLinkEndpointService("test_west",
+            project_id=test_west.project_id,
+            private_link_id=test_west.private_link_id,
+            endpoint_service_id=test_west_vpc_endpoint["id"],
+            provider_name="AWS")
+        test_east = mongodbatlas.PrivateLinkEndpoint("test_east",
+            project_id=atlasprojectid,
+            provider_name="AWS",
+            region="US_EAST_1")
+        test_east_vpc_endpoint = aws.VpcEndpoint("test_east",
+            vpc_id=vpc-345a0cf7,
+            service_name=test_east.endpoint_service_name,
+            vpc_endpoint_type=Interface,
+            subnet_ids=[subnet-2d6040ed],
+            security_group_ids=[sg-681832f3])
+        test_east_private_link_endpoint_service = mongodbatlas.PrivateLinkEndpointService("test_east",
+            project_id=test_east.project_id,
+            private_link_id=test_east.private_link_id,
+            endpoint_service_id=test_east_vpc_endpoint["id"],
+            provider_name="AWS")
+        cluster_atlas = mongodbatlas.AdvancedCluster("cluster_atlas",
+            project_id=atlasprojectid,
+            name=cluster_name,
+            cluster_type="GEOSHARDED",
+            backup_enabled=True,
+            replication_specs=[
+                {
+                    "zone_name": "Zone 1",
+                    "region_configs": [
+                        {
+                            "electable_specs": {
+                                "instance_size": "M30",
+                                "node_count": 3,
+                            },
+                            "provider_name": "AWS",
+                            "priority": 7,
+                            "region_name": atlas_region_east,
+                        },
+                        {
+                            "electable_specs": {
+                                "instance_size": "M30",
+                                "node_count": 2,
+                            },
+                            "provider_name": "AWS",
+                            "priority": 6,
+                            "region_name": atlas_region_west,
+                        },
+                    ],
+                },
+                {
+                    "zone_name": "Zone 1",
+                    "region_configs": [
+                        {
+                            "electable_specs": {
+                                "instance_size": "M30",
+                                "node_count": 3,
+                            },
+                            "provider_name": "AWS",
+                            "priority": 7,
+                            "region_name": atlas_region_east,
+                        },
+                        {
+                            "electable_specs": {
+                                "instance_size": "M30",
+                                "node_count": 2,
+                            },
+                            "provider_name": "AWS",
+                            "priority": 6,
+                            "region_name": atlas_region_west,
+                        },
+                    ],
+                },
+            ],
+            opts = pulumi.ResourceOptions(depends_on=[
+                    test_west_private_link_endpoint_service,
+                    test_east_private_link_endpoint_service,
+                    test,
+                ]))
+        ```
+
+        ### Further Examples
+        - AWS PrivateLink Geosharded Cluster
+
+        ## Additional Reference
+
+        In addition to the example shown above, keep in mind:
+        * `mongodbatlas_advanced_cluster.cluster_atlas.depends_on` - Make your cluster dependent on the project's `PrivateEndpointRegionalMode` as well as any relevant `PrivateLinkEndpointService` resources.  See an example.
+        * `mongodbatlas_advanced_cluster.cluster_atlas.connection_strings` will differ based on the value of `mongodbatlas_private_endpoint_regional_mode.test.enabled`.
+        * For more information on usage with GCP, see our Privatelink Endpoint Service documentation: Example with GCP
+        * For more information on usage with Azure, see our Privatelink Endpoint Service documentation: Examples with Azure
 
         ## Import
 

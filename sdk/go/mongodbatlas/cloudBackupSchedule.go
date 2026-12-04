@@ -339,11 +339,13 @@ import (
 //
 // ## Import
 //
-// Cloud Backup Schedule entries can be imported using projectId and cluster_name, in the format `PROJECTID-CLUSTERNAME`, e.g.
+// Cloud Backup Schedule entries can be imported using projectId and cluster_name, in the format `{project_id}/{cluster_name}`, e.g.
 //
 // ```sh
-// $ pulumi import mongodbatlas:index/cloudBackupSchedule:CloudBackupSchedule test 5d0f1f73cf09a29120e173cf-MyClusterTest
+// $ pulumi import mongodbatlas:index/cloudBackupSchedule:CloudBackupSchedule test 5d0f1f73cf09a29120e173cf/MyClusterTest
 // ```
+//
+// The legacy `{project_id}-{cluster_name}` format is still accepted but deprecated.
 //
 // For more information see: [MongoDB Atlas API Reference.](https://www.mongodb.com/docs/atlas/reference/api/cloud-backup/schedule/modify-one-schedule/)
 type CloudBackupSchedule struct {

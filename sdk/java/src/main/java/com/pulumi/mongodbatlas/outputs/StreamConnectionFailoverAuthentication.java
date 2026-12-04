@@ -4,6 +4,7 @@
 package com.pulumi.mongodbatlas.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import com.pulumi.mongodbatlas.outputs.StreamConnectionFailoverAuthenticationAws;
 import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
@@ -11,6 +12,11 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class StreamConnectionFailoverAuthentication {
+    /**
+     * @return AWS configurations for AWS-based connection types.
+     * 
+     */
+    private @Nullable StreamConnectionFailoverAuthenticationAws aws;
     /**
      * @return OIDC client identifier for authentication to the Kafka cluster.
      * 
@@ -22,7 +28,7 @@ public final class StreamConnectionFailoverAuthentication {
      */
     private @Nullable String clientSecret;
     /**
-     * @return Style of authentication. Can be one of PLAIN, SCRAM-256, SCRAM-512, or OAUTHBEARER.
+     * @return Method of authentication. Value can be `PLAIN`, `SCRAM-256`, `SCRAM-512`, `OAUTHBEARER`, or `AWS_MSK_IAM`.
      * 
      */
     private @Nullable String mechanism;
@@ -74,6 +80,13 @@ public final class StreamConnectionFailoverAuthentication {
 
     private StreamConnectionFailoverAuthentication() {}
     /**
+     * @return AWS configurations for AWS-based connection types.
+     * 
+     */
+    public Optional<StreamConnectionFailoverAuthenticationAws> aws() {
+        return Optional.ofNullable(this.aws);
+    }
+    /**
      * @return OIDC client identifier for authentication to the Kafka cluster.
      * 
      */
@@ -88,7 +101,7 @@ public final class StreamConnectionFailoverAuthentication {
         return Optional.ofNullable(this.clientSecret);
     }
     /**
-     * @return Style of authentication. Can be one of PLAIN, SCRAM-256, SCRAM-512, or OAUTHBEARER.
+     * @return Method of authentication. Value can be `PLAIN`, `SCRAM-256`, `SCRAM-512`, `OAUTHBEARER`, or `AWS_MSK_IAM`.
      * 
      */
     public Optional<String> mechanism() {
@@ -167,6 +180,7 @@ public final class StreamConnectionFailoverAuthentication {
     }
     @CustomType.Builder
     public static final class Builder {
+        private @Nullable StreamConnectionFailoverAuthenticationAws aws;
         private @Nullable String clientId;
         private @Nullable String clientSecret;
         private @Nullable String mechanism;
@@ -182,6 +196,7 @@ public final class StreamConnectionFailoverAuthentication {
         public Builder() {}
         public Builder(StreamConnectionFailoverAuthentication defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.aws = defaults.aws;
     	      this.clientId = defaults.clientId;
     	      this.clientSecret = defaults.clientSecret;
     	      this.mechanism = defaults.mechanism;
@@ -196,6 +211,12 @@ public final class StreamConnectionFailoverAuthentication {
     	      this.username = defaults.username;
         }
 
+        @CustomType.Setter
+        public Builder aws(@Nullable StreamConnectionFailoverAuthenticationAws aws) {
+
+            this.aws = aws;
+            return this;
+        }
         @CustomType.Setter
         public Builder clientId(@Nullable String clientId) {
 
@@ -270,6 +291,7 @@ public final class StreamConnectionFailoverAuthentication {
         }
         public StreamConnectionFailoverAuthentication build() {
             final var _resultValue = new StreamConnectionFailoverAuthentication();
+            _resultValue.aws = aws;
             _resultValue.clientId = clientId;
             _resultValue.clientSecret = clientSecret;
             _resultValue.mechanism = mechanism;

@@ -642,10 +642,13 @@ class FederatedDatabaseInstance(pulumi.CustomResource):
 
         ## Import
 
-        - The Federated Database Instance can be imported using project ID, name of the instance, in the format `project_id`--`name`, e.g.
+        - The Federated Database Instance can be imported using project ID and name of the instance, in the format `{project_id}/{name}`.
+          
           ```sh
-          $ pulumi import mongodbatlas:index/federatedDatabaseInstance:FederatedDatabaseInstance example 1112222b3bf99403840e8934--test
+          $ pulumi import mongodbatlas:index/federatedDatabaseInstance:FederatedDatabaseInstance example 1112222b3bf99403840e8934/test
           ```
+          
+          The legacy `{project_id}--{name}--{test_s3_bucket}` format is still accepted but deprecated.
 
         See [MongoDB Atlas API](https://www.mongodb.com/docs/atlas/reference/api-resources-spec/#tag/Data-Federation) Documentation for more information.
 
@@ -871,10 +874,13 @@ class FederatedDatabaseInstance(pulumi.CustomResource):
 
         ## Import
 
-        - The Federated Database Instance can be imported using project ID, name of the instance, in the format `project_id`--`name`, e.g.
+        - The Federated Database Instance can be imported using project ID and name of the instance, in the format `{project_id}/{name}`.
+          
           ```sh
-          $ pulumi import mongodbatlas:index/federatedDatabaseInstance:FederatedDatabaseInstance example 1112222b3bf99403840e8934--test
+          $ pulumi import mongodbatlas:index/federatedDatabaseInstance:FederatedDatabaseInstance example 1112222b3bf99403840e8934/test
           ```
+          
+          The legacy `{project_id}--{name}--{test_s3_bucket}` format is still accepted but deprecated.
 
         See [MongoDB Atlas API](https://www.mongodb.com/docs/atlas/reference/api-resources-spec/#tag/Data-Federation) Documentation for more information.
 

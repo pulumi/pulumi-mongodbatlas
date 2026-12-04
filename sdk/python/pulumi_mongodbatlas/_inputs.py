@@ -309,10 +309,16 @@ __all__ = [
     'StreamConnectionAwsArgsDict',
     'StreamConnectionAzureArgs',
     'StreamConnectionAzureArgsDict',
+    'StreamConnectionDatabricksArgs',
+    'StreamConnectionDatabricksArgsDict',
+    'StreamConnectionDatabricksAuthenticationArgs',
+    'StreamConnectionDatabricksAuthenticationArgsDict',
     'StreamConnectionDbRoleToExecuteArgs',
     'StreamConnectionDbRoleToExecuteArgsDict',
     'StreamConnectionFailoverAuthenticationArgs',
     'StreamConnectionFailoverAuthenticationArgsDict',
+    'StreamConnectionFailoverAuthenticationAwsArgs',
+    'StreamConnectionFailoverAuthenticationAwsArgsDict',
     'StreamConnectionFailoverDbRoleToExecuteArgs',
     'StreamConnectionFailoverDbRoleToExecuteArgsDict',
     'StreamConnectionFailoverNetworkingArgs',
@@ -333,6 +339,10 @@ __all__ = [
     'StreamConnectionSchemaRegistryAuthenticationArgsDict',
     'StreamConnectionSecurityArgs',
     'StreamConnectionSecurityArgsDict',
+    'StreamConnectionSnowflakeArgs',
+    'StreamConnectionSnowflakeArgsDict',
+    'StreamConnectionSnowflakeAuthenticationArgs',
+    'StreamConnectionSnowflakeAuthenticationArgsDict',
     'StreamConnectionTimeoutsArgs',
     'StreamConnectionTimeoutsArgsDict',
     'StreamInstanceDataProcessRegionArgs',
@@ -12593,14 +12603,116 @@ class StreamConnectionAzureArgs:
         pulumi.set(self, "region", value)
 
 
+class StreamConnectionDatabricksArgsDict(TypedDict):
+    authentication: pulumi.Input['StreamConnectionDatabricksAuthenticationArgsDict']
+    """
+    Credentials of the Databricks service principal used to authenticate to the Databricks Unity Catalog. See Databricks Authentication.
+    """
+
+@pulumi.input_type
+class StreamConnectionDatabricksArgs:
+    def __init__(__self__, *,
+                 authentication: pulumi.Input['StreamConnectionDatabricksAuthenticationArgs']):
+        """
+        :param pulumi.Input['StreamConnectionDatabricksAuthenticationArgs'] authentication: Credentials of the Databricks service principal used to authenticate to the Databricks Unity Catalog. See Databricks Authentication.
+        """
+        pulumi.set(__self__, "authentication", authentication)
+
+    @_builtins.property
+    @pulumi.getter
+    def authentication(self) -> pulumi.Input['StreamConnectionDatabricksAuthenticationArgs']:
+        """
+        Credentials of the Databricks service principal used to authenticate to the Databricks Unity Catalog. See Databricks Authentication.
+        """
+        return pulumi.get(self, "authentication")
+
+    @authentication.setter
+    def authentication(self, value: pulumi.Input['StreamConnectionDatabricksAuthenticationArgs']):
+        pulumi.set(self, "authentication", value)
+
+
+class StreamConnectionDatabricksAuthenticationArgsDict(TypedDict):
+    client_id: pulumi.Input[_builtins.str]
+    """
+    Public identifier for the Kafka client.
+    """
+    client_secret_wo: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+    OAuth client secret of the Databricks service principal. The secret is sent in requests but is **never persisted to the Terraform state**. Requires Terraform 1.11 or later. Atlas never returns the stored secret: to change it, set `client_secret_wo` and bump `client_secret_wo_version`; to keep the stored secret on update, leave them unchanged.
+    """
+    client_secret_wo_version: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Version of the Databricks client secret used as a rotation trigger, since the write-only value itself is not stored. Change this number (e.g. increment it) whenever `client_secret_wo` changes.
+
+    > **NOTE:** Changing `catalog_url` requires setting `client_secret_wo` again, because Atlas rejects a blank secret when the catalog URL changes. Bump `client_secret_wo_version` only when the secret value itself changes.
+    """
+
+@pulumi.input_type
+class StreamConnectionDatabricksAuthenticationArgs:
+    def __init__(__self__, *,
+                 client_id: pulumi.Input[_builtins.str],
+                 client_secret_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 client_secret_wo_version: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.str] client_id: Public identifier for the Kafka client.
+        :param pulumi.Input[_builtins.str] client_secret_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               OAuth client secret of the Databricks service principal. The secret is sent in requests but is **never persisted to the Terraform state**. Requires Terraform 1.11 or later. Atlas never returns the stored secret: to change it, set `client_secret_wo` and bump `client_secret_wo_version`; to keep the stored secret on update, leave them unchanged.
+        :param pulumi.Input[_builtins.int] client_secret_wo_version: Version of the Databricks client secret used as a rotation trigger, since the write-only value itself is not stored. Change this number (e.g. increment it) whenever `client_secret_wo` changes.
+               
+               > **NOTE:** Changing `catalog_url` requires setting `client_secret_wo` again, because Atlas rejects a blank secret when the catalog URL changes. Bump `client_secret_wo_version` only when the secret value itself changes.
+        """
+        pulumi.set(__self__, "client_id", client_id)
+        if client_secret_wo is not None:
+            pulumi.set(__self__, "client_secret_wo", client_secret_wo)
+        if client_secret_wo_version is not None:
+            pulumi.set(__self__, "client_secret_wo_version", client_secret_wo_version)
+
+    @_builtins.property
+    @pulumi.getter(name="clientId")
+    def client_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Public identifier for the Kafka client.
+        """
+        return pulumi.get(self, "client_id")
+
+    @client_id.setter
+    def client_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "client_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="clientSecretWo")
+    def client_secret_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        OAuth client secret of the Databricks service principal. The secret is sent in requests but is **never persisted to the Terraform state**. Requires Terraform 1.11 or later. Atlas never returns the stored secret: to change it, set `client_secret_wo` and bump `client_secret_wo_version`; to keep the stored secret on update, leave them unchanged.
+        """
+        return pulumi.get(self, "client_secret_wo")
+
+    @client_secret_wo.setter
+    def client_secret_wo(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "client_secret_wo", value)
+
+    @_builtins.property
+    @pulumi.getter(name="clientSecretWoVersion")
+    def client_secret_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Version of the Databricks client secret used as a rotation trigger, since the write-only value itself is not stored. Change this number (e.g. increment it) whenever `client_secret_wo` changes.
+
+        > **NOTE:** Changing `catalog_url` requires setting `client_secret_wo` again, because Atlas rejects a blank secret when the catalog URL changes. Bump `client_secret_wo_version` only when the secret value itself changes.
+        """
+        return pulumi.get(self, "client_secret_wo_version")
+
+    @client_secret_wo_version.setter
+    def client_secret_wo_version(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "client_secret_wo_version", value)
+
+
 class StreamConnectionDbRoleToExecuteArgsDict(TypedDict):
     role: pulumi.Input[_builtins.str]
-    """
-    The name of the role to use. Value can be  `atlasAdmin`, `readWriteAnyDatabase`, or `readAnyDatabase` if `type` is set to `BUILT_IN`, or the name of a user-defined role if `type` is set to `CUSTOM`.
-    """
     type: pulumi.Input[_builtins.str]
     """
-    Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
+    Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `DataCatalog`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
     """
 
 @pulumi.input_type
@@ -12609,8 +12721,7 @@ class StreamConnectionDbRoleToExecuteArgs:
                  role: pulumi.Input[_builtins.str],
                  type: pulumi.Input[_builtins.str]):
         """
-        :param pulumi.Input[_builtins.str] role: The name of the role to use. Value can be  `atlasAdmin`, `readWriteAnyDatabase`, or `readAnyDatabase` if `type` is set to `BUILT_IN`, or the name of a user-defined role if `type` is set to `CUSTOM`.
-        :param pulumi.Input[_builtins.str] type: Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
+        :param pulumi.Input[_builtins.str] type: Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `DataCatalog`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
         """
         pulumi.set(__self__, "role", role)
         pulumi.set(__self__, "type", type)
@@ -12618,9 +12729,6 @@ class StreamConnectionDbRoleToExecuteArgs:
     @_builtins.property
     @pulumi.getter
     def role(self) -> pulumi.Input[_builtins.str]:
-        """
-        The name of the role to use. Value can be  `atlasAdmin`, `readWriteAnyDatabase`, or `readAnyDatabase` if `type` is set to `BUILT_IN`, or the name of a user-defined role if `type` is set to `CUSTOM`.
-        """
         return pulumi.get(self, "role")
 
     @role.setter
@@ -12631,7 +12739,7 @@ class StreamConnectionDbRoleToExecuteArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[_builtins.str]:
         """
-        Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
+        Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `DataCatalog`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
         """
         return pulumi.get(self, "type")
 
@@ -12641,6 +12749,10 @@ class StreamConnectionDbRoleToExecuteArgs:
 
 
 class StreamConnectionFailoverAuthenticationArgsDict(TypedDict):
+    aws: NotRequired[pulumi.Input[Optional['StreamConnectionFailoverAuthenticationAwsArgsDict']]]
+    """
+    AWS configurations for AWS-based connection types.
+    """
     client_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     OIDC client identifier for authentication to the Kafka cluster.
@@ -12651,7 +12763,7 @@ class StreamConnectionFailoverAuthenticationArgsDict(TypedDict):
     """
     mechanism: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Style of authentication. Can be one of PLAIN, SCRAM-256, SCRAM-512, or OAUTHBEARER.
+    Method of authentication. Value can be `PLAIN`, `SCRAM-256`, `SCRAM-512`, `OAUTHBEARER`, or `AWS_MSK_IAM`.
     """
     method: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -12693,6 +12805,7 @@ class StreamConnectionFailoverAuthenticationArgsDict(TypedDict):
 @pulumi.input_type
 class StreamConnectionFailoverAuthenticationArgs:
     def __init__(__self__, *,
+                 aws: pulumi.Input[Optional['StreamConnectionFailoverAuthenticationAwsArgs']] = None,
                  client_id: pulumi.Input[Optional[_builtins.str]] = None,
                  client_secret: pulumi.Input[Optional[_builtins.str]] = None,
                  mechanism: pulumi.Input[Optional[_builtins.str]] = None,
@@ -12706,9 +12819,10 @@ class StreamConnectionFailoverAuthenticationArgs:
                  token_endpoint_url: pulumi.Input[Optional[_builtins.str]] = None,
                  username: pulumi.Input[Optional[_builtins.str]] = None):
         """
+        :param pulumi.Input['StreamConnectionFailoverAuthenticationAwsArgs'] aws: AWS configurations for AWS-based connection types.
         :param pulumi.Input[_builtins.str] client_id: OIDC client identifier for authentication to the Kafka cluster.
         :param pulumi.Input[_builtins.str] client_secret: OIDC client secret for authentication to the Kafka cluster.
-        :param pulumi.Input[_builtins.str] mechanism: Style of authentication. Can be one of PLAIN, SCRAM-256, SCRAM-512, or OAUTHBEARER.
+        :param pulumi.Input[_builtins.str] mechanism: Method of authentication. Value can be `PLAIN`, `SCRAM-256`, `SCRAM-512`, `OAUTHBEARER`, or `AWS_MSK_IAM`.
         :param pulumi.Input[_builtins.str] method: SASL OAUTHBEARER authentication method. Currently, only OIDC is supported.
         :param pulumi.Input[_builtins.str] password: Password of the account to connect to the Kafka cluster.
         :param pulumi.Input[_builtins.str] sasl_oauthbearer_extensions: SASL OAUTHBEARER extensions parameter for additional OAuth2 configuration.
@@ -12719,6 +12833,8 @@ class StreamConnectionFailoverAuthenticationArgs:
         :param pulumi.Input[_builtins.str] token_endpoint_url: OIDC token endpoint URL for obtaining access tokens.
         :param pulumi.Input[_builtins.str] username: Username of the account to connect to the Kafka cluster.
         """
+        if aws is not None:
+            pulumi.set(__self__, "aws", aws)
         if client_id is not None:
             pulumi.set(__self__, "client_id", client_id)
         if client_secret is not None:
@@ -12743,6 +12859,18 @@ class StreamConnectionFailoverAuthenticationArgs:
             pulumi.set(__self__, "token_endpoint_url", token_endpoint_url)
         if username is not None:
             pulumi.set(__self__, "username", username)
+
+    @_builtins.property
+    @pulumi.getter
+    def aws(self) -> pulumi.Input[Optional['StreamConnectionFailoverAuthenticationAwsArgs']]:
+        """
+        AWS configurations for AWS-based connection types.
+        """
+        return pulumi.get(self, "aws")
+
+    @aws.setter
+    def aws(self, value: pulumi.Input[Optional['StreamConnectionFailoverAuthenticationAwsArgs']]):
+        pulumi.set(self, "aws", value)
 
     @_builtins.property
     @pulumi.getter(name="clientId")
@@ -12772,7 +12900,7 @@ class StreamConnectionFailoverAuthenticationArgs:
     @pulumi.getter
     def mechanism(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Style of authentication. Can be one of PLAIN, SCRAM-256, SCRAM-512, or OAUTHBEARER.
+        Method of authentication. Value can be `PLAIN`, `SCRAM-256`, `SCRAM-512`, `OAUTHBEARER`, or `AWS_MSK_IAM`.
         """
         return pulumi.get(self, "mechanism")
 
@@ -12889,6 +13017,34 @@ class StreamConnectionFailoverAuthenticationArgs:
         pulumi.set(self, "username", value)
 
 
+class StreamConnectionFailoverAuthenticationAwsArgsDict(TypedDict):
+    role_arn: pulumi.Input[_builtins.str]
+    """
+    Amazon Resource Name (ARN) that identifies the Amazon Web Services (AWS) Identity and Access Management (IAM) role that MongoDB Cloud assumes when it accesses resources in your AWS account.
+    """
+
+@pulumi.input_type
+class StreamConnectionFailoverAuthenticationAwsArgs:
+    def __init__(__self__, *,
+                 role_arn: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] role_arn: Amazon Resource Name (ARN) that identifies the Amazon Web Services (AWS) Identity and Access Management (IAM) role that MongoDB Cloud assumes when it accesses resources in your AWS account.
+        """
+        pulumi.set(__self__, "role_arn", role_arn)
+
+    @_builtins.property
+    @pulumi.getter(name="roleArn")
+    def role_arn(self) -> pulumi.Input[_builtins.str]:
+        """
+        Amazon Resource Name (ARN) that identifies the Amazon Web Services (AWS) Identity and Access Management (IAM) role that MongoDB Cloud assumes when it accesses resources in your AWS account.
+        """
+        return pulumi.get(self, "role_arn")
+
+    @role_arn.setter
+    def role_arn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "role_arn", value)
+
+
 class StreamConnectionFailoverDbRoleToExecuteArgsDict(TypedDict):
     role: pulumi.Input[_builtins.str]
     """
@@ -12968,7 +13124,7 @@ class StreamConnectionFailoverNetworkingArgs:
 class StreamConnectionFailoverNetworkingAccessArgsDict(TypedDict):
     connection_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Reserved. Will be used by `PRIVATE_LINK` connection type.
+    Reserved. Will be used by `PRIVATE_LINK` connection type. Setting this field with any other networking access type returns a validation error.
     """
     name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -12991,7 +13147,7 @@ class StreamConnectionFailoverNetworkingAccessArgs:
                  tgw_route_id: pulumi.Input[Optional[_builtins.str]] = None,
                  type: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] connection_id: Reserved. Will be used by `PRIVATE_LINK` connection type.
+        :param pulumi.Input[_builtins.str] connection_id: Reserved. Will be used by `PRIVATE_LINK` connection type. Setting this field with any other networking access type returns a validation error.
         :param pulumi.Input[_builtins.str] name: Reserved. Will be used by `PRIVATE_LINK` connection type.
         :param pulumi.Input[_builtins.str] tgw_route_id: Reserved. Will be used by `TRANSIT_GATEWAY` connection type.
         :param pulumi.Input[_builtins.str] type: Selected networking type. Either `PUBLIC`, `VPC`, `PRIVATE_LINK`, or `TRANSIT_GATEWAY`. Defaults to `PUBLIC`. For VPC, ensure that VPC peering exists and connectivity has been established between Atlas VPC and the VPC where Kafka cluster is hosted for the connection to function properly. `TRANSIT_GATEWAY` support is coming soon.
@@ -13009,7 +13165,7 @@ class StreamConnectionFailoverNetworkingAccessArgs:
     @pulumi.getter(name="connectionId")
     def connection_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Reserved. Will be used by `PRIVATE_LINK` connection type.
+        Reserved. Will be used by `PRIVATE_LINK` connection type. Setting this field with any other networking access type returns a validation error.
         """
         return pulumi.get(self, "connection_id")
 
@@ -13398,6 +13554,142 @@ class StreamConnectionSecurityArgs:
     @protocol.setter
     def protocol(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "protocol", value)
+
+
+class StreamConnectionSnowflakeArgsDict(TypedDict):
+    authentication: pulumi.Input['StreamConnectionSnowflakeAuthenticationArgsDict']
+    """
+    Credentials of the Snowflake service user used to authenticate to the Snowflake Horizon catalog. See Snowflake Authentication.
+    """
+
+@pulumi.input_type
+class StreamConnectionSnowflakeArgs:
+    def __init__(__self__, *,
+                 authentication: pulumi.Input['StreamConnectionSnowflakeAuthenticationArgs']):
+        """
+        :param pulumi.Input['StreamConnectionSnowflakeAuthenticationArgs'] authentication: Credentials of the Snowflake service user used to authenticate to the Snowflake Horizon catalog. See Snowflake Authentication.
+        """
+        pulumi.set(__self__, "authentication", authentication)
+
+    @_builtins.property
+    @pulumi.getter
+    def authentication(self) -> pulumi.Input['StreamConnectionSnowflakeAuthenticationArgs']:
+        """
+        Credentials of the Snowflake service user used to authenticate to the Snowflake Horizon catalog. See Snowflake Authentication.
+        """
+        return pulumi.get(self, "authentication")
+
+    @authentication.setter
+    def authentication(self, value: pulumi.Input['StreamConnectionSnowflakeAuthenticationArgs']):
+        pulumi.set(self, "authentication", value)
+
+
+class StreamConnectionSnowflakeAuthenticationArgsDict(TypedDict):
+    account: pulumi.Input[_builtins.str]
+    """
+    Snowflake account identifier.
+    """
+    role: pulumi.Input[_builtins.str]
+    user: pulumi.Input[_builtins.str]
+    """
+    Snowflake service user.
+    """
+    private_key_wo: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+    Private key of the service user's key pair. The key is sent in requests but is **never persisted to the Terraform state**. Requires Terraform 1.11 or later. Atlas never returns the stored key: to change it, set `private_key_wo` and bump `private_key_wo_version`; to keep the stored key on update, leave them unchanged.
+    """
+    private_key_wo_version: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Version of the Snowflake private key used as a rotation trigger, since the write-only value itself is not stored. Change this number (e.g. increment it) whenever `private_key_wo` changes.
+
+    > **NOTE:** Changing `catalog_url` requires setting `private_key_wo` again, because Atlas rejects a blank private key when the catalog URL changes. Bump `private_key_wo_version` only when the private key itself changes.
+    """
+
+@pulumi.input_type
+class StreamConnectionSnowflakeAuthenticationArgs:
+    def __init__(__self__, *,
+                 account: pulumi.Input[_builtins.str],
+                 role: pulumi.Input[_builtins.str],
+                 user: pulumi.Input[_builtins.str],
+                 private_key_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 private_key_wo_version: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.str] account: Snowflake account identifier.
+        :param pulumi.Input[_builtins.str] user: Snowflake service user.
+        :param pulumi.Input[_builtins.str] private_key_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               Private key of the service user's key pair. The key is sent in requests but is **never persisted to the Terraform state**. Requires Terraform 1.11 or later. Atlas never returns the stored key: to change it, set `private_key_wo` and bump `private_key_wo_version`; to keep the stored key on update, leave them unchanged.
+        :param pulumi.Input[_builtins.int] private_key_wo_version: Version of the Snowflake private key used as a rotation trigger, since the write-only value itself is not stored. Change this number (e.g. increment it) whenever `private_key_wo` changes.
+               
+               > **NOTE:** Changing `catalog_url` requires setting `private_key_wo` again, because Atlas rejects a blank private key when the catalog URL changes. Bump `private_key_wo_version` only when the private key itself changes.
+        """
+        pulumi.set(__self__, "account", account)
+        pulumi.set(__self__, "role", role)
+        pulumi.set(__self__, "user", user)
+        if private_key_wo is not None:
+            pulumi.set(__self__, "private_key_wo", private_key_wo)
+        if private_key_wo_version is not None:
+            pulumi.set(__self__, "private_key_wo_version", private_key_wo_version)
+
+    @_builtins.property
+    @pulumi.getter
+    def account(self) -> pulumi.Input[_builtins.str]:
+        """
+        Snowflake account identifier.
+        """
+        return pulumi.get(self, "account")
+
+    @account.setter
+    def account(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "account", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def role(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "role")
+
+    @role.setter
+    def role(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "role", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def user(self) -> pulumi.Input[_builtins.str]:
+        """
+        Snowflake service user.
+        """
+        return pulumi.get(self, "user")
+
+    @user.setter
+    def user(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "user", value)
+
+    @_builtins.property
+    @pulumi.getter(name="privateKeyWo")
+    def private_key_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        Private key of the service user's key pair. The key is sent in requests but is **never persisted to the Terraform state**. Requires Terraform 1.11 or later. Atlas never returns the stored key: to change it, set `private_key_wo` and bump `private_key_wo_version`; to keep the stored key on update, leave them unchanged.
+        """
+        return pulumi.get(self, "private_key_wo")
+
+    @private_key_wo.setter
+    def private_key_wo(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "private_key_wo", value)
+
+    @_builtins.property
+    @pulumi.getter(name="privateKeyWoVersion")
+    def private_key_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Version of the Snowflake private key used as a rotation trigger, since the write-only value itself is not stored. Change this number (e.g. increment it) whenever `private_key_wo` changes.
+
+        > **NOTE:** Changing `catalog_url` requires setting `private_key_wo` again, because Atlas rejects a blank private key when the catalog URL changes. Bump `private_key_wo_version` only when the private key itself changes.
+        """
+        return pulumi.get(self, "private_key_wo_version")
+
+    @private_key_wo_version.setter
+    def private_key_wo_version(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "private_key_wo_version", value)
 
 
 class StreamConnectionTimeoutsArgsDict(TypedDict):

@@ -5,17 +5,20 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 /**
- * `privateEndpointRegionalMode` describes a Private Endpoint Regional Mode. This represents a Private Endpoint Regional Mode Connection that wants to retrieve settings of an Atlas project.
+ * `mongodbatlas.PrivateEndpointRegionalMode` describes a Private Endpoint Regional Mode. This represents a Private Endpoint Regional Mode Connection that wants to retrieve settings of an Atlas project.
  *
  * ## Example Usage
  *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
- * import * as _private from "@pulumi/private";
+ * import * as mongodbatlas from "@pulumi/mongodbatlas";
  *
- * const testEndpointRegionalMode = new _private.index.EndpointRegionalMode("test", {projectId: "<PROJECT-ID>"});
- * const test = _private.endpointRegionalMode({
- *     projectId: testEndpointRegionalMode.projectId,
+ * const testPrivateEndpointRegionalMode = new mongodbatlas.PrivateEndpointRegionalMode("test", {
+ *     projectId: "<PROJECT-ID>",
+ *     enabled: true,
+ * });
+ * const test = mongodbatlas.getPrivateEndpointRegionalModeOutput({
+ *     projectId: testPrivateEndpointRegionalMode.projectId,
  * });
  * ```
  */
@@ -32,7 +35,7 @@ export function getPrivateEndpointRegionalMode(args: GetPrivateEndpointRegionalM
  */
 export interface GetPrivateEndpointRegionalModeArgs {
     /**
-     * Flag that indicates whether the regionalized private endpoitn setting is enabled for the project.
+     * Flag that indicates whether the regionalized private endpoint setting is enabled for the project.
      */
     enabled?: boolean;
     /**
@@ -53,17 +56,20 @@ export interface GetPrivateEndpointRegionalModeResult {
     readonly projectId: string;
 }
 /**
- * `privateEndpointRegionalMode` describes a Private Endpoint Regional Mode. This represents a Private Endpoint Regional Mode Connection that wants to retrieve settings of an Atlas project.
+ * `mongodbatlas.PrivateEndpointRegionalMode` describes a Private Endpoint Regional Mode. This represents a Private Endpoint Regional Mode Connection that wants to retrieve settings of an Atlas project.
  *
  * ## Example Usage
  *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
- * import * as _private from "@pulumi/private";
+ * import * as mongodbatlas from "@pulumi/mongodbatlas";
  *
- * const testEndpointRegionalMode = new _private.index.EndpointRegionalMode("test", {projectId: "<PROJECT-ID>"});
- * const test = _private.endpointRegionalMode({
- *     projectId: testEndpointRegionalMode.projectId,
+ * const testPrivateEndpointRegionalMode = new mongodbatlas.PrivateEndpointRegionalMode("test", {
+ *     projectId: "<PROJECT-ID>",
+ *     enabled: true,
+ * });
+ * const test = mongodbatlas.getPrivateEndpointRegionalModeOutput({
+ *     projectId: testPrivateEndpointRegionalMode.projectId,
  * });
  * ```
  */
@@ -80,7 +86,7 @@ export function getPrivateEndpointRegionalModeOutput(args: GetPrivateEndpointReg
  */
 export interface GetPrivateEndpointRegionalModeOutputArgs {
     /**
-     * Flag that indicates whether the regionalized private endpoitn setting is enabled for the project.
+     * Flag that indicates whether the regionalized private endpoint setting is enabled for the project.
      */
     enabled?: pulumi.Input<boolean | undefined>;
     /**

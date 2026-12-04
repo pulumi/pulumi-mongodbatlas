@@ -7,6 +7,8 @@ import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
 import java.util.Objects;
+import java.util.Optional;
+import javax.annotation.Nullable;
 
 
 public final class GetFederatedDatabaseInstancesPlainArgs extends com.pulumi.resources.InvokeArgs {
@@ -28,10 +30,26 @@ public final class GetFederatedDatabaseInstancesPlainArgs extends com.pulumi.res
         return this.projectId;
     }
 
+    /**
+     * Type of Federated Database Instances to return. Accepted values are `USER` and `ONLINE_ARCHIVE`. Defaults to `USER`.
+     * 
+     */
+    @Import(name="type")
+    private @Nullable String type;
+
+    /**
+     * @return Type of Federated Database Instances to return. Accepted values are `USER` and `ONLINE_ARCHIVE`. Defaults to `USER`.
+     * 
+     */
+    public Optional<String> type() {
+        return Optional.ofNullable(this.type);
+    }
+
     private GetFederatedDatabaseInstancesPlainArgs() {}
 
     private GetFederatedDatabaseInstancesPlainArgs(GetFederatedDatabaseInstancesPlainArgs $) {
         this.projectId = $.projectId;
+        this.type = $.type;
     }
 
     public static Builder builder() {
@@ -60,6 +78,17 @@ public final class GetFederatedDatabaseInstancesPlainArgs extends com.pulumi.res
          */
         public Builder projectId(String projectId) {
             $.projectId = projectId;
+            return this;
+        }
+
+        /**
+         * @param type Type of Federated Database Instances to return. Accepted values are `USER` and `ONLINE_ARCHIVE`. Defaults to `USER`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder type(@Nullable String type) {
+            $.type = type;
             return this;
         }
 

@@ -108,11 +108,13 @@ import javax.annotation.Nullable;
  * &gt; **IMPORTANT:**
  * A project invitation can **not** be imported once it has been accepted.
  * 
- * Import a user&#39;s invitation to a project by separating the `projectId` and the `username` with a hyphen:
+ * Import a user&#39;s invitation to a project, e.g.
  * 
  * ```sh
- * $ pulumi import mongodbatlas:index/projectInvitation:ProjectInvitation my_user 1112222b3bf99403840e8934-my_user{@literal @}mongodb.com
+ * $ pulumi import mongodbatlas:index/projectInvitation:ProjectInvitation my_user 1112222b3bf99403840e8934/my_user{@literal @}mongodb.com
  * ```
+ * 
+ * The legacy `{project_id}-{username}` format is still accepted but deprecated.
  * 
  */
 @ResourceType(type="mongodbatlas:index/projectInvitation:ProjectInvitation")

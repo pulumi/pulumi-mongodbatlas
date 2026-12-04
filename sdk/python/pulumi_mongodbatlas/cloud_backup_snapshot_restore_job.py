@@ -497,11 +497,13 @@ class CloudBackupSnapshotRestoreJob(pulumi.CustomResource):
 
         ## Import
 
-        Cloud Backup Snapshot Restore Job entries can be imported using project project_id, cluster_name and snapshot_id (Unique identifier of the snapshot), in the format `PROJECTID-CLUSTERNAME-JOBID`, e.g.
+        Cloud Backup Snapshot Restore Job entries can be imported using project project_id, cluster_name and snapshot_restore_job_id, in the format `{project_id}/{cluster_name}/{snapshot_restore_job_id}`.
 
         ```sh
-        $ pulumi import mongodbatlas:index/cloudBackupSnapshotRestoreJob:CloudBackupSnapshotRestoreJob test 5cf5a45a9ccf6400e60981b6-MyCluster-5d1b654ecf09a24b888f4c79
+        $ pulumi import mongodbatlas:index/cloudBackupSnapshotRestoreJob:CloudBackupSnapshotRestoreJob test 5cf5a45a9ccf6400e60981b6/MyCluster/5d1b654ecf09a24b888f4c79
         ```
+
+        The legacy `{project_id}-{cluster_name}-{snapshot_restore_job_id}` format is still accepted but deprecated.
 
         For more information see: [MongoDB Atlas API Reference.](https://www.mongodb.com/docs/atlas/reference/api/cloud-backup/restore/restores/)
 
@@ -663,11 +665,13 @@ class CloudBackupSnapshotRestoreJob(pulumi.CustomResource):
 
         ## Import
 
-        Cloud Backup Snapshot Restore Job entries can be imported using project project_id, cluster_name and snapshot_id (Unique identifier of the snapshot), in the format `PROJECTID-CLUSTERNAME-JOBID`, e.g.
+        Cloud Backup Snapshot Restore Job entries can be imported using project project_id, cluster_name and snapshot_restore_job_id, in the format `{project_id}/{cluster_name}/{snapshot_restore_job_id}`.
 
         ```sh
-        $ pulumi import mongodbatlas:index/cloudBackupSnapshotRestoreJob:CloudBackupSnapshotRestoreJob test 5cf5a45a9ccf6400e60981b6-MyCluster-5d1b654ecf09a24b888f4c79
+        $ pulumi import mongodbatlas:index/cloudBackupSnapshotRestoreJob:CloudBackupSnapshotRestoreJob test 5cf5a45a9ccf6400e60981b6/MyCluster/5d1b654ecf09a24b888f4c79
         ```
+
+        The legacy `{project_id}-{cluster_name}-{snapshot_restore_job_id}` format is still accepted but deprecated.
 
         For more information see: [MongoDB Atlas API Reference.](https://www.mongodb.com/docs/atlas/reference/api/cloud-backup/restore/restores/)
 

@@ -8967,7 +8967,7 @@ export interface GetStreamConnectionAuthentication {
      */
     aws: outputs.GetStreamConnectionAuthenticationAws;
     /**
-     * Public identifier for the Kafka client.
+     * OAuth client ID of the Databricks service principal.
      */
     clientId: string;
     /**
@@ -9033,9 +9033,31 @@ export interface GetStreamConnectionAzure {
     storageAccountName: string;
 }
 
+export interface GetStreamConnectionDatabricks {
+    /**
+     * Credentials of the Snowflake service user used to authenticate to the Snowflake Horizon catalog. See Snowflake Authentication.
+     */
+    authentication: outputs.GetStreamConnectionDatabricksAuthentication;
+}
+
+export interface GetStreamConnectionDatabricksAuthentication {
+    /**
+     * OAuth client ID of the Databricks service principal.
+     */
+    clientId: string;
+    /**
+     * OAuth client secret of the Databricks service principal. Write-only on the resource. Atlas never returns it, so it is always `null` in the data source.
+     */
+    clientSecretWo: string;
+    /**
+     * Version of the Databricks client secret used as a rotation trigger on the resource. Atlas never returns it, so it is always `null` in the data source.
+     */
+    clientSecretWoVersion: number;
+}
+
 export interface GetStreamConnectionDbRoleToExecute {
     /**
-     * The name of the role to use. Can be a built in role or a custom role.
+     * Snowflake role the service user assumes.
      */
     role: string;
     /**
@@ -9048,6 +9070,10 @@ export interface GetStreamConnectionDbRoleToExecute {
 
 export interface GetStreamConnectionFailoverAuthentication {
     /**
+     * AWS configurations for AWS-based connection types.
+     */
+    aws: outputs.GetStreamConnectionFailoverAuthenticationAws;
+    /**
      * OIDC client identifier for authentication to the Kafka cluster.
      */
     clientId: string;
@@ -9056,7 +9082,7 @@ export interface GetStreamConnectionFailoverAuthentication {
      */
     clientSecret: string;
     /**
-     * Style of authentication. Can be one of PLAIN, SCRAM-256, SCRAM-512, or OAUTHBEARER.
+     * Method of authentication. Value can be `PLAIN`, `SCRAM-256`, `SCRAM-512`, `OAUTHBEARER`, or `AWS_MSK_IAM`.
      */
     mechanism: string;
     /**
@@ -9097,6 +9123,13 @@ export interface GetStreamConnectionFailoverAuthentication {
     username: string;
 }
 
+export interface GetStreamConnectionFailoverAuthenticationAws {
+    /**
+     * Amazon Resource Name (ARN) that identifies the Amazon Web Services (AWS) Identity and Access Management (IAM) role that MongoDB Cloud assumes when it accesses resources in your AWS account.
+     */
+    roleArn: string;
+}
+
 export interface GetStreamConnectionFailoverDbRoleToExecute {
     /**
      * The name of the role to use. Can be a built in role or a custom role.
@@ -9117,7 +9150,7 @@ export interface GetStreamConnectionFailoverNetworking {
 
 export interface GetStreamConnectionFailoverNetworkingAccess {
     /**
-     * Reserved. Will be used by `PRIVATE_LINK` connection type.
+     * Reserved. Will be used by `PRIVATE_LINK` connection type. Setting this field with any other networking access type returns a validation error.
      */
     connectionId: string;
     /**
@@ -9198,6 +9231,10 @@ export interface GetStreamConnectionFailoversResult {
 
 export interface GetStreamConnectionFailoversResultAuthentication {
     /**
+     * AWS configurations for AWS-based connection types.
+     */
+    aws: outputs.GetStreamConnectionFailoversResultAuthenticationAws;
+    /**
      * OIDC client identifier for authentication to the Kafka cluster.
      */
     clientId: string;
@@ -9206,7 +9243,7 @@ export interface GetStreamConnectionFailoversResultAuthentication {
      */
     clientSecret: string;
     /**
-     * Style of authentication. Can be one of PLAIN, SCRAM-256, SCRAM-512, or OAUTHBEARER.
+     * Method of authentication. Value can be `PLAIN`, `SCRAM-256`, `SCRAM-512`, `OAUTHBEARER`, or `AWS_MSK_IAM`.
      */
     mechanism: string;
     /**
@@ -9247,6 +9284,13 @@ export interface GetStreamConnectionFailoversResultAuthentication {
     username: string;
 }
 
+export interface GetStreamConnectionFailoversResultAuthenticationAws {
+    /**
+     * Amazon Resource Name (ARN) that identifies the Amazon Web Services (AWS) Identity and Access Management (IAM) role that MongoDB Cloud assumes when it accesses resources in your AWS account.
+     */
+    roleArn: string;
+}
+
 export interface GetStreamConnectionFailoversResultDbRoleToExecute {
     /**
      * The name of the role to use. Can be a built in role or a custom role.
@@ -9267,7 +9311,7 @@ export interface GetStreamConnectionFailoversResultNetworking {
 
 export interface GetStreamConnectionFailoversResultNetworkingAccess {
     /**
-     * Reserved. Will be used by `PRIVATE_LINK` connection type.
+     * Reserved. Will be used by `PRIVATE_LINK` connection type. Setting this field with any other networking access type returns a validation error.
      */
     connectionId: string;
     /**
@@ -9350,6 +9394,36 @@ export interface GetStreamConnectionSecurity {
     protocol: string;
 }
 
+export interface GetStreamConnectionSnowflake {
+    /**
+     * Credentials of the Snowflake service user used to authenticate to the Snowflake Horizon catalog. See Snowflake Authentication.
+     */
+    authentication: outputs.GetStreamConnectionSnowflakeAuthentication;
+}
+
+export interface GetStreamConnectionSnowflakeAuthentication {
+    /**
+     * Snowflake account identifier.
+     */
+    account: string;
+    /**
+     * Private key of the service user's key pair. Write-only on the resource; Atlas never returns it, so it is always `null` in the data source.
+     */
+    privateKeyWo: string;
+    /**
+     * Version of the Snowflake private key used as a rotation trigger on the resource. Atlas never returns it, so it is always `null` in the data source.
+     */
+    privateKeyWoVersion: number;
+    /**
+     * Snowflake role the service user assumes.
+     */
+    role: string;
+    /**
+     * Snowflake service user.
+     */
+    user: string;
+}
+
 export interface GetStreamConnectionsResult {
     /**
      * User credentials required to connect to a Kafka cluster. Includes the authentication type, as well as the parameters for that authentication mode. See authentication.
@@ -9368,6 +9442,14 @@ export interface GetStreamConnectionsResult {
      */
     bootstrapServers: string;
     /**
+     * Catalog system the connection points at. Can be `DATABRICKS_UNITY` or `SNOWFLAKE_HORIZON`.
+     */
+    catalogProvider: string;
+    /**
+     * Base HTTPS URL of the catalog on the provider's domain.
+     */
+    catalogUrl: string;
+    /**
      * Name of the cluster configured for this connection.
      */
     clusterName: string;
@@ -9376,7 +9458,7 @@ export interface GetStreamConnectionsResult {
      */
     clusterProjectId: string;
     /**
-     * A map of Kafka key-value pairs for optional configuration. This is a flat object, and keys can have '.' characters.
+     * Map of Kafka key-value pairs for optional configuration. This object is flat, and keys can have '.' characters.
      */
     config: {[key: string]: string};
     /**
@@ -9384,7 +9466,11 @@ export interface GetStreamConnectionsResult {
      */
     connectionName: string;
     /**
-     * The name of a Built in or Custom DB Role to connect to an Atlas Cluster. See DBRoleToExecute.
+     * Databricks settings for the connection. Only set when `catalogProvider` is `DATABRICKS_UNITY`. The write-only `clientSecretWo` is never returned by the API, so it is `null` in the data source.
+     */
+    databricks: outputs.GetStreamConnectionsResultDatabricks;
+    /**
+     * Name of a built-in or custom DB Role to connect to a MongoDB Cloud Cluster. See DBRoleToExecute.
      */
     dbRoleToExecute: outputs.GetStreamConnectionsResultDbRoleToExecute;
     /**
@@ -9426,6 +9512,10 @@ export interface GetStreamConnectionsResult {
      * Properties for the secure transport connection to Kafka. For SASL_SSL, this can include the trusted certificate to use. See security.
      */
     security: outputs.GetStreamConnectionsResultSecurity;
+    /**
+     * Snowflake settings for the connection. Only set when `catalogProvider` is `SNOWFLAKE_HORIZON`. The write-only `privateKeyWo` is never returned by the API, so it is `null` in the data source.
+     */
+    snowflake: outputs.GetStreamConnectionsResultSnowflake;
     /**
      * Authentication type discriminator. Specifies the authentication mechanism for Confluent Schema Registry. Valid values are `USER_INFO` or `SASL_INHERIT`.
      * * `USER_INFO` - Uses username and password authentication for Confluent Schema Registry.
@@ -9516,6 +9606,22 @@ export interface GetStreamConnectionsResultAzure {
     storageAccountName: string;
 }
 
+export interface GetStreamConnectionsResultDatabricks {
+    /**
+     * User credentials required to connect to a Kafka cluster. Includes the authentication type, as well as the parameters for that authentication mode. See authentication.
+     */
+    authentication: outputs.GetStreamConnectionsResultDatabricksAuthentication;
+}
+
+export interface GetStreamConnectionsResultDatabricksAuthentication {
+    /**
+     * Public identifier for the Kafka client.
+     */
+    clientId: string;
+    clientSecretWo: string;
+    clientSecretWoVersion: number;
+}
+
 export interface GetStreamConnectionsResultDbRoleToExecute {
     /**
      * The name of the role to use. Can be a built in role or a custom role.
@@ -9582,6 +9688,24 @@ export interface GetStreamConnectionsResultSecurity {
      * Describes the transport type. Can be either `SASL_PLAINTEXT` or `SASL_SSL`.
      */
     protocol: string;
+}
+
+export interface GetStreamConnectionsResultSnowflake {
+    /**
+     * User credentials required to connect to a Kafka cluster. Includes the authentication type, as well as the parameters for that authentication mode. See authentication.
+     */
+    authentication: outputs.GetStreamConnectionsResultSnowflakeAuthentication;
+}
+
+export interface GetStreamConnectionsResultSnowflakeAuthentication {
+    account: string;
+    privateKeyWo: string;
+    privateKeyWoVersion: number;
+    /**
+     * The name of the role to use. Can be a built in role or a custom role.
+     */
+    role: string;
+    user: string;
 }
 
 export interface GetStreamInstanceDataProcessRegion {
@@ -10804,18 +10928,44 @@ export interface StreamConnectionAzure {
     storageAccountName: string;
 }
 
-export interface StreamConnectionDbRoleToExecute {
+export interface StreamConnectionDatabricks {
     /**
-     * The name of the role to use. Value can be  `atlasAdmin`, `readWriteAnyDatabase`, or `readAnyDatabase` if `type` is set to `BUILT_IN`, or the name of a user-defined role if `type` is set to `CUSTOM`.
+     * Credentials of the Databricks service principal used to authenticate to the Databricks Unity Catalog. See Databricks Authentication.
      */
+    authentication: outputs.StreamConnectionDatabricksAuthentication;
+}
+
+export interface StreamConnectionDatabricksAuthentication {
+    /**
+     * Public identifier for the Kafka client.
+     */
+    clientId: string;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * OAuth client secret of the Databricks service principal. The secret is sent in requests but is **never persisted to the Terraform state**. Requires Terraform 1.11 or later. Atlas never returns the stored secret: to change it, set `clientSecretWo` and bump `clientSecretWoVersion`; to keep the stored secret on update, leave them unchanged.
+     */
+    clientSecretWo?: string;
+    /**
+     * Version of the Databricks client secret used as a rotation trigger, since the write-only value itself is not stored. Change this number (e.g. increment it) whenever `clientSecretWo` changes.
+     *
+     * > **NOTE:** Changing `catalogUrl` requires setting `clientSecretWo` again, because Atlas rejects a blank secret when the catalog URL changes. Bump `clientSecretWoVersion` only when the secret value itself changes.
+     */
+    clientSecretWoVersion?: number;
+}
+
+export interface StreamConnectionDbRoleToExecute {
     role: string;
     /**
-     * Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
+     * Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `DataCatalog`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
      */
     type: string;
 }
 
 export interface StreamConnectionFailoverAuthentication {
+    /**
+     * AWS configurations for AWS-based connection types.
+     */
+    aws?: outputs.StreamConnectionFailoverAuthenticationAws;
     /**
      * OIDC client identifier for authentication to the Kafka cluster.
      */
@@ -10825,7 +10975,7 @@ export interface StreamConnectionFailoverAuthentication {
      */
     clientSecret?: string;
     /**
-     * Style of authentication. Can be one of PLAIN, SCRAM-256, SCRAM-512, or OAUTHBEARER.
+     * Method of authentication. Value can be `PLAIN`, `SCRAM-256`, `SCRAM-512`, `OAUTHBEARER`, or `AWS_MSK_IAM`.
      */
     mechanism?: string;
     /**
@@ -10866,6 +11016,13 @@ export interface StreamConnectionFailoverAuthentication {
     username?: string;
 }
 
+export interface StreamConnectionFailoverAuthenticationAws {
+    /**
+     * Amazon Resource Name (ARN) that identifies the Amazon Web Services (AWS) Identity and Access Management (IAM) role that MongoDB Cloud assumes when it accesses resources in your AWS account.
+     */
+    roleArn: string;
+}
+
 export interface StreamConnectionFailoverDbRoleToExecute {
     /**
      * The name of the role to use. Can be a built in role or a custom role.
@@ -10886,7 +11043,7 @@ export interface StreamConnectionFailoverNetworking {
 
 export interface StreamConnectionFailoverNetworkingAccess {
     /**
-     * Reserved. Will be used by `PRIVATE_LINK` connection type.
+     * Reserved. Will be used by `PRIVATE_LINK` connection type. Setting this field with any other networking access type returns a validation error.
      */
     connectionId?: string;
     /**
@@ -10980,6 +11137,36 @@ export interface StreamConnectionSecurity {
      * Describes the transport type. Can be either `SASL_PLAINTEXT` or `SASL_SSL`.
      */
     protocol?: string;
+}
+
+export interface StreamConnectionSnowflake {
+    /**
+     * Credentials of the Snowflake service user used to authenticate to the Snowflake Horizon catalog. See Snowflake Authentication.
+     */
+    authentication: outputs.StreamConnectionSnowflakeAuthentication;
+}
+
+export interface StreamConnectionSnowflakeAuthentication {
+    /**
+     * Snowflake account identifier.
+     */
+    account: string;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Private key of the service user's key pair. The key is sent in requests but is **never persisted to the Terraform state**. Requires Terraform 1.11 or later. Atlas never returns the stored key: to change it, set `privateKeyWo` and bump `privateKeyWoVersion`; to keep the stored key on update, leave them unchanged.
+     */
+    privateKeyWo?: string;
+    /**
+     * Version of the Snowflake private key used as a rotation trigger, since the write-only value itself is not stored. Change this number (e.g. increment it) whenever `privateKeyWo` changes.
+     *
+     * > **NOTE:** Changing `catalogUrl` requires setting `privateKeyWo` again, because Atlas rejects a blank private key when the catalog URL changes. Bump `privateKeyWoVersion` only when the private key itself changes.
+     */
+    privateKeyWoVersion?: number;
+    role: string;
+    /**
+     * Snowflake service user.
+     */
+    user: string;
 }
 
 export interface StreamConnectionTimeouts {
