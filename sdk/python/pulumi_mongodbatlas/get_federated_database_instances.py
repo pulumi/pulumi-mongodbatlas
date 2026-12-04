@@ -27,7 +27,7 @@ class GetFederatedDatabaseInstancesResult:
     """
     A collection of values returned by getFederatedDatabaseInstances.
     """
-    def __init__(__self__, id=None, project_id=None, results=None):
+    def __init__(__self__, id=None, project_id=None, results=None, type=None):
         if id and not isinstance(id, str):
             raise TypeError("Expected argument 'id' to be a str")
         pulumi.set(__self__, "id", id)
@@ -37,6 +37,9 @@ class GetFederatedDatabaseInstancesResult:
         if results and not isinstance(results, list):
             raise TypeError("Expected argument 'results' to be a list")
         pulumi.set(__self__, "results", results)
+        if type and not isinstance(type, str):
+            raise TypeError("Expected argument 'type' to be a str")
+        pulumi.set(__self__, "type", type)
 
     @_builtins.property
     @pulumi.getter
@@ -59,6 +62,11 @@ class GetFederatedDatabaseInstancesResult:
         """
         return pulumi.get(self, "results")
 
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "type")
+
 
 class AwaitableGetFederatedDatabaseInstancesResult(GetFederatedDatabaseInstancesResult):
     # pylint: disable=using-constant-test
@@ -68,10 +76,12 @@ class AwaitableGetFederatedDatabaseInstancesResult(GetFederatedDatabaseInstances
         return GetFederatedDatabaseInstancesResult(
             id=self.id,
             project_id=self.project_id,
-            results=self.results)
+            results=self.results,
+            type=self.type)
 
 
 def get_federated_database_instances(project_id: Optional[_builtins.str] = None,
+                                     type: Optional[_builtins.str] = None,
                                      opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetFederatedDatabaseInstancesResult:
     """
     `get_federated_database_instances` provides a Federated Database Instance data source.
@@ -90,19 +100,36 @@ def get_federated_database_instances(project_id: Optional[_builtins.str] = None,
         name="TENANT NAME OF THE FEDERATED DATABASE INSTANCE")
     ```
 
+    ### Online Archive federated database instances
+
+    Atlas creates a backing federated database instance of type `ONLINE_ARCHIVE` for every online archive. Set `type` to list them and read their `hostnames`:
+
+    ```python
+    import pulumi
+    import pulumi_mongodbatlas as mongodbatlas
+
+    archive = mongodbatlas.get_federated_database_instances(project_id="PROJECT ID",
+        type="ONLINE_ARCHIVE")
+    pulumi.export("archiveHostnames", [__item.hostnames for __item in archive.results])
+    ```
+
 
     :param _builtins.str project_id: The unique ID for the project to create a Federated Database Instance, also known as `groupId` in the official documentation.
+    :param _builtins.str type: Type of Federated Database Instances to return. Accepted values are `USER` and `ONLINE_ARCHIVE`. Defaults to `USER`.
     """
     __args__ = dict()
     __args__['projectId'] = project_id
+    __args__['type'] = type
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke('mongodbatlas:index/getFederatedDatabaseInstances:getFederatedDatabaseInstances', __args__, opts=opts, typ=GetFederatedDatabaseInstancesResult).value
 
     return AwaitableGetFederatedDatabaseInstancesResult(
         id=pulumi.get(__ret__, 'id'),
         project_id=pulumi.get(__ret__, 'project_id'),
-        results=pulumi.get(__ret__, 'results'))
+        results=pulumi.get(__ret__, 'results'),
+        type=pulumi.get(__ret__, 'type'))
 def get_federated_database_instances_output(project_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                            type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFederatedDatabaseInstancesResult]:
     """
     `get_federated_database_instances` provides a Federated Database Instance data source.
@@ -121,14 +148,30 @@ def get_federated_database_instances_output(project_id: pulumi.Input[Optional[_b
         name="TENANT NAME OF THE FEDERATED DATABASE INSTANCE")
     ```
 
+    ### Online Archive federated database instances
+
+    Atlas creates a backing federated database instance of type `ONLINE_ARCHIVE` for every online archive. Set `type` to list them and read their `hostnames`:
+
+    ```python
+    import pulumi
+    import pulumi_mongodbatlas as mongodbatlas
+
+    archive = mongodbatlas.get_federated_database_instances(project_id="PROJECT ID",
+        type="ONLINE_ARCHIVE")
+    pulumi.export("archiveHostnames", [__item.hostnames for __item in archive.results])
+    ```
+
 
     :param _builtins.str project_id: The unique ID for the project to create a Federated Database Instance, also known as `groupId` in the official documentation.
+    :param _builtins.str type: Type of Federated Database Instances to return. Accepted values are `USER` and `ONLINE_ARCHIVE`. Defaults to `USER`.
     """
     __args__ = dict()
     __args__['projectId'] = project_id
+    __args__['type'] = type
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('mongodbatlas:index/getFederatedDatabaseInstances:getFederatedDatabaseInstances', __args__, opts=opts, typ=GetFederatedDatabaseInstancesResult)
     return __ret__.apply(lambda __response__: GetFederatedDatabaseInstancesResult(
         id=pulumi.get(__response__, 'id'),
         project_id=pulumi.get(__response__, 'project_id'),
-        results=pulumi.get(__response__, 'results')))
+        results=pulumi.get(__response__, 'results'),
+        type=pulumi.get(__response__, 'type')))

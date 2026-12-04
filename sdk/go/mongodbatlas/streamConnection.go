@@ -592,6 +592,84 @@ import (
 //
 // ```
 //
+// ### Example Iceberg Data Catalog Connection (Databricks Unity)
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-mongodbatlas/sdk/v4/go/mongodbatlas"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := mongodbatlas.NewStreamConnection(ctx, "example_data_catalog_databricks", &mongodbatlas.StreamConnectionArgs{
+//				ProjectId:       pulumi.Any(projectId),
+//				WorkspaceName:   pulumi.Any(example.WorkspaceName),
+//				ConnectionName:  pulumi.String("IcebergCatalogDatabricks"),
+//				Type:            pulumi.String("DataCatalog"),
+//				CatalogProvider: pulumi.String("DATABRICKS_UNITY"),
+//				CatalogUrl:      pulumi.String("https://accounts.cloud.databricks.com"),
+//				Databricks: &mongodbatlas.StreamConnectionDatabricksArgs{
+//					Authentication: &mongodbatlas.StreamConnectionDatabricksAuthenticationArgs{
+//						ClientId:              pulumi.Any(databricksClientId),
+//						ClientSecretWo:        pulumi.Any(databricksClientSecret),
+//						ClientSecretWoVersion: pulumi.Int(1),
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ### Example Iceberg Data Catalog Connection (Snowflake Horizon)
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-mongodbatlas/sdk/v4/go/mongodbatlas"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := mongodbatlas.NewStreamConnection(ctx, "example_data_catalog_snowflake", &mongodbatlas.StreamConnectionArgs{
+//				ProjectId:       pulumi.Any(projectId),
+//				WorkspaceName:   pulumi.Any(example.WorkspaceName),
+//				ConnectionName:  pulumi.String("IcebergCatalogSnowflake"),
+//				Type:            pulumi.String("DataCatalog"),
+//				CatalogProvider: pulumi.String("SNOWFLAKE_HORIZON"),
+//				CatalogUrl:      pulumi.String("https://myorg-myaccount.snowflakecomputing.com"),
+//				Snowflake: &mongodbatlas.StreamConnectionSnowflakeArgs{
+//					Authentication: &mongodbatlas.StreamConnectionSnowflakeAuthenticationArgs{
+//						Account:             pulumi.String("myorg-myaccount"),
+//						User:                pulumi.Any(snowflakeUser),
+//						Role:                pulumi.String("ADMIN"),
+//						PrivateKeyWo:        pulumi.Any(snowflakePrivateKey),
+//						PrivateKeyWoVersion: pulumi.Int(1),
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
 // ### Example Usage with Stream Processor
 //
 // When using a stream connection with a stream processor, the connection must be fully provisioned before the processor can be created. The provider automatically waits for connections to be ready after creation or updates. The example below shows a typical pattern:
@@ -688,11 +766,13 @@ import (
 //
 // ## Import
 //
-// You can import a stream connection resource using the workspace name, project ID, and connection name. The format must be `WORKSPACE_NAME-PROJECT_ID-CONNECTION_NAME`. For example:
+// You can import a stream connection resource using the project ID, workspace name, and connection name. The format must be `{project_id}/{workspace_name}/{connection_name}`. For example:
 //
 // ```sh
-// $ pulumi import mongodbatlas:index/streamConnection:StreamConnection test "DefaultInstance-12251446ae5f3f6ec7968b13-NewConnection"
+// $ pulumi import mongodbatlas:index/streamConnection:StreamConnection test "12251446ae5f3f6ec7968b13/DefaultInstance/NewConnection"
 // ```
+//
+// The legacy `{workspace_name}-{project_id}-{connection_name}` format is still accepted but deprecated.
 //
 // To learn more, see: [MongoDB Atlas API - Stream Connection](https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-createstreamconnection) Documentation.
 // The Terraform Provider Examples Section also contains details on the overall support for Atlas Streams Processing in Terraform.
@@ -703,11 +783,14 @@ type StreamConnection struct {
 	Aws              StreamConnectionAwsPtrOutput            `pulumi:"aws"`
 	Azure            StreamConnectionAzurePtrOutput          `pulumi:"azure"`
 	BootstrapServers pulumi.StringPtrOutput                  `pulumi:"bootstrapServers"`
+	CatalogProvider  pulumi.StringPtrOutput                  `pulumi:"catalogProvider"`
+	CatalogUrl       pulumi.StringPtrOutput                  `pulumi:"catalogUrl"`
 	ClusterName      pulumi.StringPtrOutput                  `pulumi:"clusterName"`
 	ClusterProjectId pulumi.StringPtrOutput                  `pulumi:"clusterProjectId"`
 	Config           pulumi.StringMapOutput                  `pulumi:"config"`
 	// Label that identifies the stream connection. In the case of the Sample type, this is the name of the sample source.
 	ConnectionName  pulumi.StringOutput                      `pulumi:"connectionName"`
+	Databricks      StreamConnectionDatabricksPtrOutput      `pulumi:"databricks"`
 	DbRoleToExecute StreamConnectionDbRoleToExecutePtrOutput `pulumi:"dbRoleToExecute"`
 	Gcp             StreamConnectionGcpPtrOutput             `pulumi:"gcp"`
 	Headers         pulumi.StringMapOutput                   `pulumi:"headers"`
@@ -722,8 +805,9 @@ type StreamConnection struct {
 	SchemaRegistryProvider       pulumi.StringPtrOutput                                `pulumi:"schemaRegistryProvider"`
 	SchemaRegistryUrls           pulumi.StringArrayOutput                              `pulumi:"schemaRegistryUrls"`
 	Security                     StreamConnectionSecurityPtrOutput                     `pulumi:"security"`
+	Snowflake                    StreamConnectionSnowflakePtrOutput                    `pulumi:"snowflake"`
 	Timeouts                     StreamConnectionTimeoutsPtrOutput                     `pulumi:"timeouts"`
-	// Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
+	// Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `DataCatalog`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
 	Type pulumi.StringOutput    `pulumi:"type"`
 	Url  pulumi.StringPtrOutput `pulumi:"url"`
 	// Label that identifies the stream processing workspace.
@@ -773,11 +857,14 @@ type streamConnectionState struct {
 	Aws              *StreamConnectionAws            `pulumi:"aws"`
 	Azure            *StreamConnectionAzure          `pulumi:"azure"`
 	BootstrapServers *string                         `pulumi:"bootstrapServers"`
+	CatalogProvider  *string                         `pulumi:"catalogProvider"`
+	CatalogUrl       *string                         `pulumi:"catalogUrl"`
 	ClusterName      *string                         `pulumi:"clusterName"`
 	ClusterProjectId *string                         `pulumi:"clusterProjectId"`
 	Config           map[string]string               `pulumi:"config"`
 	// Label that identifies the stream connection. In the case of the Sample type, this is the name of the sample source.
 	ConnectionName  *string                          `pulumi:"connectionName"`
+	Databricks      *StreamConnectionDatabricks      `pulumi:"databricks"`
 	DbRoleToExecute *StreamConnectionDbRoleToExecute `pulumi:"dbRoleToExecute"`
 	Gcp             *StreamConnectionGcp             `pulumi:"gcp"`
 	Headers         map[string]string                `pulumi:"headers"`
@@ -792,8 +879,9 @@ type streamConnectionState struct {
 	SchemaRegistryProvider       *string                                       `pulumi:"schemaRegistryProvider"`
 	SchemaRegistryUrls           []string                                      `pulumi:"schemaRegistryUrls"`
 	Security                     *StreamConnectionSecurity                     `pulumi:"security"`
+	Snowflake                    *StreamConnectionSnowflake                    `pulumi:"snowflake"`
 	Timeouts                     *StreamConnectionTimeouts                     `pulumi:"timeouts"`
-	// Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
+	// Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `DataCatalog`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
 	Type *string `pulumi:"type"`
 	Url  *string `pulumi:"url"`
 	// Label that identifies the stream processing workspace.
@@ -805,11 +893,14 @@ type StreamConnectionState struct {
 	Aws              StreamConnectionAwsPtrInput
 	Azure            StreamConnectionAzurePtrInput
 	BootstrapServers pulumi.StringPtrInput
+	CatalogProvider  pulumi.StringPtrInput
+	CatalogUrl       pulumi.StringPtrInput
 	ClusterName      pulumi.StringPtrInput
 	ClusterProjectId pulumi.StringPtrInput
 	Config           pulumi.StringMapInput
 	// Label that identifies the stream connection. In the case of the Sample type, this is the name of the sample source.
 	ConnectionName  pulumi.StringPtrInput
+	Databricks      StreamConnectionDatabricksPtrInput
 	DbRoleToExecute StreamConnectionDbRoleToExecutePtrInput
 	Gcp             StreamConnectionGcpPtrInput
 	Headers         pulumi.StringMapInput
@@ -824,8 +915,9 @@ type StreamConnectionState struct {
 	SchemaRegistryProvider       pulumi.StringPtrInput
 	SchemaRegistryUrls           pulumi.StringArrayInput
 	Security                     StreamConnectionSecurityPtrInput
+	Snowflake                    StreamConnectionSnowflakePtrInput
 	Timeouts                     StreamConnectionTimeoutsPtrInput
-	// Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
+	// Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `DataCatalog`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
 	Type pulumi.StringPtrInput
 	Url  pulumi.StringPtrInput
 	// Label that identifies the stream processing workspace.
@@ -847,11 +939,14 @@ type streamConnectionArgs struct {
 	Aws              *StreamConnectionAws            `pulumi:"aws"`
 	Azure            *StreamConnectionAzure          `pulumi:"azure"`
 	BootstrapServers *string                         `pulumi:"bootstrapServers"`
+	CatalogProvider  *string                         `pulumi:"catalogProvider"`
+	CatalogUrl       *string                         `pulumi:"catalogUrl"`
 	ClusterName      *string                         `pulumi:"clusterName"`
 	ClusterProjectId *string                         `pulumi:"clusterProjectId"`
 	Config           map[string]string               `pulumi:"config"`
 	// Label that identifies the stream connection. In the case of the Sample type, this is the name of the sample source.
 	ConnectionName  string                           `pulumi:"connectionName"`
+	Databricks      *StreamConnectionDatabricks      `pulumi:"databricks"`
 	DbRoleToExecute *StreamConnectionDbRoleToExecute `pulumi:"dbRoleToExecute"`
 	Gcp             *StreamConnectionGcp             `pulumi:"gcp"`
 	Headers         map[string]string                `pulumi:"headers"`
@@ -866,8 +961,9 @@ type streamConnectionArgs struct {
 	SchemaRegistryProvider       *string                                       `pulumi:"schemaRegistryProvider"`
 	SchemaRegistryUrls           []string                                      `pulumi:"schemaRegistryUrls"`
 	Security                     *StreamConnectionSecurity                     `pulumi:"security"`
+	Snowflake                    *StreamConnectionSnowflake                    `pulumi:"snowflake"`
 	Timeouts                     *StreamConnectionTimeouts                     `pulumi:"timeouts"`
-	// Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
+	// Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `DataCatalog`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
 	Type string  `pulumi:"type"`
 	Url  *string `pulumi:"url"`
 	// Label that identifies the stream processing workspace.
@@ -880,11 +976,14 @@ type StreamConnectionArgs struct {
 	Aws              StreamConnectionAwsPtrInput
 	Azure            StreamConnectionAzurePtrInput
 	BootstrapServers pulumi.StringPtrInput
+	CatalogProvider  pulumi.StringPtrInput
+	CatalogUrl       pulumi.StringPtrInput
 	ClusterName      pulumi.StringPtrInput
 	ClusterProjectId pulumi.StringPtrInput
 	Config           pulumi.StringMapInput
 	// Label that identifies the stream connection. In the case of the Sample type, this is the name of the sample source.
 	ConnectionName  pulumi.StringInput
+	Databricks      StreamConnectionDatabricksPtrInput
 	DbRoleToExecute StreamConnectionDbRoleToExecutePtrInput
 	Gcp             StreamConnectionGcpPtrInput
 	Headers         pulumi.StringMapInput
@@ -899,8 +998,9 @@ type StreamConnectionArgs struct {
 	SchemaRegistryProvider       pulumi.StringPtrInput
 	SchemaRegistryUrls           pulumi.StringArrayInput
 	Security                     StreamConnectionSecurityPtrInput
+	Snowflake                    StreamConnectionSnowflakePtrInput
 	Timeouts                     StreamConnectionTimeoutsPtrInput
-	// Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
+	// Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `DataCatalog`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
 	Type pulumi.StringInput
 	Url  pulumi.StringPtrInput
 	// Label that identifies the stream processing workspace.
@@ -1010,6 +1110,14 @@ func (o StreamConnectionOutput) BootstrapServers() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *StreamConnection) pulumi.StringPtrOutput { return v.BootstrapServers }).(pulumi.StringPtrOutput)
 }
 
+func (o StreamConnectionOutput) CatalogProvider() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *StreamConnection) pulumi.StringPtrOutput { return v.CatalogProvider }).(pulumi.StringPtrOutput)
+}
+
+func (o StreamConnectionOutput) CatalogUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *StreamConnection) pulumi.StringPtrOutput { return v.CatalogUrl }).(pulumi.StringPtrOutput)
+}
+
 func (o StreamConnectionOutput) ClusterName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *StreamConnection) pulumi.StringPtrOutput { return v.ClusterName }).(pulumi.StringPtrOutput)
 }
@@ -1025,6 +1133,10 @@ func (o StreamConnectionOutput) Config() pulumi.StringMapOutput {
 // Label that identifies the stream connection. In the case of the Sample type, this is the name of the sample source.
 func (o StreamConnectionOutput) ConnectionName() pulumi.StringOutput {
 	return o.ApplyT(func(v *StreamConnection) pulumi.StringOutput { return v.ConnectionName }).(pulumi.StringOutput)
+}
+
+func (o StreamConnectionOutput) Databricks() StreamConnectionDatabricksPtrOutput {
+	return o.ApplyT(func(v *StreamConnection) StreamConnectionDatabricksPtrOutput { return v.Databricks }).(StreamConnectionDatabricksPtrOutput)
 }
 
 func (o StreamConnectionOutput) DbRoleToExecute() StreamConnectionDbRoleToExecutePtrOutput {
@@ -1073,11 +1185,15 @@ func (o StreamConnectionOutput) Security() StreamConnectionSecurityPtrOutput {
 	return o.ApplyT(func(v *StreamConnection) StreamConnectionSecurityPtrOutput { return v.Security }).(StreamConnectionSecurityPtrOutput)
 }
 
+func (o StreamConnectionOutput) Snowflake() StreamConnectionSnowflakePtrOutput {
+	return o.ApplyT(func(v *StreamConnection) StreamConnectionSnowflakePtrOutput { return v.Snowflake }).(StreamConnectionSnowflakePtrOutput)
+}
+
 func (o StreamConnectionOutput) Timeouts() StreamConnectionTimeoutsPtrOutput {
 	return o.ApplyT(func(v *StreamConnection) StreamConnectionTimeoutsPtrOutput { return v.Timeouts }).(StreamConnectionTimeoutsPtrOutput)
 }
 
-// Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
+// Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `DataCatalog`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
 func (o StreamConnectionOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v *StreamConnection) pulumi.StringOutput { return v.Type }).(pulumi.StringOutput)
 }

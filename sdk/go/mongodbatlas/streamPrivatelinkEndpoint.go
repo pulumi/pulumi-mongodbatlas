@@ -257,6 +257,16 @@ import (
 // - GCP Pub/Sub Private Service Connect
 // - Azure PrivateLink
 // - Azure Blob Storage PrivateLink
+//
+// ## Import
+//
+// Streams PrivateLink Endpoint resource can be imported using the project ID and connection ID, in the format `{project_id}/{connection_id}`.
+//
+// ```sh
+// $ pulumi import mongodbatlas:index/streamPrivatelinkEndpoint:StreamPrivatelinkEndpoint test 6117ac2fe2a3d04ed27a987v/5f181c22014657337f6ed-sensitiveVpcEndpoint
+// ```
+//
+// The legacy `{project_id}-{connection_id}` format is still accepted but deprecated.
 type StreamPrivatelinkEndpoint struct {
 	pulumi.CustomResourceState
 

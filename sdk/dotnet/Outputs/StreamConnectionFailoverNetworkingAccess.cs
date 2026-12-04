@@ -14,7 +14,7 @@ namespace Pulumi.Mongodbatlas.Outputs
     public sealed class StreamConnectionFailoverNetworkingAccess
     {
         /// <summary>
-        /// Reserved. Will be used by `PRIVATE_LINK` connection type.
+        /// Reserved. Will be used by `PRIVATE_LINK` connection type. Setting this field with any other networking access type returns a validation error.
         /// </summary>
         public readonly string? ConnectionId;
         /// <summary>

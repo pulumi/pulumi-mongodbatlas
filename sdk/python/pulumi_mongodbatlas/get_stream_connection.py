@@ -27,7 +27,7 @@ class GetStreamConnectionResult:
     """
     A collection of values returned by getStreamConnection.
     """
-    def __init__(__self__, authentication=None, aws=None, azure=None, bootstrap_servers=None, cluster_name=None, cluster_project_id=None, config=None, connection_name=None, db_role_to_execute=None, gcp=None, headers=None, id=None, instance_name=None, networking=None, project_id=None, schema_registry_authentication=None, schema_registry_provider=None, schema_registry_urls=None, security=None, type=None, url=None, workspace_name=None):
+    def __init__(__self__, authentication=None, aws=None, azure=None, bootstrap_servers=None, catalog_provider=None, catalog_url=None, cluster_name=None, cluster_project_id=None, config=None, connection_name=None, databricks=None, db_role_to_execute=None, gcp=None, headers=None, id=None, instance_name=None, networking=None, project_id=None, schema_registry_authentication=None, schema_registry_provider=None, schema_registry_urls=None, security=None, snowflake=None, type=None, url=None, workspace_name=None):
         if authentication and not isinstance(authentication, dict):
             raise TypeError("Expected argument 'authentication' to be a dict")
         pulumi.set(__self__, "authentication", authentication)
@@ -40,6 +40,12 @@ class GetStreamConnectionResult:
         if bootstrap_servers and not isinstance(bootstrap_servers, str):
             raise TypeError("Expected argument 'bootstrap_servers' to be a str")
         pulumi.set(__self__, "bootstrap_servers", bootstrap_servers)
+        if catalog_provider and not isinstance(catalog_provider, str):
+            raise TypeError("Expected argument 'catalog_provider' to be a str")
+        pulumi.set(__self__, "catalog_provider", catalog_provider)
+        if catalog_url and not isinstance(catalog_url, str):
+            raise TypeError("Expected argument 'catalog_url' to be a str")
+        pulumi.set(__self__, "catalog_url", catalog_url)
         if cluster_name and not isinstance(cluster_name, str):
             raise TypeError("Expected argument 'cluster_name' to be a str")
         pulumi.set(__self__, "cluster_name", cluster_name)
@@ -52,6 +58,9 @@ class GetStreamConnectionResult:
         if connection_name and not isinstance(connection_name, str):
             raise TypeError("Expected argument 'connection_name' to be a str")
         pulumi.set(__self__, "connection_name", connection_name)
+        if databricks and not isinstance(databricks, dict):
+            raise TypeError("Expected argument 'databricks' to be a dict")
+        pulumi.set(__self__, "databricks", databricks)
         if db_role_to_execute and not isinstance(db_role_to_execute, dict):
             raise TypeError("Expected argument 'db_role_to_execute' to be a dict")
         pulumi.set(__self__, "db_role_to_execute", db_role_to_execute)
@@ -85,6 +94,9 @@ class GetStreamConnectionResult:
         if security and not isinstance(security, dict):
             raise TypeError("Expected argument 'security' to be a dict")
         pulumi.set(__self__, "security", security)
+        if snowflake and not isinstance(snowflake, dict):
+            raise TypeError("Expected argument 'snowflake' to be a dict")
+        pulumi.set(__self__, "snowflake", snowflake)
         if type and not isinstance(type, str):
             raise TypeError("Expected argument 'type' to be a str")
         pulumi.set(__self__, "type", type)
@@ -99,7 +111,7 @@ class GetStreamConnectionResult:
     @pulumi.getter
     def authentication(self) -> 'outputs.GetStreamConnectionAuthenticationResult':
         """
-        User credentials required to connect to a Kafka cluster. Includes the authentication type, as well as the parameters for that authentication mode. See authentication.
+        Credentials of the Snowflake service user used to authenticate to the Snowflake Horizon catalog. See Snowflake Authentication.
         """
         return pulumi.get(self, "authentication")
 
@@ -128,6 +140,22 @@ class GetStreamConnectionResult:
         return pulumi.get(self, "bootstrap_servers")
 
     @_builtins.property
+    @pulumi.getter(name="catalogProvider")
+    def catalog_provider(self) -> _builtins.str:
+        """
+        Catalog system the connection points at. Values include `DATABRICKS_UNITY` or `SNOWFLAKE_HORIZON`. Cannot change after it's created.
+        """
+        return pulumi.get(self, "catalog_provider")
+
+    @_builtins.property
+    @pulumi.getter(name="catalogUrl")
+    def catalog_url(self) -> _builtins.str:
+        """
+        Base HTTPS URL of the catalog on the provider's domain.
+        """
+        return pulumi.get(self, "catalog_url")
+
+    @_builtins.property
     @pulumi.getter(name="clusterName")
     def cluster_name(self) -> _builtins.str:
         """
@@ -147,7 +175,7 @@ class GetStreamConnectionResult:
     @pulumi.getter
     def config(self) -> Mapping[str, _builtins.str]:
         """
-        A map of Kafka key-value pairs for optional configuration. This is a flat object, and keys can have '.' characters.
+        Map of Kafka key-value pairs for optional configuration. This object is flat, and keys can have '.' characters.
         """
         return pulumi.get(self, "config")
 
@@ -157,10 +185,18 @@ class GetStreamConnectionResult:
         return pulumi.get(self, "connection_name")
 
     @_builtins.property
+    @pulumi.getter
+    def databricks(self) -> 'outputs.GetStreamConnectionDatabricksResult':
+        """
+        Databricks settings for the connection. Set only when `catalog_provider` is `DATABRICKS_UNITY`. See Databricks.
+        """
+        return pulumi.get(self, "databricks")
+
+    @_builtins.property
     @pulumi.getter(name="dbRoleToExecute")
     def db_role_to_execute(self) -> 'outputs.GetStreamConnectionDbRoleToExecuteResult':
         """
-        The name of a Built in or Custom DB Role to connect to an Atlas Cluster. See DBRoleToExecute.
+        Name of a built-in or custom DB Role to connect to a MongoDB Cloud Cluster. See DBRoleToExecute.
         """
         return pulumi.get(self, "db_role_to_execute")
 
@@ -238,6 +274,14 @@ class GetStreamConnectionResult:
 
     @_builtins.property
     @pulumi.getter
+    def snowflake(self) -> 'outputs.GetStreamConnectionSnowflakeResult':
+        """
+        Snowflake settings for the connection. Set only when `catalog_provider` is `SNOWFLAKE_HORIZON`. See Snowflake.
+        """
+        return pulumi.get(self, "snowflake")
+
+    @_builtins.property
+    @pulumi.getter
     def type(self) -> _builtins.str:
         """
         Authentication type discriminator. Specifies the authentication mechanism for Confluent Schema Registry. Valid values are `USER_INFO` or `SASL_INHERIT`.
@@ -270,10 +314,13 @@ class AwaitableGetStreamConnectionResult(GetStreamConnectionResult):
             aws=self.aws,
             azure=self.azure,
             bootstrap_servers=self.bootstrap_servers,
+            catalog_provider=self.catalog_provider,
+            catalog_url=self.catalog_url,
             cluster_name=self.cluster_name,
             cluster_project_id=self.cluster_project_id,
             config=self.config,
             connection_name=self.connection_name,
+            databricks=self.databricks,
             db_role_to_execute=self.db_role_to_execute,
             gcp=self.gcp,
             headers=self.headers,
@@ -285,6 +332,7 @@ class AwaitableGetStreamConnectionResult(GetStreamConnectionResult):
             schema_registry_provider=self.schema_registry_provider,
             schema_registry_urls=self.schema_registry_urls,
             security=self.security,
+            snowflake=self.snowflake,
             type=self.type,
             url=self.url,
             workspace_name=self.workspace_name)
@@ -341,10 +389,13 @@ def get_stream_connection(connection_name: Optional[_builtins.str] = None,
         aws=pulumi.get(__ret__, 'aws'),
         azure=pulumi.get(__ret__, 'azure'),
         bootstrap_servers=pulumi.get(__ret__, 'bootstrap_servers'),
+        catalog_provider=pulumi.get(__ret__, 'catalog_provider'),
+        catalog_url=pulumi.get(__ret__, 'catalog_url'),
         cluster_name=pulumi.get(__ret__, 'cluster_name'),
         cluster_project_id=pulumi.get(__ret__, 'cluster_project_id'),
         config=pulumi.get(__ret__, 'config'),
         connection_name=pulumi.get(__ret__, 'connection_name'),
+        databricks=pulumi.get(__ret__, 'databricks'),
         db_role_to_execute=pulumi.get(__ret__, 'db_role_to_execute'),
         gcp=pulumi.get(__ret__, 'gcp'),
         headers=pulumi.get(__ret__, 'headers'),
@@ -356,6 +407,7 @@ def get_stream_connection(connection_name: Optional[_builtins.str] = None,
         schema_registry_provider=pulumi.get(__ret__, 'schema_registry_provider'),
         schema_registry_urls=pulumi.get(__ret__, 'schema_registry_urls'),
         security=pulumi.get(__ret__, 'security'),
+        snowflake=pulumi.get(__ret__, 'snowflake'),
         type=pulumi.get(__ret__, 'type'),
         url=pulumi.get(__ret__, 'url'),
         workspace_name=pulumi.get(__ret__, 'workspace_name'))
@@ -409,10 +461,13 @@ def get_stream_connection_output(connection_name: pulumi.Input[Optional[_builtin
         aws=pulumi.get(__response__, 'aws'),
         azure=pulumi.get(__response__, 'azure'),
         bootstrap_servers=pulumi.get(__response__, 'bootstrap_servers'),
+        catalog_provider=pulumi.get(__response__, 'catalog_provider'),
+        catalog_url=pulumi.get(__response__, 'catalog_url'),
         cluster_name=pulumi.get(__response__, 'cluster_name'),
         cluster_project_id=pulumi.get(__response__, 'cluster_project_id'),
         config=pulumi.get(__response__, 'config'),
         connection_name=pulumi.get(__response__, 'connection_name'),
+        databricks=pulumi.get(__response__, 'databricks'),
         db_role_to_execute=pulumi.get(__response__, 'db_role_to_execute'),
         gcp=pulumi.get(__response__, 'gcp'),
         headers=pulumi.get(__response__, 'headers'),
@@ -424,6 +479,7 @@ def get_stream_connection_output(connection_name: pulumi.Input[Optional[_builtin
         schema_registry_provider=pulumi.get(__response__, 'schema_registry_provider'),
         schema_registry_urls=pulumi.get(__response__, 'schema_registry_urls'),
         security=pulumi.get(__response__, 'security'),
+        snowflake=pulumi.get(__response__, 'snowflake'),
         type=pulumi.get(__response__, 'type'),
         url=pulumi.get(__response__, 'url'),
         workspace_name=pulumi.get(__response__, 'workspace_name')))

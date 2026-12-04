@@ -18,8 +18,8 @@ import * as utilities from "./utilities";
  * import * as mongodbatlas from "@pulumi/mongodbatlas";
  *
  * const testDatabaseUser = new mongodbatlas.DatabaseUser("test", {
- *     username: "test-acc-username",
- *     password: "test-acc-password",
+ *     username: "<USERNAME>",
+ *     password: "<PASSWORD>",
  *     projectId: "<PROJECT-ID>",
  *     authDatabaseName: "admin",
  *     roles: [
@@ -116,8 +116,8 @@ export interface GetDatabaseUsersResult {
  * import * as mongodbatlas from "@pulumi/mongodbatlas";
  *
  * const testDatabaseUser = new mongodbatlas.DatabaseUser("test", {
- *     username: "test-acc-username",
- *     password: "test-acc-password",
+ *     username: "<USERNAME>",
+ *     password: "<PASSWORD>",
  *     projectId: "<PROJECT-ID>",
  *     authDatabaseName: "admin",
  *     roles: [

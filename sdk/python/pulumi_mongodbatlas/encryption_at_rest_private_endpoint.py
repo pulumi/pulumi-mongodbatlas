@@ -336,7 +336,14 @@ class EncryptionAtRestPrivateEndpoint(pulumi.CustomResource):
 
         ## Import
 
-        Encryption At Rest Private Endpoint resource can be imported using the project ID, cloud provider, and private endpoint ID. The format must be `{project_id}-{cloud_provider}-{private_endpoint_id}` e.g.
+        Encryption At Rest Private Endpoint resource can be imported using the project ID, cloud provider, and private endpoint ID, in the format `{project_id}/{cloud_provider}/{private_endpoint_id}`.
+
+        ```sh
+        $ pulumi import mongodbatlas:index/encryptionAtRestPrivateEndpoint:EncryptionAtRestPrivateEndpoint test 650972848269185c55f40ca1/AZURE/650972848269185c55f40ca2
+        $ pulumi import mongodbatlas:index/encryptionAtRestPrivateEndpoint:EncryptionAtRestPrivateEndpoint test 650972848269185c55f40ca2/AWS/650972848269185c55f40ca3
+        ```
+
+        The legacy `{project_id}-{cloud_provider}-{private_endpoint_id}` format is still accepted but deprecated.
 
         For more information see:
         - [MongoDB Atlas API - Private Endpoint for Encryption at Rest Using Customer Key Management](https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-getencryptionatrestprivateendpoint) Documentation.
@@ -447,7 +454,14 @@ class EncryptionAtRestPrivateEndpoint(pulumi.CustomResource):
 
         ## Import
 
-        Encryption At Rest Private Endpoint resource can be imported using the project ID, cloud provider, and private endpoint ID. The format must be `{project_id}-{cloud_provider}-{private_endpoint_id}` e.g.
+        Encryption At Rest Private Endpoint resource can be imported using the project ID, cloud provider, and private endpoint ID, in the format `{project_id}/{cloud_provider}/{private_endpoint_id}`.
+
+        ```sh
+        $ pulumi import mongodbatlas:index/encryptionAtRestPrivateEndpoint:EncryptionAtRestPrivateEndpoint test 650972848269185c55f40ca1/AZURE/650972848269185c55f40ca2
+        $ pulumi import mongodbatlas:index/encryptionAtRestPrivateEndpoint:EncryptionAtRestPrivateEndpoint test 650972848269185c55f40ca2/AWS/650972848269185c55f40ca3
+        ```
+
+        The legacy `{project_id}-{cloud_provider}-{private_endpoint_id}` format is still accepted but deprecated.
 
         For more information see:
         - [MongoDB Atlas API - Private Endpoint for Encryption at Rest Using Customer Key Management](https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-getencryptionatrestprivateendpoint) Documentation.

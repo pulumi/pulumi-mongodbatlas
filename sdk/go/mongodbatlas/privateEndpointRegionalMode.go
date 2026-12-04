@@ -20,6 +20,168 @@ import (
 //
 // > **WARNING:** Your [connection strings](https://www.mongodb.com/docs/atlas/reference/faq/connection-changes/#std-label-connstring-privatelink) to existing multi-region and global sharded clusters change when you enable this setting. You must update your applications to use the new connection strings. This might cause downtime.
 //
+// ## Example AWS Global Cluster with multiple Private Endpoint
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws"
+//	"github.com/pulumi/pulumi-mongodbatlas/sdk/v4/go/mongodbatlas"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			test, err := mongodbatlas.NewPrivateEndpointRegionalMode(ctx, "test", &mongodbatlas.PrivateEndpointRegionalModeArgs{
+//				ProjectId: pulumi.Any(atlasprojectid),
+//				Enabled:   pulumi.Bool(true),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			testWest, err := mongodbatlas.NewPrivateLinkEndpoint(ctx, "test_west", &mongodbatlas.PrivateLinkEndpointArgs{
+//				ProjectId:    pulumi.Any(atlasprojectid),
+//				ProviderName: pulumi.String("AWS"),
+//				Region:       pulumi.String("US_WEST_1"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			testWestVpcEndpoint, err := aws.NewVpcEndpoint(ctx, "test_west", &aws.VpcEndpointArgs{
+//				VpcId:           "vpc-7fc0a543",
+//				ServiceName:     testWest.EndpointServiceName,
+//				VpcEndpointType: "Interface",
+//				SubnetIds: []string{
+//					"subnet-de0406d2",
+//				},
+//				SecurityGroupIds: []string{
+//					"sg-3f238186",
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			testWestPrivateLinkEndpointService, err := mongodbatlas.NewPrivateLinkEndpointService(ctx, "test_west", &mongodbatlas.PrivateLinkEndpointServiceArgs{
+//				ProjectId:         testWest.ProjectId,
+//				PrivateLinkId:     testWest.PrivateLinkId,
+//				EndpointServiceId: testWestVpcEndpoint.Id,
+//				ProviderName:      pulumi.String("AWS"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			testEast, err := mongodbatlas.NewPrivateLinkEndpoint(ctx, "test_east", &mongodbatlas.PrivateLinkEndpointArgs{
+//				ProjectId:    pulumi.Any(atlasprojectid),
+//				ProviderName: pulumi.String("AWS"),
+//				Region:       pulumi.String("US_EAST_1"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			testEastVpcEndpoint, err := aws.NewVpcEndpoint(ctx, "test_east", &aws.VpcEndpointArgs{
+//				VpcId:           "vpc-345a0cf7",
+//				ServiceName:     testEast.EndpointServiceName,
+//				VpcEndpointType: "Interface",
+//				SubnetIds: []string{
+//					"subnet-2d6040ed",
+//				},
+//				SecurityGroupIds: []string{
+//					"sg-681832f3",
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			testEastPrivateLinkEndpointService, err := mongodbatlas.NewPrivateLinkEndpointService(ctx, "test_east", &mongodbatlas.PrivateLinkEndpointServiceArgs{
+//				ProjectId:         testEast.ProjectId,
+//				PrivateLinkId:     testEast.PrivateLinkId,
+//				EndpointServiceId: testEastVpcEndpoint.Id,
+//				ProviderName:      pulumi.String("AWS"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = mongodbatlas.NewAdvancedCluster(ctx, "cluster_atlas", &mongodbatlas.AdvancedClusterArgs{
+//				ProjectId:     pulumi.Any(atlasprojectid),
+//				Name:          pulumi.Any(clusterName),
+//				ClusterType:   pulumi.String("GEOSHARDED"),
+//				BackupEnabled: pulumi.Bool(true),
+//				ReplicationSpecs: mongodbatlas.AdvancedClusterReplicationSpecArray{
+//					&mongodbatlas.AdvancedClusterReplicationSpecArgs{
+//						ZoneName: pulumi.String("Zone 1"),
+//						RegionConfigs: mongodbatlas.AdvancedClusterReplicationSpecRegionConfigArray{
+//							&mongodbatlas.AdvancedClusterReplicationSpecRegionConfigArgs{
+//								ElectableSpecs: &mongodbatlas.AdvancedClusterReplicationSpecRegionConfigElectableSpecsArgs{
+//									InstanceSize: pulumi.String("M30"),
+//									NodeCount:    pulumi.Int(3),
+//								},
+//								ProviderName: pulumi.String("AWS"),
+//								Priority:     pulumi.Int(7),
+//								RegionName:   pulumi.Any(atlasRegionEast),
+//							},
+//							&mongodbatlas.AdvancedClusterReplicationSpecRegionConfigArgs{
+//								ElectableSpecs: &mongodbatlas.AdvancedClusterReplicationSpecRegionConfigElectableSpecsArgs{
+//									InstanceSize: pulumi.String("M30"),
+//									NodeCount:    pulumi.Int(2),
+//								},
+//								ProviderName: pulumi.String("AWS"),
+//								Priority:     pulumi.Int(6),
+//								RegionName:   pulumi.Any(atlasRegionWest),
+//							},
+//						},
+//					},
+//					&mongodbatlas.AdvancedClusterReplicationSpecArgs{
+//						ZoneName: pulumi.String("Zone 1"),
+//						RegionConfigs: mongodbatlas.AdvancedClusterReplicationSpecRegionConfigArray{
+//							&mongodbatlas.AdvancedClusterReplicationSpecRegionConfigArgs{
+//								ElectableSpecs: &mongodbatlas.AdvancedClusterReplicationSpecRegionConfigElectableSpecsArgs{
+//									InstanceSize: pulumi.String("M30"),
+//									NodeCount:    pulumi.Int(3),
+//								},
+//								ProviderName: pulumi.String("AWS"),
+//								Priority:     pulumi.Int(7),
+//								RegionName:   pulumi.Any(atlasRegionEast),
+//							},
+//							&mongodbatlas.AdvancedClusterReplicationSpecRegionConfigArgs{
+//								ElectableSpecs: &mongodbatlas.AdvancedClusterReplicationSpecRegionConfigElectableSpecsArgs{
+//									InstanceSize: pulumi.String("M30"),
+//									NodeCount:    pulumi.Int(2),
+//								},
+//								ProviderName: pulumi.String("AWS"),
+//								Priority:     pulumi.Int(6),
+//								RegionName:   pulumi.Any(atlasRegionWest),
+//							},
+//						},
+//					},
+//				},
+//			}, pulumi.DependsOn([]pulumi.Resource{
+//				testWestPrivateLinkEndpointService,
+//				testEastPrivateLinkEndpointService,
+//				test,
+//			}))
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ### Further Examples
+// - AWS PrivateLink Geosharded Cluster
+//
+// ## Additional Reference
+//
+// In addition to the example shown above, keep in mind:
+// * `mongodbatlas_advanced_cluster.cluster_atlas.depends_on` - Make your cluster dependent on the project's `PrivateEndpointRegionalMode` as well as any relevant `PrivateLinkEndpointService` resources.  See an example.
+// * `mongodbatlas_advanced_cluster.cluster_atlas.connection_strings` will differ based on the value of `mongodbatlas_private_endpoint_regional_mode.test.enabled`.
+// * For more information on usage with GCP, see our Privatelink Endpoint Service documentation: Example with GCP
+// * For more information on usage with Azure, see our Privatelink Endpoint Service documentation: Examples with Azure
+//
 // ## Import
 //
 // Private Endpoint Regional Mode can be imported using project id in format `{project_id}`, e.g.

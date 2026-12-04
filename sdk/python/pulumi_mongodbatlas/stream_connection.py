@@ -28,9 +28,12 @@ class StreamConnectionArgs:
                  aws: pulumi.Input[Optional['StreamConnectionAwsArgs']] = None,
                  azure: pulumi.Input[Optional['StreamConnectionAzureArgs']] = None,
                  bootstrap_servers: pulumi.Input[Optional[_builtins.str]] = None,
+                 catalog_provider: pulumi.Input[Optional[_builtins.str]] = None,
+                 catalog_url: pulumi.Input[Optional[_builtins.str]] = None,
                  cluster_name: pulumi.Input[Optional[_builtins.str]] = None,
                  cluster_project_id: pulumi.Input[Optional[_builtins.str]] = None,
                  config: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 databricks: pulumi.Input[Optional['StreamConnectionDatabricksArgs']] = None,
                  db_role_to_execute: pulumi.Input[Optional['StreamConnectionDbRoleToExecuteArgs']] = None,
                  gcp: pulumi.Input[Optional['StreamConnectionGcpArgs']] = None,
                  headers: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -40,6 +43,7 @@ class StreamConnectionArgs:
                  schema_registry_provider: pulumi.Input[Optional[_builtins.str]] = None,
                  schema_registry_urls: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  security: pulumi.Input[Optional['StreamConnectionSecurityArgs']] = None,
+                 snowflake: pulumi.Input[Optional['StreamConnectionSnowflakeArgs']] = None,
                  timeouts: pulumi.Input[Optional['StreamConnectionTimeoutsArgs']] = None,
                  url: pulumi.Input[Optional[_builtins.str]] = None,
                  workspace_name: pulumi.Input[Optional[_builtins.str]] = None):
@@ -48,7 +52,7 @@ class StreamConnectionArgs:
 
         :param pulumi.Input[_builtins.str] connection_name: Label that identifies the stream connection. In the case of the Sample type, this is the name of the sample source.
         :param pulumi.Input[_builtins.str] project_id: Unique 24-hexadecimal digit string that identifies your project, also known as `groupId` in the official documentation.
-        :param pulumi.Input[_builtins.str] type: Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
+        :param pulumi.Input[_builtins.str] type: Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `DataCatalog`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
         :param pulumi.Input[_builtins.str] instance_name: Label that identifies the stream processing workspace. Use `workspace_name` instead; this attribute will be removed in a future major version.
         :param pulumi.Input[_builtins.str] workspace_name: Label that identifies the stream processing workspace.
         """
@@ -63,12 +67,18 @@ class StreamConnectionArgs:
             pulumi.set(__self__, "azure", azure)
         if bootstrap_servers is not None:
             pulumi.set(__self__, "bootstrap_servers", bootstrap_servers)
+        if catalog_provider is not None:
+            pulumi.set(__self__, "catalog_provider", catalog_provider)
+        if catalog_url is not None:
+            pulumi.set(__self__, "catalog_url", catalog_url)
         if cluster_name is not None:
             pulumi.set(__self__, "cluster_name", cluster_name)
         if cluster_project_id is not None:
             pulumi.set(__self__, "cluster_project_id", cluster_project_id)
         if config is not None:
             pulumi.set(__self__, "config", config)
+        if databricks is not None:
+            pulumi.set(__self__, "databricks", databricks)
         if db_role_to_execute is not None:
             pulumi.set(__self__, "db_role_to_execute", db_role_to_execute)
         if gcp is not None:
@@ -90,6 +100,8 @@ class StreamConnectionArgs:
             pulumi.set(__self__, "schema_registry_urls", schema_registry_urls)
         if security is not None:
             pulumi.set(__self__, "security", security)
+        if snowflake is not None:
+            pulumi.set(__self__, "snowflake", snowflake)
         if timeouts is not None:
             pulumi.set(__self__, "timeouts", timeouts)
         if url is not None:
@@ -125,7 +137,7 @@ class StreamConnectionArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[_builtins.str]:
         """
-        Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
+        Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `DataCatalog`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
         """
         return pulumi.get(self, "type")
 
@@ -170,6 +182,24 @@ class StreamConnectionArgs:
         pulumi.set(self, "bootstrap_servers", value)
 
     @_builtins.property
+    @pulumi.getter(name="catalogProvider")
+    def catalog_provider(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "catalog_provider")
+
+    @catalog_provider.setter
+    def catalog_provider(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "catalog_provider", value)
+
+    @_builtins.property
+    @pulumi.getter(name="catalogUrl")
+    def catalog_url(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "catalog_url")
+
+    @catalog_url.setter
+    def catalog_url(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "catalog_url", value)
+
+    @_builtins.property
     @pulumi.getter(name="clusterName")
     def cluster_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "cluster_name")
@@ -195,6 +225,15 @@ class StreamConnectionArgs:
     @config.setter
     def config(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "config", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def databricks(self) -> pulumi.Input[Optional['StreamConnectionDatabricksArgs']]:
+        return pulumi.get(self, "databricks")
+
+    @databricks.setter
+    def databricks(self, value: pulumi.Input[Optional['StreamConnectionDatabricksArgs']]):
+        pulumi.set(self, "databricks", value)
 
     @_builtins.property
     @pulumi.getter(name="dbRoleToExecute")
@@ -283,6 +322,15 @@ class StreamConnectionArgs:
 
     @_builtins.property
     @pulumi.getter
+    def snowflake(self) -> pulumi.Input[Optional['StreamConnectionSnowflakeArgs']]:
+        return pulumi.get(self, "snowflake")
+
+    @snowflake.setter
+    def snowflake(self, value: pulumi.Input[Optional['StreamConnectionSnowflakeArgs']]):
+        pulumi.set(self, "snowflake", value)
+
+    @_builtins.property
+    @pulumi.getter
     def timeouts(self) -> pulumi.Input[Optional['StreamConnectionTimeoutsArgs']]:
         return pulumi.get(self, "timeouts")
 
@@ -319,10 +367,13 @@ class _StreamConnectionState:
                  aws: pulumi.Input[Optional['StreamConnectionAwsArgs']] = None,
                  azure: pulumi.Input[Optional['StreamConnectionAzureArgs']] = None,
                  bootstrap_servers: pulumi.Input[Optional[_builtins.str]] = None,
+                 catalog_provider: pulumi.Input[Optional[_builtins.str]] = None,
+                 catalog_url: pulumi.Input[Optional[_builtins.str]] = None,
                  cluster_name: pulumi.Input[Optional[_builtins.str]] = None,
                  cluster_project_id: pulumi.Input[Optional[_builtins.str]] = None,
                  config: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  connection_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 databricks: pulumi.Input[Optional['StreamConnectionDatabricksArgs']] = None,
                  db_role_to_execute: pulumi.Input[Optional['StreamConnectionDbRoleToExecuteArgs']] = None,
                  gcp: pulumi.Input[Optional['StreamConnectionGcpArgs']] = None,
                  headers: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -333,6 +384,7 @@ class _StreamConnectionState:
                  schema_registry_provider: pulumi.Input[Optional[_builtins.str]] = None,
                  schema_registry_urls: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  security: pulumi.Input[Optional['StreamConnectionSecurityArgs']] = None,
+                 snowflake: pulumi.Input[Optional['StreamConnectionSnowflakeArgs']] = None,
                  timeouts: pulumi.Input[Optional['StreamConnectionTimeoutsArgs']] = None,
                  type: pulumi.Input[Optional[_builtins.str]] = None,
                  url: pulumi.Input[Optional[_builtins.str]] = None,
@@ -343,7 +395,7 @@ class _StreamConnectionState:
         :param pulumi.Input[_builtins.str] connection_name: Label that identifies the stream connection. In the case of the Sample type, this is the name of the sample source.
         :param pulumi.Input[_builtins.str] instance_name: Label that identifies the stream processing workspace. Use `workspace_name` instead; this attribute will be removed in a future major version.
         :param pulumi.Input[_builtins.str] project_id: Unique 24-hexadecimal digit string that identifies your project, also known as `groupId` in the official documentation.
-        :param pulumi.Input[_builtins.str] type: Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
+        :param pulumi.Input[_builtins.str] type: Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `DataCatalog`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
         :param pulumi.Input[_builtins.str] workspace_name: Label that identifies the stream processing workspace.
         """
         if authentication is not None:
@@ -354,6 +406,10 @@ class _StreamConnectionState:
             pulumi.set(__self__, "azure", azure)
         if bootstrap_servers is not None:
             pulumi.set(__self__, "bootstrap_servers", bootstrap_servers)
+        if catalog_provider is not None:
+            pulumi.set(__self__, "catalog_provider", catalog_provider)
+        if catalog_url is not None:
+            pulumi.set(__self__, "catalog_url", catalog_url)
         if cluster_name is not None:
             pulumi.set(__self__, "cluster_name", cluster_name)
         if cluster_project_id is not None:
@@ -362,6 +418,8 @@ class _StreamConnectionState:
             pulumi.set(__self__, "config", config)
         if connection_name is not None:
             pulumi.set(__self__, "connection_name", connection_name)
+        if databricks is not None:
+            pulumi.set(__self__, "databricks", databricks)
         if db_role_to_execute is not None:
             pulumi.set(__self__, "db_role_to_execute", db_role_to_execute)
         if gcp is not None:
@@ -385,6 +443,8 @@ class _StreamConnectionState:
             pulumi.set(__self__, "schema_registry_urls", schema_registry_urls)
         if security is not None:
             pulumi.set(__self__, "security", security)
+        if snowflake is not None:
+            pulumi.set(__self__, "snowflake", snowflake)
         if timeouts is not None:
             pulumi.set(__self__, "timeouts", timeouts)
         if type is not None:
@@ -431,6 +491,24 @@ class _StreamConnectionState:
         pulumi.set(self, "bootstrap_servers", value)
 
     @_builtins.property
+    @pulumi.getter(name="catalogProvider")
+    def catalog_provider(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "catalog_provider")
+
+    @catalog_provider.setter
+    def catalog_provider(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "catalog_provider", value)
+
+    @_builtins.property
+    @pulumi.getter(name="catalogUrl")
+    def catalog_url(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "catalog_url")
+
+    @catalog_url.setter
+    def catalog_url(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "catalog_url", value)
+
+    @_builtins.property
     @pulumi.getter(name="clusterName")
     def cluster_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "cluster_name")
@@ -468,6 +546,15 @@ class _StreamConnectionState:
     @connection_name.setter
     def connection_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "connection_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def databricks(self) -> pulumi.Input[Optional['StreamConnectionDatabricksArgs']]:
+        return pulumi.get(self, "databricks")
+
+    @databricks.setter
+    def databricks(self, value: pulumi.Input[Optional['StreamConnectionDatabricksArgs']]):
+        pulumi.set(self, "databricks", value)
 
     @_builtins.property
     @pulumi.getter(name="dbRoleToExecute")
@@ -568,6 +655,15 @@ class _StreamConnectionState:
 
     @_builtins.property
     @pulumi.getter
+    def snowflake(self) -> pulumi.Input[Optional['StreamConnectionSnowflakeArgs']]:
+        return pulumi.get(self, "snowflake")
+
+    @snowflake.setter
+    def snowflake(self, value: pulumi.Input[Optional['StreamConnectionSnowflakeArgs']]):
+        pulumi.set(self, "snowflake", value)
+
+    @_builtins.property
+    @pulumi.getter
     def timeouts(self) -> pulumi.Input[Optional['StreamConnectionTimeoutsArgs']]:
         return pulumi.get(self, "timeouts")
 
@@ -579,7 +675,7 @@ class _StreamConnectionState:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
+        Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `DataCatalog`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
         """
         return pulumi.get(self, "type")
 
@@ -619,10 +715,13 @@ class StreamConnection(pulumi.CustomResource):
                  aws: pulumi.Input[Optional[Union['StreamConnectionAwsArgs', 'StreamConnectionAwsArgsDict', 'outputs.StreamConnectionAws']]] = None,
                  azure: pulumi.Input[Optional[Union['StreamConnectionAzureArgs', 'StreamConnectionAzureArgsDict', 'outputs.StreamConnectionAzure']]] = None,
                  bootstrap_servers: pulumi.Input[Optional[_builtins.str]] = None,
+                 catalog_provider: pulumi.Input[Optional[_builtins.str]] = None,
+                 catalog_url: pulumi.Input[Optional[_builtins.str]] = None,
                  cluster_name: pulumi.Input[Optional[_builtins.str]] = None,
                  cluster_project_id: pulumi.Input[Optional[_builtins.str]] = None,
                  config: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  connection_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 databricks: pulumi.Input[Optional[Union['StreamConnectionDatabricksArgs', 'StreamConnectionDatabricksArgsDict', 'outputs.StreamConnectionDatabricks']]] = None,
                  db_role_to_execute: pulumi.Input[Optional[Union['StreamConnectionDbRoleToExecuteArgs', 'StreamConnectionDbRoleToExecuteArgsDict', 'outputs.StreamConnectionDbRoleToExecute']]] = None,
                  gcp: pulumi.Input[Optional[Union['StreamConnectionGcpArgs', 'StreamConnectionGcpArgsDict', 'outputs.StreamConnectionGcp']]] = None,
                  headers: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -633,6 +732,7 @@ class StreamConnection(pulumi.CustomResource):
                  schema_registry_provider: pulumi.Input[Optional[_builtins.str]] = None,
                  schema_registry_urls: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  security: pulumi.Input[Optional[Union['StreamConnectionSecurityArgs', 'StreamConnectionSecurityArgsDict', 'outputs.StreamConnectionSecurity']]] = None,
+                 snowflake: pulumi.Input[Optional[Union['StreamConnectionSnowflakeArgs', 'StreamConnectionSnowflakeArgsDict', 'outputs.StreamConnectionSnowflake']]] = None,
                  timeouts: pulumi.Input[Optional[Union['StreamConnectionTimeoutsArgs', 'StreamConnectionTimeoutsArgsDict', 'outputs.StreamConnectionTimeouts']]] = None,
                  type: pulumi.Input[Optional[_builtins.str]] = None,
                  url: pulumi.Input[Optional[_builtins.str]] = None,
@@ -965,6 +1065,52 @@ class StreamConnection(pulumi.CustomResource):
             })
         ```
 
+        ### Example Iceberg Data Catalog Connection (Databricks Unity)
+
+        ```python
+        import pulumi
+        import pulumi_mongodbatlas as mongodbatlas
+
+        example_data_catalog_databricks = mongodbatlas.StreamConnection("example_data_catalog_databricks",
+            project_id=project_id,
+            workspace_name=example["workspaceName"],
+            connection_name="IcebergCatalogDatabricks",
+            type="DataCatalog",
+            catalog_provider="DATABRICKS_UNITY",
+            catalog_url="https://accounts.cloud.databricks.com",
+            databricks={
+                "authentication": {
+                    "client_id": databricks_client_id,
+                    "client_secret_wo": databricks_client_secret,
+                    "client_secret_wo_version": 1,
+                },
+            })
+        ```
+
+        ### Example Iceberg Data Catalog Connection (Snowflake Horizon)
+
+        ```python
+        import pulumi
+        import pulumi_mongodbatlas as mongodbatlas
+
+        example_data_catalog_snowflake = mongodbatlas.StreamConnection("example_data_catalog_snowflake",
+            project_id=project_id,
+            workspace_name=example["workspaceName"],
+            connection_name="IcebergCatalogSnowflake",
+            type="DataCatalog",
+            catalog_provider="SNOWFLAKE_HORIZON",
+            catalog_url="https://myorg-myaccount.snowflakecomputing.com",
+            snowflake={
+                "authentication": {
+                    "account": "myorg-myaccount",
+                    "user": snowflake_user,
+                    "role": "ADMIN",
+                    "private_key_wo": snowflake_private_key,
+                    "private_key_wo_version": 1,
+                },
+            })
+        ```
+
         ### Example Usage with Stream Processor
 
         When using a stream connection with a stream processor, the connection must be fully provisioned before the processor can be created. The provider automatically waits for connections to be ready after creation or updates. The example below shows a typical pattern:
@@ -1022,11 +1168,13 @@ class StreamConnection(pulumi.CustomResource):
 
         ## Import
 
-        You can import a stream connection resource using the workspace name, project ID, and connection name. The format must be `WORKSPACE_NAME-PROJECT_ID-CONNECTION_NAME`. For example:
+        You can import a stream connection resource using the project ID, workspace name, and connection name. The format must be `{project_id}/{workspace_name}/{connection_name}`. For example:
 
         ```sh
-        $ pulumi import mongodbatlas:index/streamConnection:StreamConnection test "DefaultInstance-12251446ae5f3f6ec7968b13-NewConnection"
+        $ pulumi import mongodbatlas:index/streamConnection:StreamConnection test "12251446ae5f3f6ec7968b13/DefaultInstance/NewConnection"
         ```
+
+        The legacy `{workspace_name}-{project_id}-{connection_name}` format is still accepted but deprecated.
 
         To learn more, see: [MongoDB Atlas API - Stream Connection](https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-createstreamconnection) Documentation.
         The Terraform Provider Examples Section also contains details on the overall support for Atlas Streams Processing in Terraform.
@@ -1037,7 +1185,7 @@ class StreamConnection(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] connection_name: Label that identifies the stream connection. In the case of the Sample type, this is the name of the sample source.
         :param pulumi.Input[_builtins.str] instance_name: Label that identifies the stream processing workspace. Use `workspace_name` instead; this attribute will be removed in a future major version.
         :param pulumi.Input[_builtins.str] project_id: Unique 24-hexadecimal digit string that identifies your project, also known as `groupId` in the official documentation.
-        :param pulumi.Input[_builtins.str] type: Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
+        :param pulumi.Input[_builtins.str] type: Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `DataCatalog`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
         :param pulumi.Input[_builtins.str] workspace_name: Label that identifies the stream processing workspace.
         """
         ...
@@ -1373,6 +1521,52 @@ class StreamConnection(pulumi.CustomResource):
             })
         ```
 
+        ### Example Iceberg Data Catalog Connection (Databricks Unity)
+
+        ```python
+        import pulumi
+        import pulumi_mongodbatlas as mongodbatlas
+
+        example_data_catalog_databricks = mongodbatlas.StreamConnection("example_data_catalog_databricks",
+            project_id=project_id,
+            workspace_name=example["workspaceName"],
+            connection_name="IcebergCatalogDatabricks",
+            type="DataCatalog",
+            catalog_provider="DATABRICKS_UNITY",
+            catalog_url="https://accounts.cloud.databricks.com",
+            databricks={
+                "authentication": {
+                    "client_id": databricks_client_id,
+                    "client_secret_wo": databricks_client_secret,
+                    "client_secret_wo_version": 1,
+                },
+            })
+        ```
+
+        ### Example Iceberg Data Catalog Connection (Snowflake Horizon)
+
+        ```python
+        import pulumi
+        import pulumi_mongodbatlas as mongodbatlas
+
+        example_data_catalog_snowflake = mongodbatlas.StreamConnection("example_data_catalog_snowflake",
+            project_id=project_id,
+            workspace_name=example["workspaceName"],
+            connection_name="IcebergCatalogSnowflake",
+            type="DataCatalog",
+            catalog_provider="SNOWFLAKE_HORIZON",
+            catalog_url="https://myorg-myaccount.snowflakecomputing.com",
+            snowflake={
+                "authentication": {
+                    "account": "myorg-myaccount",
+                    "user": snowflake_user,
+                    "role": "ADMIN",
+                    "private_key_wo": snowflake_private_key,
+                    "private_key_wo_version": 1,
+                },
+            })
+        ```
+
         ### Example Usage with Stream Processor
 
         When using a stream connection with a stream processor, the connection must be fully provisioned before the processor can be created. The provider automatically waits for connections to be ready after creation or updates. The example below shows a typical pattern:
@@ -1430,11 +1624,13 @@ class StreamConnection(pulumi.CustomResource):
 
         ## Import
 
-        You can import a stream connection resource using the workspace name, project ID, and connection name. The format must be `WORKSPACE_NAME-PROJECT_ID-CONNECTION_NAME`. For example:
+        You can import a stream connection resource using the project ID, workspace name, and connection name. The format must be `{project_id}/{workspace_name}/{connection_name}`. For example:
 
         ```sh
-        $ pulumi import mongodbatlas:index/streamConnection:StreamConnection test "DefaultInstance-12251446ae5f3f6ec7968b13-NewConnection"
+        $ pulumi import mongodbatlas:index/streamConnection:StreamConnection test "12251446ae5f3f6ec7968b13/DefaultInstance/NewConnection"
         ```
+
+        The legacy `{workspace_name}-{project_id}-{connection_name}` format is still accepted but deprecated.
 
         To learn more, see: [MongoDB Atlas API - Stream Connection](https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-createstreamconnection) Documentation.
         The Terraform Provider Examples Section also contains details on the overall support for Atlas Streams Processing in Terraform.
@@ -1459,10 +1655,13 @@ class StreamConnection(pulumi.CustomResource):
                  aws: pulumi.Input[Optional[Union['StreamConnectionAwsArgs', 'StreamConnectionAwsArgsDict', 'outputs.StreamConnectionAws']]] = None,
                  azure: pulumi.Input[Optional[Union['StreamConnectionAzureArgs', 'StreamConnectionAzureArgsDict', 'outputs.StreamConnectionAzure']]] = None,
                  bootstrap_servers: pulumi.Input[Optional[_builtins.str]] = None,
+                 catalog_provider: pulumi.Input[Optional[_builtins.str]] = None,
+                 catalog_url: pulumi.Input[Optional[_builtins.str]] = None,
                  cluster_name: pulumi.Input[Optional[_builtins.str]] = None,
                  cluster_project_id: pulumi.Input[Optional[_builtins.str]] = None,
                  config: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  connection_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 databricks: pulumi.Input[Optional[Union['StreamConnectionDatabricksArgs', 'StreamConnectionDatabricksArgsDict', 'outputs.StreamConnectionDatabricks']]] = None,
                  db_role_to_execute: pulumi.Input[Optional[Union['StreamConnectionDbRoleToExecuteArgs', 'StreamConnectionDbRoleToExecuteArgsDict', 'outputs.StreamConnectionDbRoleToExecute']]] = None,
                  gcp: pulumi.Input[Optional[Union['StreamConnectionGcpArgs', 'StreamConnectionGcpArgsDict', 'outputs.StreamConnectionGcp']]] = None,
                  headers: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -1473,6 +1672,7 @@ class StreamConnection(pulumi.CustomResource):
                  schema_registry_provider: pulumi.Input[Optional[_builtins.str]] = None,
                  schema_registry_urls: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  security: pulumi.Input[Optional[Union['StreamConnectionSecurityArgs', 'StreamConnectionSecurityArgsDict', 'outputs.StreamConnectionSecurity']]] = None,
+                 snowflake: pulumi.Input[Optional[Union['StreamConnectionSnowflakeArgs', 'StreamConnectionSnowflakeArgsDict', 'outputs.StreamConnectionSnowflake']]] = None,
                  timeouts: pulumi.Input[Optional[Union['StreamConnectionTimeoutsArgs', 'StreamConnectionTimeoutsArgsDict', 'outputs.StreamConnectionTimeouts']]] = None,
                  type: pulumi.Input[Optional[_builtins.str]] = None,
                  url: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1490,12 +1690,15 @@ class StreamConnection(pulumi.CustomResource):
             __props__.__dict__["aws"] = aws
             __props__.__dict__["azure"] = azure
             __props__.__dict__["bootstrap_servers"] = bootstrap_servers
+            __props__.__dict__["catalog_provider"] = catalog_provider
+            __props__.__dict__["catalog_url"] = catalog_url
             __props__.__dict__["cluster_name"] = cluster_name
             __props__.__dict__["cluster_project_id"] = cluster_project_id
             __props__.__dict__["config"] = config
             if connection_name is None and not opts.urn:
                 raise TypeError("Missing required property 'connection_name'")
             __props__.__dict__["connection_name"] = connection_name
+            __props__.__dict__["databricks"] = databricks
             __props__.__dict__["db_role_to_execute"] = db_role_to_execute
             __props__.__dict__["gcp"] = gcp
             __props__.__dict__["headers"] = headers
@@ -1508,6 +1711,7 @@ class StreamConnection(pulumi.CustomResource):
             __props__.__dict__["schema_registry_provider"] = schema_registry_provider
             __props__.__dict__["schema_registry_urls"] = schema_registry_urls
             __props__.__dict__["security"] = security
+            __props__.__dict__["snowflake"] = snowflake
             __props__.__dict__["timeouts"] = timeouts
             if type is None and not opts.urn:
                 raise TypeError("Missing required property 'type'")
@@ -1528,10 +1732,13 @@ class StreamConnection(pulumi.CustomResource):
             aws: pulumi.Input[Optional[Union['StreamConnectionAwsArgs', 'StreamConnectionAwsArgsDict', 'outputs.StreamConnectionAws']]] = None,
             azure: pulumi.Input[Optional[Union['StreamConnectionAzureArgs', 'StreamConnectionAzureArgsDict', 'outputs.StreamConnectionAzure']]] = None,
             bootstrap_servers: pulumi.Input[Optional[_builtins.str]] = None,
+            catalog_provider: pulumi.Input[Optional[_builtins.str]] = None,
+            catalog_url: pulumi.Input[Optional[_builtins.str]] = None,
             cluster_name: pulumi.Input[Optional[_builtins.str]] = None,
             cluster_project_id: pulumi.Input[Optional[_builtins.str]] = None,
             config: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             connection_name: pulumi.Input[Optional[_builtins.str]] = None,
+            databricks: pulumi.Input[Optional[Union['StreamConnectionDatabricksArgs', 'StreamConnectionDatabricksArgsDict', 'outputs.StreamConnectionDatabricks']]] = None,
             db_role_to_execute: pulumi.Input[Optional[Union['StreamConnectionDbRoleToExecuteArgs', 'StreamConnectionDbRoleToExecuteArgsDict', 'outputs.StreamConnectionDbRoleToExecute']]] = None,
             gcp: pulumi.Input[Optional[Union['StreamConnectionGcpArgs', 'StreamConnectionGcpArgsDict', 'outputs.StreamConnectionGcp']]] = None,
             headers: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -1542,6 +1749,7 @@ class StreamConnection(pulumi.CustomResource):
             schema_registry_provider: pulumi.Input[Optional[_builtins.str]] = None,
             schema_registry_urls: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             security: pulumi.Input[Optional[Union['StreamConnectionSecurityArgs', 'StreamConnectionSecurityArgsDict', 'outputs.StreamConnectionSecurity']]] = None,
+            snowflake: pulumi.Input[Optional[Union['StreamConnectionSnowflakeArgs', 'StreamConnectionSnowflakeArgsDict', 'outputs.StreamConnectionSnowflake']]] = None,
             timeouts: pulumi.Input[Optional[Union['StreamConnectionTimeoutsArgs', 'StreamConnectionTimeoutsArgsDict', 'outputs.StreamConnectionTimeouts']]] = None,
             type: pulumi.Input[Optional[_builtins.str]] = None,
             url: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1556,7 +1764,7 @@ class StreamConnection(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] connection_name: Label that identifies the stream connection. In the case of the Sample type, this is the name of the sample source.
         :param pulumi.Input[_builtins.str] instance_name: Label that identifies the stream processing workspace. Use `workspace_name` instead; this attribute will be removed in a future major version.
         :param pulumi.Input[_builtins.str] project_id: Unique 24-hexadecimal digit string that identifies your project, also known as `groupId` in the official documentation.
-        :param pulumi.Input[_builtins.str] type: Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
+        :param pulumi.Input[_builtins.str] type: Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `DataCatalog`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
         :param pulumi.Input[_builtins.str] workspace_name: Label that identifies the stream processing workspace.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -1567,10 +1775,13 @@ class StreamConnection(pulumi.CustomResource):
         __props__.__dict__["aws"] = aws
         __props__.__dict__["azure"] = azure
         __props__.__dict__["bootstrap_servers"] = bootstrap_servers
+        __props__.__dict__["catalog_provider"] = catalog_provider
+        __props__.__dict__["catalog_url"] = catalog_url
         __props__.__dict__["cluster_name"] = cluster_name
         __props__.__dict__["cluster_project_id"] = cluster_project_id
         __props__.__dict__["config"] = config
         __props__.__dict__["connection_name"] = connection_name
+        __props__.__dict__["databricks"] = databricks
         __props__.__dict__["db_role_to_execute"] = db_role_to_execute
         __props__.__dict__["gcp"] = gcp
         __props__.__dict__["headers"] = headers
@@ -1581,6 +1792,7 @@ class StreamConnection(pulumi.CustomResource):
         __props__.__dict__["schema_registry_provider"] = schema_registry_provider
         __props__.__dict__["schema_registry_urls"] = schema_registry_urls
         __props__.__dict__["security"] = security
+        __props__.__dict__["snowflake"] = snowflake
         __props__.__dict__["timeouts"] = timeouts
         __props__.__dict__["type"] = type
         __props__.__dict__["url"] = url
@@ -1594,10 +1806,13 @@ class StreamConnection(pulumi.CustomResource):
             aws: pulumi.Input[Optional[Union['StreamConnectionAwsArgs', 'StreamConnectionAwsArgsDict', 'outputs.StreamConnectionAws']]] = None,
             azure: pulumi.Input[Optional[Union['StreamConnectionAzureArgs', 'StreamConnectionAzureArgsDict', 'outputs.StreamConnectionAzure']]] = None,
             bootstrap_servers: pulumi.Input[Optional[_builtins.str]] = None,
+            catalog_provider: pulumi.Input[Optional[_builtins.str]] = None,
+            catalog_url: pulumi.Input[Optional[_builtins.str]] = None,
             cluster_name: pulumi.Input[Optional[_builtins.str]] = None,
             cluster_project_id: pulumi.Input[Optional[_builtins.str]] = None,
             config: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             connection_name: pulumi.Input[Optional[_builtins.str]] = None,
+            databricks: pulumi.Input[Optional[Union['StreamConnectionDatabricksArgs', 'StreamConnectionDatabricksArgsDict', 'outputs.StreamConnectionDatabricks']]] = None,
             db_role_to_execute: pulumi.Input[Optional[Union['StreamConnectionDbRoleToExecuteArgs', 'StreamConnectionDbRoleToExecuteArgsDict', 'outputs.StreamConnectionDbRoleToExecute']]] = None,
             gcp: pulumi.Input[Optional[Union['StreamConnectionGcpArgs', 'StreamConnectionGcpArgsDict', 'outputs.StreamConnectionGcp']]] = None,
             headers: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -1608,6 +1823,7 @@ class StreamConnection(pulumi.CustomResource):
             schema_registry_provider: pulumi.Input[Optional[_builtins.str]] = None,
             schema_registry_urls: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             security: pulumi.Input[Optional[Union['StreamConnectionSecurityArgs', 'StreamConnectionSecurityArgsDict', 'outputs.StreamConnectionSecurity']]] = None,
+            snowflake: pulumi.Input[Optional[Union['StreamConnectionSnowflakeArgs', 'StreamConnectionSnowflakeArgsDict', 'outputs.StreamConnectionSnowflake']]] = None,
             timeouts: pulumi.Input[Optional[Union['StreamConnectionTimeoutsArgs', 'StreamConnectionTimeoutsArgsDict', 'outputs.StreamConnectionTimeouts']]] = None,
             type: pulumi.Input[Optional[_builtins.str]] = None,
             url: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1617,10 +1833,13 @@ class StreamConnection(pulumi.CustomResource):
         __props__["aws"] = aws
         __props__["azure"] = azure
         __props__["bootstrapServers"] = bootstrap_servers
+        __props__["catalogProvider"] = catalog_provider
+        __props__["catalogUrl"] = catalog_url
         __props__["clusterName"] = cluster_name
         __props__["clusterProjectId"] = cluster_project_id
         __props__["config"] = config
         __props__["connectionName"] = connection_name
+        __props__["databricks"] = databricks
         __props__["dbRoleToExecute"] = db_role_to_execute
         __props__["gcp"] = gcp
         __props__["headers"] = headers
@@ -1631,6 +1850,7 @@ class StreamConnection(pulumi.CustomResource):
         __props__["schemaRegistryProvider"] = schema_registry_provider
         __props__["schemaRegistryUrls"] = schema_registry_urls
         __props__["security"] = security
+        __props__["snowflake"] = snowflake
         __props__["timeouts"] = timeouts
         __props__["type"] = type
         __props__["url"] = url
@@ -1658,6 +1878,16 @@ class StreamConnection(pulumi.CustomResource):
         return pulumi.get(self, "bootstrap_servers")
 
     @_builtins.property
+    @pulumi.getter(name="catalogProvider")
+    def catalog_provider(self) -> pulumi.Output[Optional[_builtins.str]]:
+        return pulumi.get(self, "catalog_provider")
+
+    @_builtins.property
+    @pulumi.getter(name="catalogUrl")
+    def catalog_url(self) -> pulumi.Output[Optional[_builtins.str]]:
+        return pulumi.get(self, "catalog_url")
+
+    @_builtins.property
     @pulumi.getter(name="clusterName")
     def cluster_name(self) -> pulumi.Output[Optional[_builtins.str]]:
         return pulumi.get(self, "cluster_name")
@@ -1679,6 +1909,11 @@ class StreamConnection(pulumi.CustomResource):
         Label that identifies the stream connection. In the case of the Sample type, this is the name of the sample source.
         """
         return pulumi.get(self, "connection_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def databricks(self) -> pulumi.Output[Optional['outputs.StreamConnectionDatabricks']]:
+        return pulumi.get(self, "databricks")
 
     @_builtins.property
     @pulumi.getter(name="dbRoleToExecute")
@@ -1739,6 +1974,11 @@ class StreamConnection(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter
+    def snowflake(self) -> pulumi.Output[Optional['outputs.StreamConnectionSnowflake']]:
+        return pulumi.get(self, "snowflake")
+
+    @_builtins.property
+    @pulumi.getter
     def timeouts(self) -> pulumi.Output[Optional['outputs.StreamConnectionTimeouts']]:
         return pulumi.get(self, "timeouts")
 
@@ -1746,7 +1986,7 @@ class StreamConnection(pulumi.CustomResource):
     @pulumi.getter
     def type(self) -> pulumi.Output[_builtins.str]:
         """
-        Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
+        Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `DataCatalog`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
         """
         return pulumi.get(self, "type")
 

@@ -566,6 +566,8 @@ class StreamConnectionFailover(pulumi.CustomResource):
 
         ### S
 
+        ### Kafka with PLAIN authentication
+
         ```python
         import pulumi
         import pulumi_mongodbatlas as mongodbatlas
@@ -615,6 +617,74 @@ class StreamConnectionFailover(pulumi.CustomResource):
             },
             security={
                 "protocol": "SASL_SSL",
+            })
+        ```
+
+        ### Kafka with AWS MSK IAM authentication
+
+        ```python
+        import pulumi
+        import pulumi_mongodbatlas as mongodbatlas
+
+        # Create a stream workspace with a failover region and an Amazon MSK connection that authenticates with `AWS_MSK_IAM` in both the default and failover regions.
+        example = mongodbatlas.StreamWorkspace("example",
+            project_id=project_id,
+            workspace_name="workspace-with-failover-iam",
+            data_process_region={
+                "region": "VIRGINIA_USA",
+                "cloud_provider": "AWS",
+            },
+            failover_regions=[{
+                "region": "DUBLIN_IRL",
+                "cloud_provider": "AWS",
+            }],
+            stream_config={
+                "tier": "SP10",
+            })
+        # The primary (default-region) stream connection. The IAM role must already be registered
+        # through Atlas Cloud Provider Access so that Atlas can assume it.
+        example_stream_connection = mongodbatlas.StreamConnection("example",
+            project_id=project_id,
+            workspace_name=example.workspace_name,
+            connection_name="KafkaIAMConnection",
+            type="Kafka",
+            bootstrap_servers=bootstrap_servers,
+            authentication={
+                "mechanism": "AWS_MSK_IAM",
+                "aws": {
+                    "role_arn": kafka_iam_role_arn,
+                },
+            },
+            security={
+                "protocol": "SASL_SSL",
+            },
+            networking={
+                "access": {
+                    "type": "PUBLIC",
+                },
+            })
+        # A failover connection shares the primary connection's name and authenticates to the MSK cluster
+        # in the failover region with the same IAM role.
+        example_stream_connection_failover = mongodbatlas.StreamConnectionFailover("example",
+            project_id=project_id,
+            workspace_name=example.workspace_name,
+            connection_name=example_stream_connection.connection_name,
+            region="DUBLIN_IRL",
+            type="Kafka",
+            bootstrap_servers=failover_bootstrap_servers,
+            authentication={
+                "mechanism": "AWS_MSK_IAM",
+                "aws": {
+                    "role_arn": kafka_iam_role_arn,
+                },
+            },
+            security={
+                "protocol": "SASL_SSL",
+            },
+            networking={
+                "access": {
+                    "type": "PUBLIC",
+                },
             })
         ```
 
@@ -661,6 +731,8 @@ class StreamConnectionFailover(pulumi.CustomResource):
 
         ### S
 
+        ### Kafka with PLAIN authentication
+
         ```python
         import pulumi
         import pulumi_mongodbatlas as mongodbatlas
@@ -710,6 +782,74 @@ class StreamConnectionFailover(pulumi.CustomResource):
             },
             security={
                 "protocol": "SASL_SSL",
+            })
+        ```
+
+        ### Kafka with AWS MSK IAM authentication
+
+        ```python
+        import pulumi
+        import pulumi_mongodbatlas as mongodbatlas
+
+        # Create a stream workspace with a failover region and an Amazon MSK connection that authenticates with `AWS_MSK_IAM` in both the default and failover regions.
+        example = mongodbatlas.StreamWorkspace("example",
+            project_id=project_id,
+            workspace_name="workspace-with-failover-iam",
+            data_process_region={
+                "region": "VIRGINIA_USA",
+                "cloud_provider": "AWS",
+            },
+            failover_regions=[{
+                "region": "DUBLIN_IRL",
+                "cloud_provider": "AWS",
+            }],
+            stream_config={
+                "tier": "SP10",
+            })
+        # The primary (default-region) stream connection. The IAM role must already be registered
+        # through Atlas Cloud Provider Access so that Atlas can assume it.
+        example_stream_connection = mongodbatlas.StreamConnection("example",
+            project_id=project_id,
+            workspace_name=example.workspace_name,
+            connection_name="KafkaIAMConnection",
+            type="Kafka",
+            bootstrap_servers=bootstrap_servers,
+            authentication={
+                "mechanism": "AWS_MSK_IAM",
+                "aws": {
+                    "role_arn": kafka_iam_role_arn,
+                },
+            },
+            security={
+                "protocol": "SASL_SSL",
+            },
+            networking={
+                "access": {
+                    "type": "PUBLIC",
+                },
+            })
+        # A failover connection shares the primary connection's name and authenticates to the MSK cluster
+        # in the failover region with the same IAM role.
+        example_stream_connection_failover = mongodbatlas.StreamConnectionFailover("example",
+            project_id=project_id,
+            workspace_name=example.workspace_name,
+            connection_name=example_stream_connection.connection_name,
+            region="DUBLIN_IRL",
+            type="Kafka",
+            bootstrap_servers=failover_bootstrap_servers,
+            authentication={
+                "mechanism": "AWS_MSK_IAM",
+                "aws": {
+                    "role_arn": kafka_iam_role_arn,
+                },
+            },
+            security={
+                "protocol": "SASL_SSL",
+            },
+            networking={
+                "access": {
+                    "type": "PUBLIC",
+                },
             })
         ```
 

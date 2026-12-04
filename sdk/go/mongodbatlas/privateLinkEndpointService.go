@@ -290,11 +290,15 @@ import (
 //
 // ## Import
 //
-// Private Endpoint Link Connection can be imported using project ID, private link ID, endpoint service ID, and provider name, in the format `{project_id}--{private_link_id}--{endpoint_service_id}--{provider_name}`, e.g.
+// Private Endpoint Link Connection can be imported using project ID, private link ID, endpoint service ID, and provider name, in the format `{project_id}/{private_link_id}/{endpoint_service_id}/{provider_name}`, e.g.
 //
 // ```sh
-// $ pulumi import mongodbatlas:index/privateLinkEndpointService:PrivateLinkEndpointService this 1112222b3bf99403840e8934--3242342343112--vpce-4242342343--AWS
+// $ pulumi import mongodbatlas:index/privateLinkEndpointService:PrivateLinkEndpointService this 1112222b3bf99403840e8934/3242342343112/vpce-4242342343/AWS
 // ```
+//
+// The legacy `{project_id}--{private_link_id}--{endpoint_service_id}--{provider_name}` format is still accepted but deprecated.
+//
+// For Azure, `endpointServiceId` is the full ARM resource ID and contains slashes, so the import ID includes them as well (for example `{project_id}/{private_link_id}//subscriptions/.../privateEndpoints/{name}/AZURE`).
 //
 // For more information, see:
 // - [MongoDB API Private Endpoint Link Connection](https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-creategroupprivateendpointendpointserviceendpoint) for detailed arguments and attributes.

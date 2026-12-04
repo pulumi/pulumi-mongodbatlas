@@ -28,8 +28,8 @@ namespace Pulumi.Mongodbatlas
         /// {
         ///     var testDatabaseUser = new Mongodbatlas.DatabaseUser("test", new()
         ///     {
-        ///         Username = "test-acc-username",
-        ///         Password = "test-acc-password",
+        ///         Username = "&lt;USERNAME&gt;",
+        ///         Password = "&lt;PASSWORD&gt;",
         ///         ProjectId = "&lt;PROJECT-ID&gt;",
         ///         AuthDatabaseName = "admin",
         ///         Roles = new[]
@@ -123,8 +123,8 @@ namespace Pulumi.Mongodbatlas
         /// {
         ///     var testDatabaseUser = new Mongodbatlas.DatabaseUser("test", new()
         ///     {
-        ///         Username = "test-acc-username",
-        ///         Password = "test-acc-password",
+        ///         Username = "&lt;USERNAME&gt;",
+        ///         Password = "&lt;PASSWORD&gt;",
         ///         ProjectId = "&lt;PROJECT-ID&gt;",
         ///         AuthDatabaseName = "admin",
         ///         Roles = new[]
@@ -218,8 +218,8 @@ namespace Pulumi.Mongodbatlas
         /// {
         ///     var testDatabaseUser = new Mongodbatlas.DatabaseUser("test", new()
         ///     {
-        ///         Username = "test-acc-username",
-        ///         Password = "test-acc-password",
+        ///         Username = "&lt;USERNAME&gt;",
+        ///         Password = "&lt;PASSWORD&gt;",
         ///         ProjectId = "&lt;PROJECT-ID&gt;",
         ///         AuthDatabaseName = "admin",
         ///         Roles = new[]

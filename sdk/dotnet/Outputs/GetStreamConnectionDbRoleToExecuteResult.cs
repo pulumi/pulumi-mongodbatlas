@@ -14,7 +14,7 @@ namespace Pulumi.Mongodbatlas.Outputs
     public sealed class GetStreamConnectionDbRoleToExecuteResult
     {
         /// <summary>
-        /// The name of the role to use. Can be a built in role or a custom role.
+        /// Snowflake role the service user assumes.
         /// </summary>
         public readonly string Role;
         /// <summary>

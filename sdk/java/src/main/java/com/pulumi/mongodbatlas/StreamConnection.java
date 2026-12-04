@@ -13,11 +13,13 @@ import com.pulumi.mongodbatlas.inputs.StreamConnectionState;
 import com.pulumi.mongodbatlas.outputs.StreamConnectionAuthentication;
 import com.pulumi.mongodbatlas.outputs.StreamConnectionAws;
 import com.pulumi.mongodbatlas.outputs.StreamConnectionAzure;
+import com.pulumi.mongodbatlas.outputs.StreamConnectionDatabricks;
 import com.pulumi.mongodbatlas.outputs.StreamConnectionDbRoleToExecute;
 import com.pulumi.mongodbatlas.outputs.StreamConnectionGcp;
 import com.pulumi.mongodbatlas.outputs.StreamConnectionNetworking;
 import com.pulumi.mongodbatlas.outputs.StreamConnectionSchemaRegistryAuthentication;
 import com.pulumi.mongodbatlas.outputs.StreamConnectionSecurity;
+import com.pulumi.mongodbatlas.outputs.StreamConnectionSnowflake;
 import com.pulumi.mongodbatlas.outputs.StreamConnectionTimeouts;
 import java.lang.String;
 import java.util.List;
@@ -716,6 +718,102 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
+ * ### Example Iceberg Data Catalog Connection (Databricks Unity)
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.mongodbatlas.StreamConnection;
+ * import com.pulumi.mongodbatlas.StreamConnectionArgs;
+ * import com.pulumi.mongodbatlas.inputs.StreamConnectionDatabricksArgs;
+ * import com.pulumi.mongodbatlas.inputs.StreamConnectionDatabricksAuthenticationArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         var exampleDataCatalogDatabricks = new StreamConnection("exampleDataCatalogDatabricks", StreamConnectionArgs.builder()
+ *             .projectId(projectId)
+ *             .workspaceName(example.get("workspaceName"))
+ *             .connectionName("IcebergCatalogDatabricks")
+ *             .type("DataCatalog")
+ *             .catalogProvider("DATABRICKS_UNITY")
+ *             .catalogUrl("https://accounts.cloud.databricks.com")
+ *             .databricks(StreamConnectionDatabricksArgs.builder()
+ *                 .authentication(StreamConnectionDatabricksAuthenticationArgs.builder()
+ *                     .clientId(databricksClientId)
+ *                     .clientSecretWo(databricksClientSecret)
+ *                     .clientSecretWoVersion(1)
+ *                     .build())
+ *                 .build())
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
+ * ### Example Iceberg Data Catalog Connection (Snowflake Horizon)
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.mongodbatlas.StreamConnection;
+ * import com.pulumi.mongodbatlas.StreamConnectionArgs;
+ * import com.pulumi.mongodbatlas.inputs.StreamConnectionSnowflakeArgs;
+ * import com.pulumi.mongodbatlas.inputs.StreamConnectionSnowflakeAuthenticationArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         var exampleDataCatalogSnowflake = new StreamConnection("exampleDataCatalogSnowflake", StreamConnectionArgs.builder()
+ *             .projectId(projectId)
+ *             .workspaceName(example.get("workspaceName"))
+ *             .connectionName("IcebergCatalogSnowflake")
+ *             .type("DataCatalog")
+ *             .catalogProvider("SNOWFLAKE_HORIZON")
+ *             .catalogUrl("https://myorg-myaccount.snowflakecomputing.com")
+ *             .snowflake(StreamConnectionSnowflakeArgs.builder()
+ *                 .authentication(StreamConnectionSnowflakeAuthenticationArgs.builder()
+ *                     .account("myorg-myaccount")
+ *                     .user(snowflakeUser)
+ *                     .role("ADMIN")
+ *                     .privateKeyWo(snowflakePrivateKey)
+ *                     .privateKeyWoVersion(1)
+ *                     .build())
+ *                 .build())
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
  * ### Example Usage with Stream Processor
  * 
  * When using a stream connection with a stream processor, the connection must be fully provisioned before the processor can be created. The provider automatically waits for connections to be ready after creation or updates. The example below shows a typical pattern:
@@ -813,11 +911,13 @@ import javax.annotation.Nullable;
  * 
  * ## Import
  * 
- * You can import a stream connection resource using the workspace name, project ID, and connection name. The format must be `WORKSPACE_NAME-PROJECT_ID-CONNECTION_NAME`. For example:
+ * You can import a stream connection resource using the project ID, workspace name, and connection name. The format must be `{project_id}/{workspace_name}/{connection_name}`. For example:
  * 
  * ```sh
- * $ pulumi import mongodbatlas:index/streamConnection:StreamConnection test &#34;DefaultInstance-12251446ae5f3f6ec7968b13-NewConnection&#34;
+ * $ pulumi import mongodbatlas:index/streamConnection:StreamConnection test &#34;12251446ae5f3f6ec7968b13/DefaultInstance/NewConnection&#34;
  * ```
+ * 
+ * The legacy `{workspace_name}-{project_id}-{connection_name}` format is still accepted but deprecated.
  * 
  * To learn more, see: [MongoDB Atlas API - Stream Connection](https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-createstreamconnection) Documentation.
  * The Terraform Provider Examples Section also contains details on the overall support for Atlas Streams Processing in Terraform.
@@ -848,6 +948,18 @@ public class StreamConnection extends com.pulumi.resources.CustomResource {
 
     public Output<Optional<String>> bootstrapServers() {
         return Codegen.optional(this.bootstrapServers);
+    }
+    @Export(name="catalogProvider", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> catalogProvider;
+
+    public Output<Optional<String>> catalogProvider() {
+        return Codegen.optional(this.catalogProvider);
+    }
+    @Export(name="catalogUrl", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> catalogUrl;
+
+    public Output<Optional<String>> catalogUrl() {
+        return Codegen.optional(this.catalogUrl);
     }
     @Export(name="clusterName", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> clusterName;
@@ -880,6 +992,12 @@ public class StreamConnection extends com.pulumi.resources.CustomResource {
      */
     public Output<String> connectionName() {
         return this.connectionName;
+    }
+    @Export(name="databricks", refs={StreamConnectionDatabricks.class}, tree="[0]")
+    private Output</* @Nullable */ StreamConnectionDatabricks> databricks;
+
+    public Output<Optional<StreamConnectionDatabricks>> databricks() {
+        return Codegen.optional(this.databricks);
     }
     @Export(name="dbRoleToExecute", refs={StreamConnectionDbRoleToExecute.class}, tree="[0]")
     private Output</* @Nullable */ StreamConnectionDbRoleToExecute> dbRoleToExecute;
@@ -960,6 +1078,12 @@ public class StreamConnection extends com.pulumi.resources.CustomResource {
     public Output<Optional<StreamConnectionSecurity>> security() {
         return Codegen.optional(this.security);
     }
+    @Export(name="snowflake", refs={StreamConnectionSnowflake.class}, tree="[0]")
+    private Output</* @Nullable */ StreamConnectionSnowflake> snowflake;
+
+    public Output<Optional<StreamConnectionSnowflake>> snowflake() {
+        return Codegen.optional(this.snowflake);
+    }
     @Export(name="timeouts", refs={StreamConnectionTimeouts.class}, tree="[0]")
     private Output</* @Nullable */ StreamConnectionTimeouts> timeouts;
 
@@ -967,14 +1091,14 @@ public class StreamConnection extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.timeouts);
     }
     /**
-     * Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
+     * Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `DataCatalog`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
      * 
      */
     @Export(name="type", refs={String.class}, tree="[0]")
     private Output<String> type;
 
     /**
-     * @return Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
+     * @return Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `DataCatalog`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
      * 
      */
     public Output<String> type() {

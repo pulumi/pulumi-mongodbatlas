@@ -8,6 +8,8 @@ import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
 import java.util.Objects;
+import java.util.Optional;
+import javax.annotation.Nullable;
 
 
 public final class GetFederatedDatabaseInstancesArgs extends com.pulumi.resources.InvokeArgs {
@@ -29,10 +31,26 @@ public final class GetFederatedDatabaseInstancesArgs extends com.pulumi.resource
         return this.projectId;
     }
 
+    /**
+     * Type of Federated Database Instances to return. Accepted values are `USER` and `ONLINE_ARCHIVE`. Defaults to `USER`.
+     * 
+     */
+    @Import(name="type")
+    private @Nullable Output<String> type;
+
+    /**
+     * @return Type of Federated Database Instances to return. Accepted values are `USER` and `ONLINE_ARCHIVE`. Defaults to `USER`.
+     * 
+     */
+    public Optional<Output<String>> type() {
+        return Optional.ofNullable(this.type);
+    }
+
     private GetFederatedDatabaseInstancesArgs() {}
 
     private GetFederatedDatabaseInstancesArgs(GetFederatedDatabaseInstancesArgs $) {
         this.projectId = $.projectId;
+        this.type = $.type;
     }
 
     public static Builder builder() {
@@ -72,6 +90,27 @@ public final class GetFederatedDatabaseInstancesArgs extends com.pulumi.resource
          */
         public Builder projectId(String projectId) {
             return projectId(Output.of(projectId));
+        }
+
+        /**
+         * @param type Type of Federated Database Instances to return. Accepted values are `USER` and `ONLINE_ARCHIVE`. Defaults to `USER`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder type(@Nullable Output<String> type) {
+            $.type = type;
+            return this;
+        }
+
+        /**
+         * @param type Type of Federated Database Instances to return. Accepted values are `USER` and `ONLINE_ARCHIVE`. Defaults to `USER`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder type(String type) {
+            return type(Output.of(type));
         }
 
         public GetFederatedDatabaseInstancesArgs build() {

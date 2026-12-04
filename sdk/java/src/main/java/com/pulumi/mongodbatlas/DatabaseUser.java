@@ -56,8 +56,8 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         var test = new DatabaseUser("test", DatabaseUserArgs.builder()
- *             .username("test-acc-username")
- *             .password("test-acc-password")
+ *             .username("<USERNAME>")
+ *             .password("<PASSWORD>")
  *             .projectId("<PROJECT-ID>")
  *             .authDatabaseName("admin")
  *             .roles(            
@@ -115,7 +115,7 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         var test = new DatabaseUser("test", DatabaseUserArgs.builder()
- *             .username("test-acc-username")
+ *             .username("<USERNAME>")
  *             .x509Type("MANAGED")
  *             .projectId("<PROJECT-ID>")
  *             .authDatabaseName("$external")
@@ -233,15 +233,15 @@ import javax.annotation.Nullable;
  * 
  * ## Import
  * 
- * Database users can be imported using project ID, username, and auth database name in the format:
+ * Database users can be imported using project ID, username, and auth database name in the format `{project_id}/{username}/{auth_database_name}`.
  * 
- * 1. `projectId`-`username`-`authDatabaseName` Doesn&#39;t  work if `-` is used in both the `username` and the `authDatabaseName`. For example `my-username` and `my-db` should use (2).
- * 2. `projectId`/`username`/`authDatabaseName` Works when neither `username` nor `authDatabaseName` use `/`.
+ * The username may contain `/` (for example OIDC and AWS IAM usernames); the last part of the import ID is always interpreted as `authDatabaseName`.
  * 
  * ```sh
- * terraform import mongodbatlas_database_user.my_user 1112222b3bf99403840e8934-my_user-admin # (1)
- * terraform import mongodbatlas_database_user.my_user 1112222b3bf99403840e8934/my-username-dash/my-db-name # (2)
+ * $ pulumi import mongodbatlas:index/databaseUser:DatabaseUser my_user 1112222b3bf99403840e8934/my_user/admin
  * ```
+ * 
+ * The legacy `{project_id}-{username}-{auth_database_name}` format is still accepted but deprecated.
  * 
  * &gt; **NOTE:** Terraform will want to change the password after importing the user if a `password` or `passwordWo` argument is specified.
  * 
@@ -345,14 +345,14 @@ public class DatabaseUser extends com.pulumi.resources.CustomResource {
         return this.oidcAuthType;
     }
     /**
-     * User&#39;s initial password. Only applicable for password-based authentication. Conflicts with `passwordWo`. You can remove this argument from your Terraform configuration after user creation without impacting the user, password, or Terraform management. If you change your password management to outside of Terraform, we advise removing the argument from the Terraform configuration. **IMPORTANT:** The Terraform state file stores passwords as plain text, we recommend using `passwordWo` instead.
+     * User&#39;s initial password. Only applicable for password-based authentication. Conflicts with `passwordWo`. You can remove this argument from your Terraform configuration after user creation without impacting the user, password, or Terraform management. If you change your password management to outside of Terraform, we advise removing the argument from the Terraform configuration. **IMPORTANT:** The Terraform state file stores passwords as plain text, we recommend using `passwordWo` instead. Atlas rejects passwords that appear on its common password list.
      * 
      */
     @Export(name="password", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> password;
 
     /**
-     * @return User&#39;s initial password. Only applicable for password-based authentication. Conflicts with `passwordWo`. You can remove this argument from your Terraform configuration after user creation without impacting the user, password, or Terraform management. If you change your password management to outside of Terraform, we advise removing the argument from the Terraform configuration. **IMPORTANT:** The Terraform state file stores passwords as plain text, we recommend using `passwordWo` instead.
+     * @return User&#39;s initial password. Only applicable for password-based authentication. Conflicts with `passwordWo`. You can remove this argument from your Terraform configuration after user creation without impacting the user, password, or Terraform management. If you change your password management to outside of Terraform, we advise removing the argument from the Terraform configuration. **IMPORTANT:** The Terraform state file stores passwords as plain text, we recommend using `passwordWo` instead. Atlas rejects passwords that appear on its common password list.
      * 
      */
     public Output<Optional<String>> password() {
@@ -360,7 +360,7 @@ public class DatabaseUser extends com.pulumi.resources.CustomResource {
     }
     /**
      * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-     * User&#39;s password, passed as a write-only argument so it is never written to Terraform state or plan files. Write-only arguments can accept ephemeral and non-ephemeral values. Only applicable for password-based authentication, and conflicts with `password`. Requires Terraform 1.11 or later, and must be set together with `passwordWoVersion`.
+     * User&#39;s password, passed as a write-only argument so it is never written to Terraform state or plan files. Write-only arguments can accept ephemeral and non-ephemeral values. Only applicable for password-based authentication, and conflicts with `password`. Requires Terraform 1.11 or later, and must be set together with `passwordWoVersion`. Atlas rejects passwords that appear on its common password list.
      * 
      */
     @Export(name="passwordWo", refs={String.class}, tree="[0]")
@@ -368,7 +368,7 @@ public class DatabaseUser extends com.pulumi.resources.CustomResource {
 
     /**
      * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-     * User&#39;s password, passed as a write-only argument so it is never written to Terraform state or plan files. Write-only arguments can accept ephemeral and non-ephemeral values. Only applicable for password-based authentication, and conflicts with `password`. Requires Terraform 1.11 or later, and must be set together with `passwordWoVersion`.
+     * User&#39;s password, passed as a write-only argument so it is never written to Terraform state or plan files. Write-only arguments can accept ephemeral and non-ephemeral values. Only applicable for password-based authentication, and conflicts with `password`. Requires Terraform 1.11 or later, and must be set together with `passwordWoVersion`. Atlas rejects passwords that appear on its common password list.
      * 
      */
     public Output<Optional<String>> passwordWo() {

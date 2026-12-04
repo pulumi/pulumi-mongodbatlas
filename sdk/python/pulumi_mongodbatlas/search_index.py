@@ -815,6 +815,34 @@ class SearchIndex(pulumi.CustomResource):
         \"\"\")
         ```
 
+        ### Search index with automatically generated embeddings
+        ```python
+        import pulumi
+        import pulumi_mongodbatlas as mongodbatlas
+
+        test_auto_embed_search_index = mongodbatlas.SearchIndex("test-auto-embed-search-index",
+            project_id="<PROJECT_ID>",
+            cluster_name="<CLUSTER_NAME>",
+            collection_name="collection_test",
+            database="database_test",
+            name="test-auto-embed-search-index",
+            type="search",
+            mappings_dynamic=False,
+            mappings_fields=\"\"\"{
+              \\"description\\": {
+              \\"type\\": \\"autoEmbed\\",
+              \\"model\\": \\"voyage-4-lite\\",
+              \\"modality\\": \\"text\\"
+        },
+              \\"property_type\\": {
+              \\"type\\": \\"string\\"
+        }
+        }
+        \"\"\")
+        ```
+
+        In a `search` index, the mapping key is the source field path: Atlas generates embeddings from the text in the `description` field using the specified Voyage AI model, and you can combine the `autoEmbed` field with lexical field mappings such as `string`. For supported models and requirements, see [Automated Embedding](https://www.mongodb.com/docs/vector-search/crud-embeddings/automated-embedding/).
+
         ### Advanced search index (with custom analyzers)
         ```python
         import pulumi
@@ -912,15 +940,13 @@ class SearchIndex(pulumi.CustomResource):
 
         ## Import
 
-        You can import search indexes using `project_id`, `cluster_name`, and `index_id` in one of the following formats:
-
-        1. `project_id`/`cluster_name`/`index_id` (recommended)
-        2. `project_id`--`cluster_name`--`index_id` (legacy)
+        You can import search indexes using `project_id`, `cluster_name`, and `index_id` in the format `{project_id}/{cluster_name}/{index_id}`.
 
         ```sh
-        terraform import mongodbatlas_search_index.test {project_id}/{cluster_name}/{index_id} # (1)
-        terraform import mongodbatlas_search_index.test {project_id}--{cluster_name}--{index_id} # (2)
+        $ pulumi import mongodbatlas:index/searchIndex:SearchIndex test {project_id}/{cluster_name}/{index_id}
         ```
+
+        The legacy `{project_id}--{cluster_name}--{index_id}` format is still accepted but deprecated.
 
 
         :param str resource_name: The name of the resource.
@@ -1037,6 +1063,34 @@ class SearchIndex(pulumi.CustomResource):
         \"\"\")
         ```
 
+        ### Search index with automatically generated embeddings
+        ```python
+        import pulumi
+        import pulumi_mongodbatlas as mongodbatlas
+
+        test_auto_embed_search_index = mongodbatlas.SearchIndex("test-auto-embed-search-index",
+            project_id="<PROJECT_ID>",
+            cluster_name="<CLUSTER_NAME>",
+            collection_name="collection_test",
+            database="database_test",
+            name="test-auto-embed-search-index",
+            type="search",
+            mappings_dynamic=False,
+            mappings_fields=\"\"\"{
+              \\"description\\": {
+              \\"type\\": \\"autoEmbed\\",
+              \\"model\\": \\"voyage-4-lite\\",
+              \\"modality\\": \\"text\\"
+        },
+              \\"property_type\\": {
+              \\"type\\": \\"string\\"
+        }
+        }
+        \"\"\")
+        ```
+
+        In a `search` index, the mapping key is the source field path: Atlas generates embeddings from the text in the `description` field using the specified Voyage AI model, and you can combine the `autoEmbed` field with lexical field mappings such as `string`. For supported models and requirements, see [Automated Embedding](https://www.mongodb.com/docs/vector-search/crud-embeddings/automated-embedding/).
+
         ### Advanced search index (with custom analyzers)
         ```python
         import pulumi
@@ -1134,15 +1188,13 @@ class SearchIndex(pulumi.CustomResource):
 
         ## Import
 
-        You can import search indexes using `project_id`, `cluster_name`, and `index_id` in one of the following formats:
-
-        1. `project_id`/`cluster_name`/`index_id` (recommended)
-        2. `project_id`--`cluster_name`--`index_id` (legacy)
+        You can import search indexes using `project_id`, `cluster_name`, and `index_id` in the format `{project_id}/{cluster_name}/{index_id}`.
 
         ```sh
-        terraform import mongodbatlas_search_index.test {project_id}/{cluster_name}/{index_id} # (1)
-        terraform import mongodbatlas_search_index.test {project_id}--{cluster_name}--{index_id} # (2)
+        $ pulumi import mongodbatlas:index/searchIndex:SearchIndex test {project_id}/{cluster_name}/{index_id}
         ```
+
+        The legacy `{project_id}--{cluster_name}--{index_id}` format is still accepted but deprecated.
 
 
         :param str resource_name: The name of the resource.

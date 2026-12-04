@@ -96,7 +96,7 @@ type LookupStreamConnectionArgs struct {
 
 // A collection of values returned by getStreamConnection.
 type LookupStreamConnectionResult struct {
-	// User credentials required to connect to a Kafka cluster. Includes the authentication type, as well as the parameters for that authentication mode. See authentication.
+	// Credentials of the Snowflake service user used to authenticate to the Snowflake Horizon catalog. See Snowflake Authentication.
 	Authentication GetStreamConnectionAuthentication `pulumi:"authentication"`
 	// AWS configuration used for `AWS_MSK_IAM` authentication. See authentication AWS.
 	Aws GetStreamConnectionAws `pulumi:"aws"`
@@ -104,14 +104,20 @@ type LookupStreamConnectionResult struct {
 	Azure GetStreamConnectionAzure `pulumi:"azure"`
 	// Comma separated list of server addresses.
 	BootstrapServers string `pulumi:"bootstrapServers"`
+	// Catalog system the connection points at. Values include `DATABRICKS_UNITY` or `SNOWFLAKE_HORIZON`. Cannot change after it's created.
+	CatalogProvider string `pulumi:"catalogProvider"`
+	// Base HTTPS URL of the catalog on the provider's domain.
+	CatalogUrl string `pulumi:"catalogUrl"`
 	// Name of the cluster configured for this connection.
 	ClusterName string `pulumi:"clusterName"`
 	// Unique 24-hexadecimal digit string that identifies the project that contains the configured cluster. Required if the ID does not match the project containing the streams instance. You must first enable the organization setting.
 	ClusterProjectId string `pulumi:"clusterProjectId"`
-	// A map of Kafka key-value pairs for optional configuration. This is a flat object, and keys can have '.' characters.
+	// Map of Kafka key-value pairs for optional configuration. This object is flat, and keys can have '.' characters.
 	Config         map[string]string `pulumi:"config"`
 	ConnectionName string            `pulumi:"connectionName"`
-	// The name of a Built in or Custom DB Role to connect to an Atlas Cluster. See DBRoleToExecute.
+	// Databricks settings for the connection. Set only when `catalogProvider` is `DATABRICKS_UNITY`. See Databricks.
+	Databricks GetStreamConnectionDatabricks `pulumi:"databricks"`
+	// Name of a built-in or custom DB Role to connect to a MongoDB Cloud Cluster. See DBRoleToExecute.
 	DbRoleToExecute GetStreamConnectionDbRoleToExecute `pulumi:"dbRoleToExecute"`
 	// The configuration for GCP Pub/Sub connection. See GCP.
 	Gcp GetStreamConnectionGcp `pulumi:"gcp"`
@@ -131,6 +137,8 @@ type LookupStreamConnectionResult struct {
 	SchemaRegistryUrls []string `pulumi:"schemaRegistryUrls"`
 	// Properties for the secure transport connection to Kafka. For SASL_SSL, this can include the trusted certificate to use. See security.
 	Security GetStreamConnectionSecurity `pulumi:"security"`
+	// Snowflake settings for the connection. Set only when `catalogProvider` is `SNOWFLAKE_HORIZON`. See Snowflake.
+	Snowflake GetStreamConnectionSnowflake `pulumi:"snowflake"`
 	// Authentication type discriminator. Specifies the authentication mechanism for Confluent Schema Registry. Valid values are `USER_INFO` or `SASL_INHERIT`.
 	// * `USER_INFO` - Uses username and password authentication for Confluent Schema Registry.
 	// * `SASL_INHERIT` - Inherits the authentication configuration from Kafka for the Confluent Schema Registry.
@@ -180,7 +188,7 @@ func (o LookupStreamConnectionResultOutput) ToLookupStreamConnectionResultOutput
 	return o
 }
 
-// User credentials required to connect to a Kafka cluster. Includes the authentication type, as well as the parameters for that authentication mode. See authentication.
+// Credentials of the Snowflake service user used to authenticate to the Snowflake Horizon catalog. See Snowflake Authentication.
 func (o LookupStreamConnectionResultOutput) Authentication() GetStreamConnectionAuthenticationOutput {
 	return o.ApplyT(func(v LookupStreamConnectionResult) GetStreamConnectionAuthentication { return v.Authentication }).(GetStreamConnectionAuthenticationOutput)
 }
@@ -200,6 +208,16 @@ func (o LookupStreamConnectionResultOutput) BootstrapServers() pulumi.StringOutp
 	return o.ApplyT(func(v LookupStreamConnectionResult) string { return v.BootstrapServers }).(pulumi.StringOutput)
 }
 
+// Catalog system the connection points at. Values include `DATABRICKS_UNITY` or `SNOWFLAKE_HORIZON`. Cannot change after it's created.
+func (o LookupStreamConnectionResultOutput) CatalogProvider() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupStreamConnectionResult) string { return v.CatalogProvider }).(pulumi.StringOutput)
+}
+
+// Base HTTPS URL of the catalog on the provider's domain.
+func (o LookupStreamConnectionResultOutput) CatalogUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupStreamConnectionResult) string { return v.CatalogUrl }).(pulumi.StringOutput)
+}
+
 // Name of the cluster configured for this connection.
 func (o LookupStreamConnectionResultOutput) ClusterName() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStreamConnectionResult) string { return v.ClusterName }).(pulumi.StringOutput)
@@ -210,7 +228,7 @@ func (o LookupStreamConnectionResultOutput) ClusterProjectId() pulumi.StringOutp
 	return o.ApplyT(func(v LookupStreamConnectionResult) string { return v.ClusterProjectId }).(pulumi.StringOutput)
 }
 
-// A map of Kafka key-value pairs for optional configuration. This is a flat object, and keys can have '.' characters.
+// Map of Kafka key-value pairs for optional configuration. This object is flat, and keys can have '.' characters.
 func (o LookupStreamConnectionResultOutput) Config() pulumi.StringMapOutput {
 	return o.ApplyT(func(v LookupStreamConnectionResult) map[string]string { return v.Config }).(pulumi.StringMapOutput)
 }
@@ -219,7 +237,12 @@ func (o LookupStreamConnectionResultOutput) ConnectionName() pulumi.StringOutput
 	return o.ApplyT(func(v LookupStreamConnectionResult) string { return v.ConnectionName }).(pulumi.StringOutput)
 }
 
-// The name of a Built in or Custom DB Role to connect to an Atlas Cluster. See DBRoleToExecute.
+// Databricks settings for the connection. Set only when `catalogProvider` is `DATABRICKS_UNITY`. See Databricks.
+func (o LookupStreamConnectionResultOutput) Databricks() GetStreamConnectionDatabricksOutput {
+	return o.ApplyT(func(v LookupStreamConnectionResult) GetStreamConnectionDatabricks { return v.Databricks }).(GetStreamConnectionDatabricksOutput)
+}
+
+// Name of a built-in or custom DB Role to connect to a MongoDB Cloud Cluster. See DBRoleToExecute.
 func (o LookupStreamConnectionResultOutput) DbRoleToExecute() GetStreamConnectionDbRoleToExecuteOutput {
 	return o.ApplyT(func(v LookupStreamConnectionResult) GetStreamConnectionDbRoleToExecute { return v.DbRoleToExecute }).(GetStreamConnectionDbRoleToExecuteOutput)
 }
@@ -272,6 +295,11 @@ func (o LookupStreamConnectionResultOutput) SchemaRegistryUrls() pulumi.StringAr
 // Properties for the secure transport connection to Kafka. For SASL_SSL, this can include the trusted certificate to use. See security.
 func (o LookupStreamConnectionResultOutput) Security() GetStreamConnectionSecurityOutput {
 	return o.ApplyT(func(v LookupStreamConnectionResult) GetStreamConnectionSecurity { return v.Security }).(GetStreamConnectionSecurityOutput)
+}
+
+// Snowflake settings for the connection. Set only when `catalogProvider` is `SNOWFLAKE_HORIZON`. See Snowflake.
+func (o LookupStreamConnectionResultOutput) Snowflake() GetStreamConnectionSnowflakeOutput {
+	return o.ApplyT(func(v LookupStreamConnectionResult) GetStreamConnectionSnowflake { return v.Snowflake }).(GetStreamConnectionSnowflakeOutput)
 }
 
 // Authentication type discriminator. Specifies the authentication mechanism for Confluent Schema Registry. Valid values are `USER_INFO` or `SASL_INHERIT`.

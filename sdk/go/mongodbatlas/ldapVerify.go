@@ -79,11 +79,13 @@ import (
 //
 // ## Import
 //
-// LDAP Configuration must be imported using project ID and request ID, e.g.
+// LDAP Configuration must be imported using project ID and request ID, in the format `{project_id}/{request_id}`.
 //
 // ```sh
-// $ pulumi import mongodbatlas:index/ldapVerify:LdapVerify test 5d09d6a59ccf6445652a444a-5d09d6a59ccf6445652a444a
+// $ pulumi import mongodbatlas:index/ldapVerify:LdapVerify test 5d09d6a59ccf6445652a444a/5d09d6a59ccf6445652a444a
 // ```
+//
+// The legacy `{project_id}-{request_id}` format is still accepted but deprecated.
 //
 // For more information see: [MongoDB Atlas API Reference.](https://www.mongodb.com/docs/atlas/reference/api/ldaps-configuration-request-verification)
 type LdapVerify struct {

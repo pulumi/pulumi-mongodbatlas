@@ -89,11 +89,13 @@ import * as utilities from "./utilities";
  *
  * ## Import
  *
- * X.509 Certificates for a User can be imported using project ID and username, in the format `project_id-username`, e.g.
+ * X.509 Certificates for a User can be imported using project ID and username, in the format `{project_id}/{username}`, e.g.
  *
  * ```sh
- * $ pulumi import mongodbatlas:index/x509AuthenticationDatabaseUser:X509AuthenticationDatabaseUser test 1112222b3bf99403840e8934-myUsername
+ * $ pulumi import mongodbatlas:index/x509AuthenticationDatabaseUser:X509AuthenticationDatabaseUser test 1112222b3bf99403840e8934/myUsername
  * ```
+ *
+ * The legacy `{project_id}-{username}` format is still accepted but deprecated.
  *
  * For more information see: [MongoDB Atlas API Reference.](https://www.mongodb.com/docs/atlas/reference/api/x509-configuration-get-certificates/)
  *

@@ -11,7 +11,7 @@ import java.util.Objects;
 @CustomType
 public final class GetStreamConnectionFailoverNetworkingAccess {
     /**
-     * @return Reserved. Will be used by `PRIVATE_LINK` connection type.
+     * @return Reserved. Will be used by `PRIVATE_LINK` connection type. Setting this field with any other networking access type returns a validation error.
      * 
      */
     private String connectionId;
@@ -33,7 +33,7 @@ public final class GetStreamConnectionFailoverNetworkingAccess {
 
     private GetStreamConnectionFailoverNetworkingAccess() {}
     /**
-     * @return Reserved. Will be used by `PRIVATE_LINK` connection type.
+     * @return Reserved. Will be used by `PRIVATE_LINK` connection type. Setting this field with any other networking access type returns a validation error.
      * 
      */
     public String connectionId() {

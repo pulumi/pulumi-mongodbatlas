@@ -72,11 +72,13 @@ import * as utilities from "./utilities";
  *
  * ## Import
  *
- * Global Clusters can be imported using project ID and cluster name, in the format `PROJECTID-CLUSTER_NAME`, e.g.
+ * Global Clusters can be imported using project ID and cluster name, in the format `{project_id}/{cluster_name}`, e.g.
  *
  * ```sh
- * $ pulumi import mongodbatlas:index/globalClusterConfig:GlobalClusterConfig config 1112222b3bf99403840e8934-Cluster0
+ * $ pulumi import mongodbatlas:index/globalClusterConfig:GlobalClusterConfig config 1112222b3bf99403840e8934/Cluster0
  * ```
+ *
+ * The legacy `{project_id}-{cluster_name}` format is still accepted but deprecated.
  *
  * See detailed information for arguments and attributes: [MongoDB API Global Clusters](https://www.mongodb.com/docs/atlas/reference/api/global-clusters/)
  */

@@ -88,8 +88,8 @@ def get_database_users(project_id: Optional[_builtins.str] = None,
     import pulumi_mongodbatlas as mongodbatlas
 
     test_database_user = mongodbatlas.DatabaseUser("test",
-        username="test-acc-username",
-        password="test-acc-password",
+        username="<USERNAME>",
+        password="<PASSWORD>",
         project_id="<PROJECT-ID>",
         auth_database_name="admin",
         roles=[
@@ -160,8 +160,8 @@ def get_database_users_output(project_id: pulumi.Input[Optional[_builtins.str]] 
     import pulumi_mongodbatlas as mongodbatlas
 
     test_database_user = mongodbatlas.DatabaseUser("test",
-        username="test-acc-username",
-        password="test-acc-password",
+        username="<USERNAME>",
+        password="<PASSWORD>",
         project_id="<PROJECT-ID>",
         auth_database_name="admin",
         roles=[

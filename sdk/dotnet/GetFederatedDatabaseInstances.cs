@@ -36,6 +36,31 @@ namespace Pulumi.Mongodbatlas
         /// 
         /// });
         /// ```
+        /// 
+        /// ### Online Archive federated database instances
+        /// 
+        /// Atlas creates a backing federated database instance of type `ONLINE_ARCHIVE` for every online archive. Set `Type` to list them and read their `Hostnames`:
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Mongodbatlas = Pulumi.Mongodbatlas;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var archive = Mongodbatlas.GetFederatedDatabaseInstances.Invoke(new()
+        ///     {
+        ///         ProjectId = "PROJECT ID",
+        ///         Type = "ONLINE_ARCHIVE",
+        ///     });
+        /// 
+        ///     return new Dictionary&lt;string, object?&gt;
+        ///     {
+        ///         ["archiveHostnames"] = archive.Apply(getFederatedDatabaseInstancesResult =&gt; getFederatedDatabaseInstancesResult.Results).Select(__item =&gt; __item.Hostnames).ToList(),
+        ///     };
+        /// });
+        /// ```
         /// </summary>
         public static Task<GetFederatedDatabaseInstancesResult> InvokeAsync(GetFederatedDatabaseInstancesArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetFederatedDatabaseInstancesResult>("mongodbatlas:index/getFederatedDatabaseInstances:getFederatedDatabaseInstances", args ?? new GetFederatedDatabaseInstancesArgs(), options.WithDefaults());
@@ -63,6 +88,31 @@ namespace Pulumi.Mongodbatlas
         ///         Name = "TENANT NAME OF THE FEDERATED DATABASE INSTANCE",
         ///     });
         /// 
+        /// });
+        /// ```
+        /// 
+        /// ### Online Archive federated database instances
+        /// 
+        /// Atlas creates a backing federated database instance of type `ONLINE_ARCHIVE` for every online archive. Set `Type` to list them and read their `Hostnames`:
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Mongodbatlas = Pulumi.Mongodbatlas;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var archive = Mongodbatlas.GetFederatedDatabaseInstances.Invoke(new()
+        ///     {
+        ///         ProjectId = "PROJECT ID",
+        ///         Type = "ONLINE_ARCHIVE",
+        ///     });
+        /// 
+        ///     return new Dictionary&lt;string, object?&gt;
+        ///     {
+        ///         ["archiveHostnames"] = archive.Apply(getFederatedDatabaseInstancesResult =&gt; getFederatedDatabaseInstancesResult.Results).Select(__item =&gt; __item.Hostnames).ToList(),
+        ///     };
         /// });
         /// ```
         /// </summary>
@@ -94,6 +144,31 @@ namespace Pulumi.Mongodbatlas
         /// 
         /// });
         /// ```
+        /// 
+        /// ### Online Archive federated database instances
+        /// 
+        /// Atlas creates a backing federated database instance of type `ONLINE_ARCHIVE` for every online archive. Set `Type` to list them and read their `Hostnames`:
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Mongodbatlas = Pulumi.Mongodbatlas;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var archive = Mongodbatlas.GetFederatedDatabaseInstances.Invoke(new()
+        ///     {
+        ///         ProjectId = "PROJECT ID",
+        ///         Type = "ONLINE_ARCHIVE",
+        ///     });
+        /// 
+        ///     return new Dictionary&lt;string, object?&gt;
+        ///     {
+        ///         ["archiveHostnames"] = archive.Apply(getFederatedDatabaseInstancesResult =&gt; getFederatedDatabaseInstancesResult.Results).Select(__item =&gt; __item.Hostnames).ToList(),
+        ///     };
+        /// });
+        /// ```
         /// </summary>
         public static Output<GetFederatedDatabaseInstancesResult> Invoke(GetFederatedDatabaseInstancesInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetFederatedDatabaseInstancesResult>("mongodbatlas:index/getFederatedDatabaseInstances:getFederatedDatabaseInstances", args ?? new GetFederatedDatabaseInstancesInvokeArgs(), options.WithDefaults());
@@ -108,6 +183,12 @@ namespace Pulumi.Mongodbatlas
         [Input("projectId", required: true)]
         public string ProjectId { get; set; } = null!;
 
+        /// <summary>
+        /// Type of Federated Database Instances to return. Accepted values are `USER` and `ONLINE_ARCHIVE`. Defaults to `USER`.
+        /// </summary>
+        [Input("type")]
+        public string? Type { get; set; }
+
         public GetFederatedDatabaseInstancesArgs()
         {
         }
@@ -121,6 +202,12 @@ namespace Pulumi.Mongodbatlas
         /// </summary>
         [Input("projectId", required: true)]
         public Input<string> ProjectId { get; set; } = null!;
+
+        /// <summary>
+        /// Type of Federated Database Instances to return. Accepted values are `USER` and `ONLINE_ARCHIVE`. Defaults to `USER`.
+        /// </summary>
+        [Input("type")]
+        public Input<string>? Type { get; set; }
 
         public GetFederatedDatabaseInstancesInvokeArgs()
         {
@@ -141,6 +228,7 @@ namespace Pulumi.Mongodbatlas
         /// Includes Federated Database instance for each item detailed in the results array section.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetFederatedDatabaseInstancesResultResult> Results;
+        public readonly string? Type;
 
         [OutputConstructor]
         private GetFederatedDatabaseInstancesResult(
@@ -148,11 +236,14 @@ namespace Pulumi.Mongodbatlas
 
             string projectId,
 
-            ImmutableArray<Outputs.GetFederatedDatabaseInstancesResultResult> results)
+            ImmutableArray<Outputs.GetFederatedDatabaseInstancesResultResult> results,
+
+            string? type)
         {
             Id = id;
             ProjectId = projectId;
             Results = results;
+            Type = type;
         }
     }
 }

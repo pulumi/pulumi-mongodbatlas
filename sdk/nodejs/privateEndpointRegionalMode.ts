@@ -13,6 +13,126 @@ import * as utilities from "./utilities";
  *
  * > **WARNING:** Your [connection strings](https://www.mongodb.com/docs/atlas/reference/faq/connection-changes/#std-label-connstring-privatelink) to existing multi-region and global sharded clusters change when you enable this setting. You must update your applications to use the new connection strings. This might cause downtime.
  *
+ * ## Example AWS Global Cluster with multiple Private Endpoint
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as aws from "@pulumi/aws";
+ * import * as mongodbatlas from "@pulumi/mongodbatlas";
+ *
+ * const test = new mongodbatlas.PrivateEndpointRegionalMode("test", {
+ *     projectId: atlasprojectid,
+ *     enabled: true,
+ * });
+ * const testWest = new mongodbatlas.PrivateLinkEndpoint("test_west", {
+ *     projectId: atlasprojectid,
+ *     providerName: "AWS",
+ *     region: "US_WEST_1",
+ * });
+ * const testWestVpcEndpoint = new aws.index.VpcEndpoint("test_west", {
+ *     vpcId: "vpc-7fc0a543",
+ *     serviceName: testWest.endpointServiceName,
+ *     vpcEndpointType: "Interface",
+ *     subnetIds: ["subnet-de0406d2"],
+ *     securityGroupIds: ["sg-3f238186"],
+ * });
+ * const testWestPrivateLinkEndpointService = new mongodbatlas.PrivateLinkEndpointService("test_west", {
+ *     projectId: testWest.projectId,
+ *     privateLinkId: testWest.privateLinkId,
+ *     endpointServiceId: testWestVpcEndpoint.id,
+ *     providerName: "AWS",
+ * });
+ * const testEast = new mongodbatlas.PrivateLinkEndpoint("test_east", {
+ *     projectId: atlasprojectid,
+ *     providerName: "AWS",
+ *     region: "US_EAST_1",
+ * });
+ * const testEastVpcEndpoint = new aws.index.VpcEndpoint("test_east", {
+ *     vpcId: "vpc-345a0cf7",
+ *     serviceName: testEast.endpointServiceName,
+ *     vpcEndpointType: "Interface",
+ *     subnetIds: ["subnet-2d6040ed"],
+ *     securityGroupIds: ["sg-681832f3"],
+ * });
+ * const testEastPrivateLinkEndpointService = new mongodbatlas.PrivateLinkEndpointService("test_east", {
+ *     projectId: testEast.projectId,
+ *     privateLinkId: testEast.privateLinkId,
+ *     endpointServiceId: testEastVpcEndpoint.id,
+ *     providerName: "AWS",
+ * });
+ * const clusterAtlas = new mongodbatlas.AdvancedCluster("cluster_atlas", {
+ *     projectId: atlasprojectid,
+ *     name: clusterName,
+ *     clusterType: "GEOSHARDED",
+ *     backupEnabled: true,
+ *     replicationSpecs: [
+ *         {
+ *             zoneName: "Zone 1",
+ *             regionConfigs: [
+ *                 {
+ *                     electableSpecs: {
+ *                         instanceSize: "M30",
+ *                         nodeCount: 3,
+ *                     },
+ *                     providerName: "AWS",
+ *                     priority: 7,
+ *                     regionName: atlasRegionEast,
+ *                 },
+ *                 {
+ *                     electableSpecs: {
+ *                         instanceSize: "M30",
+ *                         nodeCount: 2,
+ *                     },
+ *                     providerName: "AWS",
+ *                     priority: 6,
+ *                     regionName: atlasRegionWest,
+ *                 },
+ *             ],
+ *         },
+ *         {
+ *             zoneName: "Zone 1",
+ *             regionConfigs: [
+ *                 {
+ *                     electableSpecs: {
+ *                         instanceSize: "M30",
+ *                         nodeCount: 3,
+ *                     },
+ *                     providerName: "AWS",
+ *                     priority: 7,
+ *                     regionName: atlasRegionEast,
+ *                 },
+ *                 {
+ *                     electableSpecs: {
+ *                         instanceSize: "M30",
+ *                         nodeCount: 2,
+ *                     },
+ *                     providerName: "AWS",
+ *                     priority: 6,
+ *                     regionName: atlasRegionWest,
+ *                 },
+ *             ],
+ *         },
+ *     ],
+ * }, {
+ *     dependsOn: [
+ *         testWestPrivateLinkEndpointService,
+ *         testEastPrivateLinkEndpointService,
+ *         test,
+ *     ],
+ * });
+ * ```
+ *
+ * ### Further Examples
+ * - AWS PrivateLink Geosharded Cluster
+ *
+ * ## Additional Reference
+ *
+ * In addition to the example shown above, keep in mind:
+ * * `mongodbatlas_advanced_cluster.cluster_atlas.depends_on` - Make your cluster dependent on the project's `mongodbatlas.PrivateEndpointRegionalMode` as well as any relevant `mongodbatlas.PrivateLinkEndpointService` resources.  See an example.
+ * * `mongodbatlas_advanced_cluster.cluster_atlas.connection_strings` will differ based on the value of `mongodbatlas_private_endpoint_regional_mode.test.enabled`.
+ * * For more information on usage with GCP, see our Privatelink Endpoint Service documentation: Example with GCP
+ * * For more information on usage with Azure, see our Privatelink Endpoint Service documentation: Examples with Azure
+ *
  * ## Import
  *
  * Private Endpoint Regional Mode can be imported using project id in format `{project_id}`, e.g.

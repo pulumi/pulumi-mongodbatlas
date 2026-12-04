@@ -2843,18 +2843,44 @@ export interface StreamConnectionAzure {
     storageAccountName: pulumi.Input<string>;
 }
 
-export interface StreamConnectionDbRoleToExecute {
+export interface StreamConnectionDatabricks {
     /**
-     * The name of the role to use. Value can be  `atlasAdmin`, `readWriteAnyDatabase`, or `readAnyDatabase` if `type` is set to `BUILT_IN`, or the name of a user-defined role if `type` is set to `CUSTOM`.
+     * Credentials of the Databricks service principal used to authenticate to the Databricks Unity Catalog. See Databricks Authentication.
      */
+    authentication: pulumi.Input<inputs.StreamConnectionDatabricksAuthentication>;
+}
+
+export interface StreamConnectionDatabricksAuthentication {
+    /**
+     * Public identifier for the Kafka client.
+     */
+    clientId: pulumi.Input<string>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * OAuth client secret of the Databricks service principal. The secret is sent in requests but is **never persisted to the Terraform state**. Requires Terraform 1.11 or later. Atlas never returns the stored secret: to change it, set `clientSecretWo` and bump `clientSecretWoVersion`; to keep the stored secret on update, leave them unchanged.
+     */
+    clientSecretWo?: pulumi.Input<string | undefined>;
+    /**
+     * Version of the Databricks client secret used as a rotation trigger, since the write-only value itself is not stored. Change this number (e.g. increment it) whenever `clientSecretWo` changes.
+     *
+     * > **NOTE:** Changing `catalogUrl` requires setting `clientSecretWo` again, because Atlas rejects a blank secret when the catalog URL changes. Bump `clientSecretWoVersion` only when the secret value itself changes.
+     */
+    clientSecretWoVersion?: pulumi.Input<number | undefined>;
+}
+
+export interface StreamConnectionDbRoleToExecute {
     role: pulumi.Input<string>;
     /**
-     * Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
+     * Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `DataCatalog`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
      */
     type: pulumi.Input<string>;
 }
 
 export interface StreamConnectionFailoverAuthentication {
+    /**
+     * AWS configurations for AWS-based connection types.
+     */
+    aws?: pulumi.Input<inputs.StreamConnectionFailoverAuthenticationAws | undefined>;
     /**
      * OIDC client identifier for authentication to the Kafka cluster.
      */
@@ -2864,7 +2890,7 @@ export interface StreamConnectionFailoverAuthentication {
      */
     clientSecret?: pulumi.Input<string | undefined>;
     /**
-     * Style of authentication. Can be one of PLAIN, SCRAM-256, SCRAM-512, or OAUTHBEARER.
+     * Method of authentication. Value can be `PLAIN`, `SCRAM-256`, `SCRAM-512`, `OAUTHBEARER`, or `AWS_MSK_IAM`.
      */
     mechanism?: pulumi.Input<string | undefined>;
     /**
@@ -2905,6 +2931,13 @@ export interface StreamConnectionFailoverAuthentication {
     username?: pulumi.Input<string | undefined>;
 }
 
+export interface StreamConnectionFailoverAuthenticationAws {
+    /**
+     * Amazon Resource Name (ARN) that identifies the Amazon Web Services (AWS) Identity and Access Management (IAM) role that MongoDB Cloud assumes when it accesses resources in your AWS account.
+     */
+    roleArn: pulumi.Input<string>;
+}
+
 export interface StreamConnectionFailoverDbRoleToExecute {
     /**
      * The name of the role to use. Can be a built in role or a custom role.
@@ -2925,7 +2958,7 @@ export interface StreamConnectionFailoverNetworking {
 
 export interface StreamConnectionFailoverNetworkingAccess {
     /**
-     * Reserved. Will be used by `PRIVATE_LINK` connection type.
+     * Reserved. Will be used by `PRIVATE_LINK` connection type. Setting this field with any other networking access type returns a validation error.
      */
     connectionId?: pulumi.Input<string | undefined>;
     /**
@@ -3019,6 +3052,36 @@ export interface StreamConnectionSecurity {
      * Describes the transport type. Can be either `SASL_PLAINTEXT` or `SASL_SSL`.
      */
     protocol?: pulumi.Input<string | undefined>;
+}
+
+export interface StreamConnectionSnowflake {
+    /**
+     * Credentials of the Snowflake service user used to authenticate to the Snowflake Horizon catalog. See Snowflake Authentication.
+     */
+    authentication: pulumi.Input<inputs.StreamConnectionSnowflakeAuthentication>;
+}
+
+export interface StreamConnectionSnowflakeAuthentication {
+    /**
+     * Snowflake account identifier.
+     */
+    account: pulumi.Input<string>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Private key of the service user's key pair. The key is sent in requests but is **never persisted to the Terraform state**. Requires Terraform 1.11 or later. Atlas never returns the stored key: to change it, set `privateKeyWo` and bump `privateKeyWoVersion`; to keep the stored key on update, leave them unchanged.
+     */
+    privateKeyWo?: pulumi.Input<string | undefined>;
+    /**
+     * Version of the Snowflake private key used as a rotation trigger, since the write-only value itself is not stored. Change this number (e.g. increment it) whenever `privateKeyWo` changes.
+     *
+     * > **NOTE:** Changing `catalogUrl` requires setting `privateKeyWo` again, because Atlas rejects a blank private key when the catalog URL changes. Bump `privateKeyWoVersion` only when the private key itself changes.
+     */
+    privateKeyWoVersion?: pulumi.Input<number | undefined>;
+    role: pulumi.Input<string>;
+    /**
+     * Snowflake service user.
+     */
+    user: pulumi.Input<string>;
 }
 
 export interface StreamConnectionTimeouts {

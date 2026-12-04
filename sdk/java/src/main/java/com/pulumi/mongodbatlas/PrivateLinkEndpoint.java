@@ -107,11 +107,13 @@ import javax.annotation.Nullable;
  * 
  * ## Import
  * 
- * Private Endpoint Service can be imported using project ID, private link ID, provider name and region, in the format `{project_id}-{private_link_id}-{provider_name}-{region}`, e.g.
+ * Private Endpoint Service can be imported using project ID, private link ID, provider name and region (the region is the last part and may contain hyphens, e.g. `us-east-1`), in the format `{project_id}/{private_link_id}/{provider_name}/{region}`.
  * 
  * ```sh
- * $ pulumi import mongodbatlas:index/privateLinkEndpoint:PrivateLinkEndpoint this 1112222b3bf99403840e8934-3242342343112-AWS-us-east-1
+ * $ pulumi import mongodbatlas:index/privateLinkEndpoint:PrivateLinkEndpoint this 1112222b3bf99403840e8934/3242342343112/AWS/us-east-1
  * ```
+ * 
+ * The legacy `{project_id}-{private_link_id}-{provider_name}-{region}` format is still accepted but deprecated.
  * 
  * For more information, see:
  * - [MongoDB API Private Endpoint Service](https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-creategroupprivateendpointendpointservice) for detailed arguments and attributes.

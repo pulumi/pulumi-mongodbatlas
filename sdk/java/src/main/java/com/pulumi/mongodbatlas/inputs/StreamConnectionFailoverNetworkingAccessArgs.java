@@ -16,14 +16,14 @@ public final class StreamConnectionFailoverNetworkingAccessArgs extends com.pulu
     public static final StreamConnectionFailoverNetworkingAccessArgs Empty = new StreamConnectionFailoverNetworkingAccessArgs();
 
     /**
-     * Reserved. Will be used by `PRIVATE_LINK` connection type.
+     * Reserved. Will be used by `PRIVATE_LINK` connection type. Setting this field with any other networking access type returns a validation error.
      * 
      */
     @Import(name="connectionId")
     private @Nullable Output<String> connectionId;
 
     /**
-     * @return Reserved. Will be used by `PRIVATE_LINK` connection type.
+     * @return Reserved. Will be used by `PRIVATE_LINK` connection type. Setting this field with any other networking access type returns a validation error.
      * 
      */
     public Optional<Output<String>> connectionId() {
@@ -103,7 +103,7 @@ public final class StreamConnectionFailoverNetworkingAccessArgs extends com.pulu
         }
 
         /**
-         * @param connectionId Reserved. Will be used by `PRIVATE_LINK` connection type.
+         * @param connectionId Reserved. Will be used by `PRIVATE_LINK` connection type. Setting this field with any other networking access type returns a validation error.
          * 
          * @return builder
          * 
@@ -114,7 +114,7 @@ public final class StreamConnectionFailoverNetworkingAccessArgs extends com.pulu
         }
 
         /**
-         * @param connectionId Reserved. Will be used by `PRIVATE_LINK` connection type.
+         * @param connectionId Reserved. Will be used by `PRIVATE_LINK` connection type. Setting this field with any other networking access type returns a validation error.
          * 
          * @return builder
          * 

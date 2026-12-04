@@ -30,6 +30,8 @@ import javax.annotation.Nullable;
  * 
  * ### S
  * 
+ * ### Kafka with PLAIN authentication
+ * 
  * <pre>
  * {@code
  * package generated_program;
@@ -112,6 +114,118 @@ import javax.annotation.Nullable;
  *                 .build())
  *             .security(StreamConnectionFailoverSecurityArgs.builder()
  *                 .protocol("SASL_SSL")
+ *                 .build())
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
+ * ### Kafka with AWS MSK IAM authentication
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.mongodbatlas.StreamWorkspace;
+ * import com.pulumi.mongodbatlas.StreamWorkspaceArgs;
+ * import com.pulumi.mongodbatlas.inputs.StreamWorkspaceDataProcessRegionArgs;
+ * import com.pulumi.mongodbatlas.inputs.StreamWorkspaceFailoverRegionArgs;
+ * import com.pulumi.mongodbatlas.inputs.StreamWorkspaceStreamConfigArgs;
+ * import com.pulumi.mongodbatlas.StreamConnection;
+ * import com.pulumi.mongodbatlas.StreamConnectionArgs;
+ * import com.pulumi.mongodbatlas.inputs.StreamConnectionAuthenticationArgs;
+ * import com.pulumi.mongodbatlas.inputs.StreamConnectionAuthenticationAwsArgs;
+ * import com.pulumi.mongodbatlas.inputs.StreamConnectionSecurityArgs;
+ * import com.pulumi.mongodbatlas.inputs.StreamConnectionNetworkingArgs;
+ * import com.pulumi.mongodbatlas.inputs.StreamConnectionNetworkingAccessArgs;
+ * import com.pulumi.mongodbatlas.StreamConnectionFailover;
+ * import com.pulumi.mongodbatlas.StreamConnectionFailoverArgs;
+ * import com.pulumi.mongodbatlas.inputs.StreamConnectionFailoverAuthenticationArgs;
+ * import com.pulumi.mongodbatlas.inputs.StreamConnectionFailoverAuthenticationAwsArgs;
+ * import com.pulumi.mongodbatlas.inputs.StreamConnectionFailoverSecurityArgs;
+ * import com.pulumi.mongodbatlas.inputs.StreamConnectionFailoverNetworkingArgs;
+ * import com.pulumi.mongodbatlas.inputs.StreamConnectionFailoverNetworkingAccessArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         // Create a stream workspace with a failover region and an Amazon MSK connection that authenticates with `AWS_MSK_IAM` in both the default and failover regions.
+ *         var example = new StreamWorkspace("example", StreamWorkspaceArgs.builder()
+ *             .projectId(projectId)
+ *             .workspaceName("workspace-with-failover-iam")
+ *             .dataProcessRegion(StreamWorkspaceDataProcessRegionArgs.builder()
+ *                 .region("VIRGINIA_USA")
+ *                 .cloudProvider("AWS")
+ *                 .build())
+ *             .failoverRegions(StreamWorkspaceFailoverRegionArgs.builder()
+ *                 .region("DUBLIN_IRL")
+ *                 .cloudProvider("AWS")
+ *                 .build())
+ *             .streamConfig(StreamWorkspaceStreamConfigArgs.builder()
+ *                 .tier("SP10")
+ *                 .build())
+ *             .build());
+ * 
+ *         // The primary (default-region) stream connection. The IAM role must already be registered
+ *         // through Atlas Cloud Provider Access so that Atlas can assume it.
+ *         var exampleStreamConnection = new StreamConnection("exampleStreamConnection", StreamConnectionArgs.builder()
+ *             .projectId(projectId)
+ *             .workspaceName(example.workspaceName())
+ *             .connectionName("KafkaIAMConnection")
+ *             .type("Kafka")
+ *             .bootstrapServers(bootstrapServers)
+ *             .authentication(StreamConnectionAuthenticationArgs.builder()
+ *                 .mechanism("AWS_MSK_IAM")
+ *                 .aws(StreamConnectionAuthenticationAwsArgs.builder()
+ *                     .roleArn(kafkaIamRoleArn)
+ *                     .build())
+ *                 .build())
+ *             .security(StreamConnectionSecurityArgs.builder()
+ *                 .protocol("SASL_SSL")
+ *                 .build())
+ *             .networking(StreamConnectionNetworkingArgs.builder()
+ *                 .access(StreamConnectionNetworkingAccessArgs.builder()
+ *                     .type("PUBLIC")
+ *                     .build())
+ *                 .build())
+ *             .build());
+ * 
+ *         // A failover connection shares the primary connection's name and authenticates to the MSK cluster
+ *         // in the failover region with the same IAM role.
+ *         var exampleStreamConnectionFailover = new StreamConnectionFailover("exampleStreamConnectionFailover", StreamConnectionFailoverArgs.builder()
+ *             .projectId(projectId)
+ *             .workspaceName(example.workspaceName())
+ *             .connectionName(exampleStreamConnection.connectionName())
+ *             .region("DUBLIN_IRL")
+ *             .type("Kafka")
+ *             .bootstrapServers(failoverBootstrapServers)
+ *             .authentication(StreamConnectionFailoverAuthenticationArgs.builder()
+ *                 .mechanism("AWS_MSK_IAM")
+ *                 .aws(StreamConnectionFailoverAuthenticationAwsArgs.builder()
+ *                     .roleArn(kafkaIamRoleArn)
+ *                     .build())
+ *                 .build())
+ *             .security(StreamConnectionFailoverSecurityArgs.builder()
+ *                 .protocol("SASL_SSL")
+ *                 .build())
+ *             .networking(StreamConnectionFailoverNetworkingArgs.builder()
+ *                 .access(StreamConnectionFailoverNetworkingAccessArgs.builder()
+ *                     .type("PUBLIC")
+ *                     .build())
  *                 .build())
  *             .build());
  * 

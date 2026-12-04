@@ -12,7 +12,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class StreamConnectionFailoverNetworkingAccess {
     /**
-     * @return Reserved. Will be used by `PRIVATE_LINK` connection type.
+     * @return Reserved. Will be used by `PRIVATE_LINK` connection type. Setting this field with any other networking access type returns a validation error.
      * 
      */
     private @Nullable String connectionId;
@@ -34,7 +34,7 @@ public final class StreamConnectionFailoverNetworkingAccess {
 
     private StreamConnectionFailoverNetworkingAccess() {}
     /**
-     * @return Reserved. Will be used by `PRIVATE_LINK` connection type.
+     * @return Reserved. Will be used by `PRIVATE_LINK` connection type. Setting this field with any other networking access type returns a validation error.
      * 
      */
     public Optional<String> connectionId() {

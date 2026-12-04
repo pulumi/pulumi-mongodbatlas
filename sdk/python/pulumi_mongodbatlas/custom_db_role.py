@@ -282,11 +282,13 @@ class CustomDbRole(pulumi.CustomResource):
 
         ## Import
 
-        Database users can be imported using project ID and username, in the format `PROJECTID-ROLENAME`, e.g.
+        Database users can be imported using project ID and role name, in the format `{project_id}/{role_name}`, e.g.
 
         ```sh
-        $ pulumi import mongodbatlas:index/customDbRole:CustomDbRole my_role 1112222b3bf99403840e8934-MyCustomRole
+        $ pulumi import mongodbatlas:index/customDbRole:CustomDbRole my_role 1112222b3bf99403840e8934/MyCustomRole
         ```
+
+        The legacy `{project_id}-{role_name}` format is still accepted but deprecated.
 
         For more information see: [MongoDB Atlas API Reference.](https://www.mongodb.com/docs/atlas/reference/api/custom-roles/)
 
@@ -406,11 +408,13 @@ class CustomDbRole(pulumi.CustomResource):
 
         ## Import
 
-        Database users can be imported using project ID and username, in the format `PROJECTID-ROLENAME`, e.g.
+        Database users can be imported using project ID and role name, in the format `{project_id}/{role_name}`, e.g.
 
         ```sh
-        $ pulumi import mongodbatlas:index/customDbRole:CustomDbRole my_role 1112222b3bf99403840e8934-MyCustomRole
+        $ pulumi import mongodbatlas:index/customDbRole:CustomDbRole my_role 1112222b3bf99403840e8934/MyCustomRole
         ```
+
+        The legacy `{project_id}-{role_name}` format is still accepted but deprecated.
 
         For more information see: [MongoDB Atlas API Reference.](https://www.mongodb.com/docs/atlas/reference/api/custom-roles/)
 

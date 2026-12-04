@@ -18,7 +18,7 @@ namespace Pulumi.Mongodbatlas.Outputs
         /// </summary>
         public readonly Outputs.GetStreamConnectionAuthenticationAwsResult Aws;
         /// <summary>
-        /// Public identifier for the Kafka client.
+        /// OAuth client ID of the Databricks service principal.
         /// </summary>
         public readonly string ClientId;
         /// <summary>

@@ -226,7 +226,7 @@ namespace Pulumi.Mongodbatlas
     public sealed class GetStreamConnectionResult
     {
         /// <summary>
-        /// User credentials required to connect to a Kafka cluster. Includes the authentication type, as well as the parameters for that authentication mode. See authentication.
+        /// Credentials of the Snowflake service user used to authenticate to the Snowflake Horizon catalog. See Snowflake Authentication.
         /// </summary>
         public readonly Outputs.GetStreamConnectionAuthenticationResult Authentication;
         /// <summary>
@@ -242,6 +242,14 @@ namespace Pulumi.Mongodbatlas
         /// </summary>
         public readonly string BootstrapServers;
         /// <summary>
+        /// Catalog system the connection points at. Values include `DATABRICKS_UNITY` or `SNOWFLAKE_HORIZON`. Cannot change after it's created.
+        /// </summary>
+        public readonly string CatalogProvider;
+        /// <summary>
+        /// Base HTTPS URL of the catalog on the provider's domain.
+        /// </summary>
+        public readonly string CatalogUrl;
+        /// <summary>
         /// Name of the cluster configured for this connection.
         /// </summary>
         public readonly string ClusterName;
@@ -250,12 +258,16 @@ namespace Pulumi.Mongodbatlas
         /// </summary>
         public readonly string ClusterProjectId;
         /// <summary>
-        /// A map of Kafka key-value pairs for optional configuration. This is a flat object, and keys can have '.' characters.
+        /// Map of Kafka key-value pairs for optional configuration. This object is flat, and keys can have '.' characters.
         /// </summary>
         public readonly ImmutableDictionary<string, string> Config;
         public readonly string ConnectionName;
         /// <summary>
-        /// The name of a Built in or Custom DB Role to connect to an Atlas Cluster. See DBRoleToExecute.
+        /// Databricks settings for the connection. Set only when `CatalogProvider` is `DATABRICKS_UNITY`. See Databricks.
+        /// </summary>
+        public readonly Outputs.GetStreamConnectionDatabricksResult Databricks;
+        /// <summary>
+        /// Name of a built-in or custom DB Role to connect to a MongoDB Cloud Cluster. See DBRoleToExecute.
         /// </summary>
         public readonly Outputs.GetStreamConnectionDbRoleToExecuteResult DbRoleToExecute;
         /// <summary>
@@ -291,6 +303,10 @@ namespace Pulumi.Mongodbatlas
         /// </summary>
         public readonly Outputs.GetStreamConnectionSecurityResult Security;
         /// <summary>
+        /// Snowflake settings for the connection. Set only when `CatalogProvider` is `SNOWFLAKE_HORIZON`. See Snowflake.
+        /// </summary>
+        public readonly Outputs.GetStreamConnectionSnowflakeResult Snowflake;
+        /// <summary>
         /// Authentication type discriminator. Specifies the authentication mechanism for Confluent Schema Registry. Valid values are `USER_INFO` or `SASL_INHERIT`.
         /// * `USER_INFO` - Uses username and password authentication for Confluent Schema Registry.
         /// * `SASL_INHERIT` - Inherits the authentication configuration from Kafka for the Confluent Schema Registry.
@@ -312,6 +328,10 @@ namespace Pulumi.Mongodbatlas
 
             string bootstrapServers,
 
+            string catalogProvider,
+
+            string catalogUrl,
+
             string clusterName,
 
             string clusterProjectId,
@@ -319,6 +339,8 @@ namespace Pulumi.Mongodbatlas
             ImmutableDictionary<string, string> config,
 
             string connectionName,
+
+            Outputs.GetStreamConnectionDatabricksResult databricks,
 
             Outputs.GetStreamConnectionDbRoleToExecuteResult dbRoleToExecute,
 
@@ -342,6 +364,8 @@ namespace Pulumi.Mongodbatlas
 
             Outputs.GetStreamConnectionSecurityResult security,
 
+            Outputs.GetStreamConnectionSnowflakeResult snowflake,
+
             string type,
 
             string url,
@@ -352,10 +376,13 @@ namespace Pulumi.Mongodbatlas
             Aws = aws;
             Azure = azure;
             BootstrapServers = bootstrapServers;
+            CatalogProvider = catalogProvider;
+            CatalogUrl = catalogUrl;
             ClusterName = clusterName;
             ClusterProjectId = clusterProjectId;
             Config = config;
             ConnectionName = connectionName;
+            Databricks = databricks;
             DbRoleToExecute = dbRoleToExecute;
             Gcp = gcp;
             Headers = headers;
@@ -369,6 +396,7 @@ namespace Pulumi.Mongodbatlas
             SchemaRegistryProvider = schemaRegistryProvider;
             SchemaRegistryUrls = schemaRegistryUrls;
             Security = security;
+            Snowflake = snowflake;
             Type = type;
             Url = url;
             WorkspaceName = workspaceName;

@@ -354,6 +354,54 @@ import * as utilities from "./utilities";
  * });
  * ```
  *
+ * ### Example Iceberg Data Catalog Connection (Databricks Unity)
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as mongodbatlas from "@pulumi/mongodbatlas";
+ *
+ * const exampleDataCatalogDatabricks = new mongodbatlas.StreamConnection("example_data_catalog_databricks", {
+ *     projectId: projectId,
+ *     workspaceName: example.workspaceName,
+ *     connectionName: "IcebergCatalogDatabricks",
+ *     type: "DataCatalog",
+ *     catalogProvider: "DATABRICKS_UNITY",
+ *     catalogUrl: "https://accounts.cloud.databricks.com",
+ *     databricks: {
+ *         authentication: {
+ *             clientId: databricksClientId,
+ *             clientSecretWo: databricksClientSecret,
+ *             clientSecretWoVersion: 1,
+ *         },
+ *     },
+ * });
+ * ```
+ *
+ * ### Example Iceberg Data Catalog Connection (Snowflake Horizon)
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as mongodbatlas from "@pulumi/mongodbatlas";
+ *
+ * const exampleDataCatalogSnowflake = new mongodbatlas.StreamConnection("example_data_catalog_snowflake", {
+ *     projectId: projectId,
+ *     workspaceName: example.workspaceName,
+ *     connectionName: "IcebergCatalogSnowflake",
+ *     type: "DataCatalog",
+ *     catalogProvider: "SNOWFLAKE_HORIZON",
+ *     catalogUrl: "https://myorg-myaccount.snowflakecomputing.com",
+ *     snowflake: {
+ *         authentication: {
+ *             account: "myorg-myaccount",
+ *             user: snowflakeUser,
+ *             role: "ADMIN",
+ *             privateKeyWo: snowflakePrivateKey,
+ *             privateKeyWoVersion: 1,
+ *         },
+ *     },
+ * });
+ * ```
+ *
  * ### Example Usage with Stream Processor
  *
  * When using a stream connection with a stream processor, the connection must be fully provisioned before the processor can be created. The provider automatically waits for connections to be ready after creation or updates. The example below shows a typical pattern:
@@ -414,11 +462,13 @@ import * as utilities from "./utilities";
  *
  * ## Import
  *
- * You can import a stream connection resource using the workspace name, project ID, and connection name. The format must be `WORKSPACE_NAME-PROJECT_ID-CONNECTION_NAME`. For example:
+ * You can import a stream connection resource using the project ID, workspace name, and connection name. The format must be `{project_id}/{workspace_name}/{connection_name}`. For example:
  *
  * ```sh
- * $ pulumi import mongodbatlas:index/streamConnection:StreamConnection test "DefaultInstance-12251446ae5f3f6ec7968b13-NewConnection"
+ * $ pulumi import mongodbatlas:index/streamConnection:StreamConnection test "12251446ae5f3f6ec7968b13/DefaultInstance/NewConnection"
  * ```
+ *
+ * The legacy `{workspace_name}-{project_id}-{connection_name}` format is still accepted but deprecated.
  *
  * To learn more, see: [MongoDB Atlas API - Stream Connection](https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-createstreamconnection) Documentation.
  * The Terraform Provider Examples Section also contains details on the overall support for Atlas Streams Processing in Terraform.
@@ -466,6 +516,8 @@ export class StreamConnection extends pulumi.CustomResource {
     declare public readonly aws: pulumi.Output<outputs.StreamConnectionAws | undefined>;
     declare public readonly azure: pulumi.Output<outputs.StreamConnectionAzure | undefined>;
     declare public readonly bootstrapServers: pulumi.Output<string | undefined>;
+    declare public readonly catalogProvider: pulumi.Output<string | undefined>;
+    declare public readonly catalogUrl: pulumi.Output<string | undefined>;
     declare public readonly clusterName: pulumi.Output<string | undefined>;
     declare public readonly clusterProjectId: pulumi.Output<string | undefined>;
     declare public readonly config: pulumi.Output<{[key: string]: string} | undefined>;
@@ -473,6 +525,7 @@ export class StreamConnection extends pulumi.CustomResource {
      * Label that identifies the stream connection. In the case of the Sample type, this is the name of the sample source.
      */
     declare public readonly connectionName: pulumi.Output<string>;
+    declare public readonly databricks: pulumi.Output<outputs.StreamConnectionDatabricks | undefined>;
     declare public readonly dbRoleToExecute: pulumi.Output<outputs.StreamConnectionDbRoleToExecute | undefined>;
     declare public readonly gcp: pulumi.Output<outputs.StreamConnectionGcp | undefined>;
     declare public readonly headers: pulumi.Output<{[key: string]: string} | undefined>;
@@ -491,9 +544,10 @@ export class StreamConnection extends pulumi.CustomResource {
     declare public readonly schemaRegistryProvider: pulumi.Output<string | undefined>;
     declare public readonly schemaRegistryUrls: pulumi.Output<string[] | undefined>;
     declare public readonly security: pulumi.Output<outputs.StreamConnectionSecurity | undefined>;
+    declare public readonly snowflake: pulumi.Output<outputs.StreamConnectionSnowflake | undefined>;
     declare public readonly timeouts: pulumi.Output<outputs.StreamConnectionTimeouts | undefined>;
     /**
-     * Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
+     * Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `DataCatalog`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
      */
     declare public readonly type: pulumi.Output<string>;
     declare public readonly url: pulumi.Output<string | undefined>;
@@ -519,10 +573,13 @@ export class StreamConnection extends pulumi.CustomResource {
             resourceInputs["aws"] = state?.aws;
             resourceInputs["azure"] = state?.azure;
             resourceInputs["bootstrapServers"] = state?.bootstrapServers;
+            resourceInputs["catalogProvider"] = state?.catalogProvider;
+            resourceInputs["catalogUrl"] = state?.catalogUrl;
             resourceInputs["clusterName"] = state?.clusterName;
             resourceInputs["clusterProjectId"] = state?.clusterProjectId;
             resourceInputs["config"] = state?.config;
             resourceInputs["connectionName"] = state?.connectionName;
+            resourceInputs["databricks"] = state?.databricks;
             resourceInputs["dbRoleToExecute"] = state?.dbRoleToExecute;
             resourceInputs["gcp"] = state?.gcp;
             resourceInputs["headers"] = state?.headers;
@@ -533,6 +590,7 @@ export class StreamConnection extends pulumi.CustomResource {
             resourceInputs["schemaRegistryProvider"] = state?.schemaRegistryProvider;
             resourceInputs["schemaRegistryUrls"] = state?.schemaRegistryUrls;
             resourceInputs["security"] = state?.security;
+            resourceInputs["snowflake"] = state?.snowflake;
             resourceInputs["timeouts"] = state?.timeouts;
             resourceInputs["type"] = state?.type;
             resourceInputs["url"] = state?.url;
@@ -552,10 +610,13 @@ export class StreamConnection extends pulumi.CustomResource {
             resourceInputs["aws"] = args?.aws;
             resourceInputs["azure"] = args?.azure;
             resourceInputs["bootstrapServers"] = args?.bootstrapServers;
+            resourceInputs["catalogProvider"] = args?.catalogProvider;
+            resourceInputs["catalogUrl"] = args?.catalogUrl;
             resourceInputs["clusterName"] = args?.clusterName;
             resourceInputs["clusterProjectId"] = args?.clusterProjectId;
             resourceInputs["config"] = args?.config;
             resourceInputs["connectionName"] = args?.connectionName;
+            resourceInputs["databricks"] = args?.databricks;
             resourceInputs["dbRoleToExecute"] = args?.dbRoleToExecute;
             resourceInputs["gcp"] = args?.gcp;
             resourceInputs["headers"] = args?.headers;
@@ -566,6 +627,7 @@ export class StreamConnection extends pulumi.CustomResource {
             resourceInputs["schemaRegistryProvider"] = args?.schemaRegistryProvider;
             resourceInputs["schemaRegistryUrls"] = args?.schemaRegistryUrls;
             resourceInputs["security"] = args?.security;
+            resourceInputs["snowflake"] = args?.snowflake;
             resourceInputs["timeouts"] = args?.timeouts;
             resourceInputs["type"] = args?.type;
             resourceInputs["url"] = args?.url;
@@ -584,6 +646,8 @@ export interface StreamConnectionState {
     aws?: pulumi.Input<inputs.StreamConnectionAws | undefined>;
     azure?: pulumi.Input<inputs.StreamConnectionAzure | undefined>;
     bootstrapServers?: pulumi.Input<string | undefined>;
+    catalogProvider?: pulumi.Input<string | undefined>;
+    catalogUrl?: pulumi.Input<string | undefined>;
     clusterName?: pulumi.Input<string | undefined>;
     clusterProjectId?: pulumi.Input<string | undefined>;
     config?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
@@ -591,6 +655,7 @@ export interface StreamConnectionState {
      * Label that identifies the stream connection. In the case of the Sample type, this is the name of the sample source.
      */
     connectionName?: pulumi.Input<string | undefined>;
+    databricks?: pulumi.Input<inputs.StreamConnectionDatabricks | undefined>;
     dbRoleToExecute?: pulumi.Input<inputs.StreamConnectionDbRoleToExecute | undefined>;
     gcp?: pulumi.Input<inputs.StreamConnectionGcp | undefined>;
     headers?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
@@ -609,9 +674,10 @@ export interface StreamConnectionState {
     schemaRegistryProvider?: pulumi.Input<string | undefined>;
     schemaRegistryUrls?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     security?: pulumi.Input<inputs.StreamConnectionSecurity | undefined>;
+    snowflake?: pulumi.Input<inputs.StreamConnectionSnowflake | undefined>;
     timeouts?: pulumi.Input<inputs.StreamConnectionTimeouts | undefined>;
     /**
-     * Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
+     * Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `DataCatalog`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
      */
     type?: pulumi.Input<string | undefined>;
     url?: pulumi.Input<string | undefined>;
@@ -629,6 +695,8 @@ export interface StreamConnectionArgs {
     aws?: pulumi.Input<inputs.StreamConnectionAws | undefined>;
     azure?: pulumi.Input<inputs.StreamConnectionAzure | undefined>;
     bootstrapServers?: pulumi.Input<string | undefined>;
+    catalogProvider?: pulumi.Input<string | undefined>;
+    catalogUrl?: pulumi.Input<string | undefined>;
     clusterName?: pulumi.Input<string | undefined>;
     clusterProjectId?: pulumi.Input<string | undefined>;
     config?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
@@ -636,6 +704,7 @@ export interface StreamConnectionArgs {
      * Label that identifies the stream connection. In the case of the Sample type, this is the name of the sample source.
      */
     connectionName: pulumi.Input<string>;
+    databricks?: pulumi.Input<inputs.StreamConnectionDatabricks | undefined>;
     dbRoleToExecute?: pulumi.Input<inputs.StreamConnectionDbRoleToExecute | undefined>;
     gcp?: pulumi.Input<inputs.StreamConnectionGcp | undefined>;
     headers?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
@@ -654,9 +723,10 @@ export interface StreamConnectionArgs {
     schemaRegistryProvider?: pulumi.Input<string | undefined>;
     schemaRegistryUrls?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     security?: pulumi.Input<inputs.StreamConnectionSecurity | undefined>;
+    snowflake?: pulumi.Input<inputs.StreamConnectionSnowflake | undefined>;
     timeouts?: pulumi.Input<inputs.StreamConnectionTimeouts | undefined>;
     /**
-     * Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
+     * Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `DataCatalog`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
      */
     type: pulumi.Input<string>;
     url?: pulumi.Input<string | undefined>;

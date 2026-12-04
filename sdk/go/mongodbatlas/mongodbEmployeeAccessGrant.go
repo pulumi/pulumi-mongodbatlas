@@ -59,7 +59,9 @@ import (
 //
 // ## Import
 //
-// The resource can be imported using project ID and cluster name, in the format `PROJECTID-CLUSTERNAME`, e.g.
+// The resource can be imported using project ID and cluster name, in the format `{project_id}/{cluster_name}`, e.g.
+//
+// The legacy `{project_id}-{cluster_name}` format is still accepted but deprecated.
 //
 // For more information see: [MongoDB Employee Access Grant API doc](https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-grantmongodbemployeeaccess).
 type MongodbEmployeeAccessGrant struct {

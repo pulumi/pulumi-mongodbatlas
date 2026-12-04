@@ -18,6 +18,8 @@ namespace Pulumi.Mongodbatlas
     /// 
     /// ### S
     /// 
+    /// ### Kafka with PLAIN authentication
+    /// 
     /// ```csharp
     /// using System.Collections.Generic;
     /// using System.Linq;
@@ -88,6 +90,104 @@ namespace Pulumi.Mongodbatlas
     ///         Security = new Mongodbatlas.Inputs.StreamConnectionFailoverSecurityArgs
     ///         {
     ///             Protocol = "SASL_SSL",
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ### Kafka with AWS MSK IAM authentication
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Mongodbatlas = Pulumi.Mongodbatlas;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     // Create a stream workspace with a failover region and an Amazon MSK connection that authenticates with `AWS_MSK_IAM` in both the default and failover regions.
+    ///     var example = new Mongodbatlas.StreamWorkspace("example", new()
+    ///     {
+    ///         ProjectId = projectId,
+    ///         WorkspaceName = "workspace-with-failover-iam",
+    ///         DataProcessRegion = new Mongodbatlas.Inputs.StreamWorkspaceDataProcessRegionArgs
+    ///         {
+    ///             Region = "VIRGINIA_USA",
+    ///             CloudProvider = "AWS",
+    ///         },
+    ///         FailoverRegions = new[]
+    ///         {
+    ///             new Mongodbatlas.Inputs.StreamWorkspaceFailoverRegionArgs
+    ///             {
+    ///                 Region = "DUBLIN_IRL",
+    ///                 CloudProvider = "AWS",
+    ///             },
+    ///         },
+    ///         StreamConfig = new Mongodbatlas.Inputs.StreamWorkspaceStreamConfigArgs
+    ///         {
+    ///             Tier = "SP10",
+    ///         },
+    ///     });
+    /// 
+    ///     // The primary (default-region) stream connection. The IAM role must already be registered
+    ///     // through Atlas Cloud Provider Access so that Atlas can assume it.
+    ///     var exampleStreamConnection = new Mongodbatlas.StreamConnection("example", new()
+    ///     {
+    ///         ProjectId = projectId,
+    ///         WorkspaceName = example.WorkspaceName,
+    ///         ConnectionName = "KafkaIAMConnection",
+    ///         Type = "Kafka",
+    ///         BootstrapServers = bootstrapServers,
+    ///         Authentication = new Mongodbatlas.Inputs.StreamConnectionAuthenticationArgs
+    ///         {
+    ///             Mechanism = "AWS_MSK_IAM",
+    ///             Aws = new Mongodbatlas.Inputs.StreamConnectionAuthenticationAwsArgs
+    ///             {
+    ///                 RoleArn = kafkaIamRoleArn,
+    ///             },
+    ///         },
+    ///         Security = new Mongodbatlas.Inputs.StreamConnectionSecurityArgs
+    ///         {
+    ///             Protocol = "SASL_SSL",
+    ///         },
+    ///         Networking = new Mongodbatlas.Inputs.StreamConnectionNetworkingArgs
+    ///         {
+    ///             Access = new Mongodbatlas.Inputs.StreamConnectionNetworkingAccessArgs
+    ///             {
+    ///                 Type = "PUBLIC",
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    ///     // A failover connection shares the primary connection's name and authenticates to the MSK cluster
+    ///     // in the failover region with the same IAM role.
+    ///     var exampleStreamConnectionFailover = new Mongodbatlas.StreamConnectionFailover("example", new()
+    ///     {
+    ///         ProjectId = projectId,
+    ///         WorkspaceName = example.WorkspaceName,
+    ///         ConnectionName = exampleStreamConnection.ConnectionName,
+    ///         Region = "DUBLIN_IRL",
+    ///         Type = "Kafka",
+    ///         BootstrapServers = failoverBootstrapServers,
+    ///         Authentication = new Mongodbatlas.Inputs.StreamConnectionFailoverAuthenticationArgs
+    ///         {
+    ///             Mechanism = "AWS_MSK_IAM",
+    ///             Aws = new Mongodbatlas.Inputs.StreamConnectionFailoverAuthenticationAwsArgs
+    ///             {
+    ///                 RoleArn = kafkaIamRoleArn,
+    ///             },
+    ///         },
+    ///         Security = new Mongodbatlas.Inputs.StreamConnectionFailoverSecurityArgs
+    ///         {
+    ///             Protocol = "SASL_SSL",
+    ///         },
+    ///         Networking = new Mongodbatlas.Inputs.StreamConnectionFailoverNetworkingArgs
+    ///         {
+    ///             Access = new Mongodbatlas.Inputs.StreamConnectionFailoverNetworkingAccessArgs
+    ///             {
+    ///                 Type = "PUBLIC",
+    ///             },
     ///         },
     ///     });
     /// 

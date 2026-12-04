@@ -50,11 +50,13 @@ namespace Pulumi.Mongodbatlas
     /// 
     /// ## Import
     /// 
-    /// You can import stream instance resource using the project ID and instance name, in the format `PROJECT_ID-INSTANCE_NAME`. For example:
+    /// You can import stream instance resource using the project ID and instance name, in the format `{project_id}/{instance_name}`. For example:
     /// 
     /// ```sh
-    /// $ pulumi import mongodbatlas:index/streamInstance:StreamInstance test 650972848269185c55f40ca1-InstanceName
+    /// $ pulumi import mongodbatlas:index/streamInstance:StreamInstance test 650972848269185c55f40ca1/InstanceName
     /// ```
+    /// 
+    /// The legacy `{project_id}-{instance_name}` format is still accepted but deprecated.
     /// 
     /// To learn more, see: [MongoDB Atlas API - Stream Instance](https://www.mongodb.com/docs/atlas/reference/api-resources-spec/#tag/Streams/operation/createStreamInstance) Documentation.
     /// The Terraform Provider Examples Section also contains details on the overall support for Atlas Streams Processing in Terraform.

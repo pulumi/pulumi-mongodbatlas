@@ -250,11 +250,13 @@ import (
 //
 // ## Import
 //
-// Network Peering Connections can be imported using project ID and network peering id, in the format `PROJECTID-PEERID-PROVIDERNAME`, e.g.
+// Network Peering Connections can be imported using project ID and network peering id, in the format `{project_id}/{peer_id}/{provider_name}`, e.g.
 //
 // ```sh
-// $ pulumi import mongodbatlas:index/networkPeering:NetworkPeering my_peering 1112222b3bf99403840e8934-5cbf563d87d9d67253be590a-AWS
+// $ pulumi import mongodbatlas:index/networkPeering:NetworkPeering my_peering 1112222b3bf99403840e8934/5cbf563d87d9d67253be590a/AWS
 // ```
+//
+// The legacy `{project_id}-{peer_id}-{provider_name}` format is still accepted but deprecated.
 //
 // Use the [MongoDB Atlas CLI][https://www.mongodb.com/docs/atlas/cli/current/command/atlas-networking-peering-list/#std-label-atlas-networking-peering-list] to obtain your `projectId` and `peeringId`. Attention gcp and azure users: The `atlas networking peering list` command returns only `AWS` peerings by default. You have to include the `--provider` parameter to list peerings for your cloud provider. Valid values are AWS, AZURE, or GCP.
 //

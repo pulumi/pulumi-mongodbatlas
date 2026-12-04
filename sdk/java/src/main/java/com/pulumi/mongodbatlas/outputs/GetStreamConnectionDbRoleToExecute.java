@@ -11,7 +11,7 @@ import java.util.Objects;
 @CustomType
 public final class GetStreamConnectionDbRoleToExecute {
     /**
-     * @return The name of the role to use. Can be a built in role or a custom role.
+     * @return Snowflake role the service user assumes.
      * 
      */
     private String role;
@@ -25,7 +25,7 @@ public final class GetStreamConnectionDbRoleToExecute {
 
     private GetStreamConnectionDbRoleToExecute() {}
     /**
-     * @return The name of the role to use. Can be a built in role or a custom role.
+     * @return Snowflake role the service user assumes.
      * 
      */
     public String role() {

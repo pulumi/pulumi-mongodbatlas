@@ -76,7 +76,7 @@ export interface GetStreamConnectionArgs {
  */
 export interface GetStreamConnectionResult {
     /**
-     * User credentials required to connect to a Kafka cluster. Includes the authentication type, as well as the parameters for that authentication mode. See authentication.
+     * Credentials of the Snowflake service user used to authenticate to the Snowflake Horizon catalog. See Snowflake Authentication.
      */
     readonly authentication: outputs.GetStreamConnectionAuthentication;
     /**
@@ -92,6 +92,14 @@ export interface GetStreamConnectionResult {
      */
     readonly bootstrapServers: string;
     /**
+     * Catalog system the connection points at. Values include `DATABRICKS_UNITY` or `SNOWFLAKE_HORIZON`. Cannot change after it's created.
+     */
+    readonly catalogProvider: string;
+    /**
+     * Base HTTPS URL of the catalog on the provider's domain.
+     */
+    readonly catalogUrl: string;
+    /**
      * Name of the cluster configured for this connection.
      */
     readonly clusterName: string;
@@ -100,12 +108,16 @@ export interface GetStreamConnectionResult {
      */
     readonly clusterProjectId: string;
     /**
-     * A map of Kafka key-value pairs for optional configuration. This is a flat object, and keys can have '.' characters.
+     * Map of Kafka key-value pairs for optional configuration. This object is flat, and keys can have '.' characters.
      */
     readonly config: {[key: string]: string};
     readonly connectionName: string;
     /**
-     * The name of a Built in or Custom DB Role to connect to an Atlas Cluster. See DBRoleToExecute.
+     * Databricks settings for the connection. Set only when `catalogProvider` is `DATABRICKS_UNITY`. See Databricks.
+     */
+    readonly databricks: outputs.GetStreamConnectionDatabricks;
+    /**
+     * Name of a built-in or custom DB Role to connect to a MongoDB Cloud Cluster. See DBRoleToExecute.
      */
     readonly dbRoleToExecute: outputs.GetStreamConnectionDbRoleToExecute;
     /**
@@ -142,6 +154,10 @@ export interface GetStreamConnectionResult {
      * Properties for the secure transport connection to Kafka. For SASL_SSL, this can include the trusted certificate to use. See security.
      */
     readonly security: outputs.GetStreamConnectionSecurity;
+    /**
+     * Snowflake settings for the connection. Set only when `catalogProvider` is `SNOWFLAKE_HORIZON`. See Snowflake.
+     */
+    readonly snowflake: outputs.GetStreamConnectionSnowflake;
     /**
      * Authentication type discriminator. Specifies the authentication mechanism for Confluent Schema Registry. Valid values are `USER_INFO` or `SASL_INHERIT`.
      * * `USER_INFO` - Uses username and password authentication for Confluent Schema Registry.

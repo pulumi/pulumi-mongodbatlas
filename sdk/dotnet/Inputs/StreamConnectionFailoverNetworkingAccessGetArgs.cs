@@ -13,7 +13,7 @@ namespace Pulumi.Mongodbatlas.Inputs
     public sealed class StreamConnectionFailoverNetworkingAccessGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Reserved. Will be used by `PRIVATE_LINK` connection type.
+        /// Reserved. Will be used by `PRIVATE_LINK` connection type. Setting this field with any other networking access type returns a validation error.
         /// </summary>
         [Input("connectionId")]
         public Input<string>? ConnectionId { get; set; }

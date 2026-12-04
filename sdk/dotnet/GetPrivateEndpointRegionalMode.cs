@@ -12,7 +12,7 @@ namespace Pulumi.Mongodbatlas
     public static class GetPrivateEndpointRegionalMode
     {
         /// <summary>
-        /// `PrivateEndpointRegionalMode` describes a Private Endpoint Regional Mode. This represents a Private Endpoint Regional Mode Connection that wants to retrieve settings of an Atlas project.
+        /// `mongodbatlas.PrivateEndpointRegionalMode` describes a Private Endpoint Regional Mode. This represents a Private Endpoint Regional Mode Connection that wants to retrieve settings of an Atlas project.
         /// 
         /// ## Example Usage
         /// 
@@ -20,18 +20,19 @@ namespace Pulumi.Mongodbatlas
         /// using System.Collections.Generic;
         /// using System.Linq;
         /// using Pulumi;
-        /// using Private = Pulumi.Private;
+        /// using Mongodbatlas = Pulumi.Mongodbatlas;
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
-        ///     var testEndpointRegionalMode = new Private.EndpointRegionalMode("test", new()
+        ///     var testPrivateEndpointRegionalMode = new Mongodbatlas.PrivateEndpointRegionalMode("test", new()
         ///     {
         ///         ProjectId = "&lt;PROJECT-ID&gt;",
+        ///         Enabled = true,
         ///     });
         /// 
-        ///     var test = Private.EndpointRegionalMode.Invoke(new()
+        ///     var test = Mongodbatlas.GetPrivateEndpointRegionalMode.Invoke(new()
         ///     {
-        ///         ProjectId = testEndpointRegionalMode.ProjectId,
+        ///         ProjectId = testPrivateEndpointRegionalMode.ProjectId,
         ///     });
         /// 
         /// });
@@ -41,7 +42,7 @@ namespace Pulumi.Mongodbatlas
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetPrivateEndpointRegionalModeResult>("mongodbatlas:index/getPrivateEndpointRegionalMode:getPrivateEndpointRegionalMode", args ?? new GetPrivateEndpointRegionalModeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// `PrivateEndpointRegionalMode` describes a Private Endpoint Regional Mode. This represents a Private Endpoint Regional Mode Connection that wants to retrieve settings of an Atlas project.
+        /// `mongodbatlas.PrivateEndpointRegionalMode` describes a Private Endpoint Regional Mode. This represents a Private Endpoint Regional Mode Connection that wants to retrieve settings of an Atlas project.
         /// 
         /// ## Example Usage
         /// 
@@ -49,18 +50,19 @@ namespace Pulumi.Mongodbatlas
         /// using System.Collections.Generic;
         /// using System.Linq;
         /// using Pulumi;
-        /// using Private = Pulumi.Private;
+        /// using Mongodbatlas = Pulumi.Mongodbatlas;
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
-        ///     var testEndpointRegionalMode = new Private.EndpointRegionalMode("test", new()
+        ///     var testPrivateEndpointRegionalMode = new Mongodbatlas.PrivateEndpointRegionalMode("test", new()
         ///     {
         ///         ProjectId = "&lt;PROJECT-ID&gt;",
+        ///         Enabled = true,
         ///     });
         /// 
-        ///     var test = Private.EndpointRegionalMode.Invoke(new()
+        ///     var test = Mongodbatlas.GetPrivateEndpointRegionalMode.Invoke(new()
         ///     {
-        ///         ProjectId = testEndpointRegionalMode.ProjectId,
+        ///         ProjectId = testPrivateEndpointRegionalMode.ProjectId,
         ///     });
         /// 
         /// });
@@ -70,7 +72,7 @@ namespace Pulumi.Mongodbatlas
             => global::Pulumi.Deployment.Instance.Invoke<GetPrivateEndpointRegionalModeResult>("mongodbatlas:index/getPrivateEndpointRegionalMode:getPrivateEndpointRegionalMode", args ?? new GetPrivateEndpointRegionalModeInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// `PrivateEndpointRegionalMode` describes a Private Endpoint Regional Mode. This represents a Private Endpoint Regional Mode Connection that wants to retrieve settings of an Atlas project.
+        /// `mongodbatlas.PrivateEndpointRegionalMode` describes a Private Endpoint Regional Mode. This represents a Private Endpoint Regional Mode Connection that wants to retrieve settings of an Atlas project.
         /// 
         /// ## Example Usage
         /// 
@@ -78,18 +80,19 @@ namespace Pulumi.Mongodbatlas
         /// using System.Collections.Generic;
         /// using System.Linq;
         /// using Pulumi;
-        /// using Private = Pulumi.Private;
+        /// using Mongodbatlas = Pulumi.Mongodbatlas;
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
-        ///     var testEndpointRegionalMode = new Private.EndpointRegionalMode("test", new()
+        ///     var testPrivateEndpointRegionalMode = new Mongodbatlas.PrivateEndpointRegionalMode("test", new()
         ///     {
         ///         ProjectId = "&lt;PROJECT-ID&gt;",
+        ///         Enabled = true,
         ///     });
         /// 
-        ///     var test = Private.EndpointRegionalMode.Invoke(new()
+        ///     var test = Mongodbatlas.GetPrivateEndpointRegionalMode.Invoke(new()
         ///     {
-        ///         ProjectId = testEndpointRegionalMode.ProjectId,
+        ///         ProjectId = testPrivateEndpointRegionalMode.ProjectId,
         ///     });
         /// 
         /// });
@@ -103,7 +106,7 @@ namespace Pulumi.Mongodbatlas
     public sealed class GetPrivateEndpointRegionalModeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Flag that indicates whether the regionalized private endpoitn setting is enabled for the project.
+        /// Flag that indicates whether the regionalized private endpoint setting is enabled for the project.
         /// </summary>
         [Input("enabled")]
         public bool? Enabled { get; set; }
@@ -123,7 +126,7 @@ namespace Pulumi.Mongodbatlas
     public sealed class GetPrivateEndpointRegionalModeInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Flag that indicates whether the regionalized private endpoitn setting is enabled for the project.
+        /// Flag that indicates whether the regionalized private endpoint setting is enabled for the project.
         /// </summary>
         [Input("enabled")]
         public Input<bool>? Enabled { get; set; }

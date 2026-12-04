@@ -507,6 +507,72 @@ namespace Pulumi.Mongodbatlas
     /// });
     /// ```
     /// 
+    /// ### Example Iceberg Data Catalog Connection (Databricks Unity)
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Mongodbatlas = Pulumi.Mongodbatlas;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var exampleDataCatalogDatabricks = new Mongodbatlas.StreamConnection("example_data_catalog_databricks", new()
+    ///     {
+    ///         ProjectId = projectId,
+    ///         WorkspaceName = example.WorkspaceName,
+    ///         ConnectionName = "IcebergCatalogDatabricks",
+    ///         Type = "DataCatalog",
+    ///         CatalogProvider = "DATABRICKS_UNITY",
+    ///         CatalogUrl = "https://accounts.cloud.databricks.com",
+    ///         Databricks = new Mongodbatlas.Inputs.StreamConnectionDatabricksArgs
+    ///         {
+    ///             Authentication = new Mongodbatlas.Inputs.StreamConnectionDatabricksAuthenticationArgs
+    ///             {
+    ///                 ClientId = databricksClientId,
+    ///                 ClientSecretWo = databricksClientSecret,
+    ///                 ClientSecretWoVersion = 1,
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ### Example Iceberg Data Catalog Connection (Snowflake Horizon)
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Mongodbatlas = Pulumi.Mongodbatlas;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var exampleDataCatalogSnowflake = new Mongodbatlas.StreamConnection("example_data_catalog_snowflake", new()
+    ///     {
+    ///         ProjectId = projectId,
+    ///         WorkspaceName = example.WorkspaceName,
+    ///         ConnectionName = "IcebergCatalogSnowflake",
+    ///         Type = "DataCatalog",
+    ///         CatalogProvider = "SNOWFLAKE_HORIZON",
+    ///         CatalogUrl = "https://myorg-myaccount.snowflakecomputing.com",
+    ///         Snowflake = new Mongodbatlas.Inputs.StreamConnectionSnowflakeArgs
+    ///         {
+    ///             Authentication = new Mongodbatlas.Inputs.StreamConnectionSnowflakeAuthenticationArgs
+    ///             {
+    ///                 Account = "myorg-myaccount",
+    ///                 User = snowflakeUser,
+    ///                 Role = "ADMIN",
+    ///                 PrivateKeyWo = snowflakePrivateKey,
+    ///                 PrivateKeyWoVersion = 1,
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
     /// ### Example Usage with Stream Processor
     /// 
     /// When using a stream connection with a stream processor, the connection must be fully provisioned before the processor can be created. The provider automatically waits for connections to be ready after creation or updates. The example below shows a typical pattern:
@@ -588,11 +654,13 @@ namespace Pulumi.Mongodbatlas
     /// 
     /// ## Import
     /// 
-    /// You can import a stream connection resource using the workspace name, project ID, and connection name. The format must be `WORKSPACE_NAME-PROJECT_ID-CONNECTION_NAME`. For example:
+    /// You can import a stream connection resource using the project ID, workspace name, and connection name. The format must be `{project_id}/{workspace_name}/{connection_name}`. For example:
     /// 
     /// ```sh
-    /// $ pulumi import mongodbatlas:index/streamConnection:StreamConnection test "DefaultInstance-12251446ae5f3f6ec7968b13-NewConnection"
+    /// $ pulumi import mongodbatlas:index/streamConnection:StreamConnection test "12251446ae5f3f6ec7968b13/DefaultInstance/NewConnection"
     /// ```
+    /// 
+    /// The legacy `{workspace_name}-{project_id}-{connection_name}` format is still accepted but deprecated.
     /// 
     /// To learn more, see: [MongoDB Atlas API - Stream Connection](https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-createstreamconnection) Documentation.
     /// The Terraform Provider Examples Section also contains details on the overall support for Atlas Streams Processing in Terraform.
@@ -612,6 +680,12 @@ namespace Pulumi.Mongodbatlas
         [Output("bootstrapServers")]
         public Output<string?> BootstrapServers { get; private set; } = null!;
 
+        [Output("catalogProvider")]
+        public Output<string?> CatalogProvider { get; private set; } = null!;
+
+        [Output("catalogUrl")]
+        public Output<string?> CatalogUrl { get; private set; } = null!;
+
         [Output("clusterName")]
         public Output<string?> ClusterName { get; private set; } = null!;
 
@@ -626,6 +700,9 @@ namespace Pulumi.Mongodbatlas
         /// </summary>
         [Output("connectionName")]
         public Output<string> ConnectionName { get; private set; } = null!;
+
+        [Output("databricks")]
+        public Output<Outputs.StreamConnectionDatabricks?> Databricks { get; private set; } = null!;
 
         [Output("dbRoleToExecute")]
         public Output<Outputs.StreamConnectionDbRoleToExecute?> DbRoleToExecute { get; private set; } = null!;
@@ -664,11 +741,14 @@ namespace Pulumi.Mongodbatlas
         [Output("security")]
         public Output<Outputs.StreamConnectionSecurity?> Security { get; private set; } = null!;
 
+        [Output("snowflake")]
+        public Output<Outputs.StreamConnectionSnowflake?> Snowflake { get; private set; } = null!;
+
         [Output("timeouts")]
         public Output<Outputs.StreamConnectionTimeouts?> Timeouts { get; private set; } = null!;
 
         /// <summary>
-        /// Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
+        /// Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `DataCatalog`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
         /// </summary>
         [Output("type")]
         public Output<string> Type { get; private set; } = null!;
@@ -740,6 +820,12 @@ namespace Pulumi.Mongodbatlas
         [Input("bootstrapServers")]
         public Input<string>? BootstrapServers { get; set; }
 
+        [Input("catalogProvider")]
+        public Input<string>? CatalogProvider { get; set; }
+
+        [Input("catalogUrl")]
+        public Input<string>? CatalogUrl { get; set; }
+
         [Input("clusterName")]
         public Input<string>? ClusterName { get; set; }
 
@@ -759,6 +845,9 @@ namespace Pulumi.Mongodbatlas
         /// </summary>
         [Input("connectionName", required: true)]
         public Input<string> ConnectionName { get; set; } = null!;
+
+        [Input("databricks")]
+        public Input<Inputs.StreamConnectionDatabricksArgs>? Databricks { get; set; }
 
         [Input("dbRoleToExecute")]
         public Input<Inputs.StreamConnectionDbRoleToExecuteArgs>? DbRoleToExecute { get; set; }
@@ -807,11 +896,14 @@ namespace Pulumi.Mongodbatlas
         [Input("security")]
         public Input<Inputs.StreamConnectionSecurityArgs>? Security { get; set; }
 
+        [Input("snowflake")]
+        public Input<Inputs.StreamConnectionSnowflakeArgs>? Snowflake { get; set; }
+
         [Input("timeouts")]
         public Input<Inputs.StreamConnectionTimeoutsArgs>? Timeouts { get; set; }
 
         /// <summary>
-        /// Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
+        /// Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `DataCatalog`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
         /// </summary>
         [Input("type", required: true)]
         public Input<string> Type { get; set; } = null!;
@@ -845,6 +937,12 @@ namespace Pulumi.Mongodbatlas
         [Input("bootstrapServers")]
         public Input<string>? BootstrapServers { get; set; }
 
+        [Input("catalogProvider")]
+        public Input<string>? CatalogProvider { get; set; }
+
+        [Input("catalogUrl")]
+        public Input<string>? CatalogUrl { get; set; }
+
         [Input("clusterName")]
         public Input<string>? ClusterName { get; set; }
 
@@ -864,6 +962,9 @@ namespace Pulumi.Mongodbatlas
         /// </summary>
         [Input("connectionName")]
         public Input<string>? ConnectionName { get; set; }
+
+        [Input("databricks")]
+        public Input<Inputs.StreamConnectionDatabricksGetArgs>? Databricks { get; set; }
 
         [Input("dbRoleToExecute")]
         public Input<Inputs.StreamConnectionDbRoleToExecuteGetArgs>? DbRoleToExecute { get; set; }
@@ -912,11 +1013,14 @@ namespace Pulumi.Mongodbatlas
         [Input("security")]
         public Input<Inputs.StreamConnectionSecurityGetArgs>? Security { get; set; }
 
+        [Input("snowflake")]
+        public Input<Inputs.StreamConnectionSnowflakeGetArgs>? Snowflake { get; set; }
+
         [Input("timeouts")]
         public Input<Inputs.StreamConnectionTimeoutsGetArgs>? Timeouts { get; set; }
 
         /// <summary>
-        /// Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
+        /// Type of connection. Can be `AWSKinesisDataStreams`, `AWSLambda`, `AzureBlobStorage`, `Cluster`, `DataCatalog`, `GCPPubSub`, `Https`, `Kafka`, `S3`, `Sample`, or `SchemaRegistry`.
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }

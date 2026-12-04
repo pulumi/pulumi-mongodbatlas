@@ -13,6 +13,12 @@ namespace Pulumi.Mongodbatlas.Inputs
     public sealed class StreamConnectionFailoverAuthenticationGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
+        /// AWS configurations for AWS-based connection types.
+        /// </summary>
+        [Input("aws")]
+        public Input<Inputs.StreamConnectionFailoverAuthenticationAwsGetArgs>? Aws { get; set; }
+
+        /// <summary>
         /// OIDC client identifier for authentication to the Kafka cluster.
         /// </summary>
         [Input("clientId")]
@@ -35,7 +41,7 @@ namespace Pulumi.Mongodbatlas.Inputs
         }
 
         /// <summary>
-        /// Style of authentication. Can be one of PLAIN, SCRAM-256, SCRAM-512, or OAUTHBEARER.
+        /// Method of authentication. Value can be `PLAIN`, `SCRAM-256`, `SCRAM-512`, `OAUTHBEARER`, or `AWS_MSK_IAM`.
         /// </summary>
         [Input("mechanism")]
         public Input<string>? Mechanism { get; set; }

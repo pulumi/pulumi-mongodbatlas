@@ -130,6 +130,53 @@ import (
 //
 // ```
 //
+// ### Search index with automatically generated embeddings
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-mongodbatlas/sdk/v4/go/mongodbatlas"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := mongodbatlas.NewSearchIndex(ctx, "test-auto-embed-search-index", &mongodbatlas.SearchIndexArgs{
+//				ProjectId:       pulumi.String("<PROJECT_ID>"),
+//				ClusterName:     pulumi.String("<CLUSTER_NAME>"),
+//				CollectionName:  pulumi.String("collection_test"),
+//				Database:        pulumi.String("database_test"),
+//				Name:            pulumi.String("test-auto-embed-search-index"),
+//				Type:            pulumi.String("search"),
+//				MappingsDynamic: pulumi.Bool(false),
+//				MappingsFields: pulumi.String(`{
+//	      \"description\": {
+//	      \"type\": \"autoEmbed\",
+//	      \"model\": \"voyage-4-lite\",
+//	      \"modality\": \"text\"
+//	},
+//
+//	      \"property_type\": {
+//	      \"type\": \"string\"
+//	}
+//
+// }
+// `),
+//
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// In a `search` index, the mapping key is the source field path: Atlas generates embeddings from the text in the `description` field using the specified Voyage AI model, and you can combine the `autoEmbed` field with lexical field mappings such as `string`. For supported models and requirements, see [Automated Embedding](https://www.mongodb.com/docs/vector-search/crud-embeddings/automated-embedding/).
+//
 // ### Advanced search index (with custom analyzers)
 // ```go
 // package main
@@ -270,15 +317,13 @@ import (
 //
 // ## Import
 //
-// You can import search indexes using `projectId`, `clusterName`, and `indexId` in one of the following formats:
-//
-// 1. `projectId`/`clusterName`/`indexId` (recommended)
-// 2. `projectId`--`clusterName`--`indexId` (legacy)
+// You can import search indexes using `projectId`, `clusterName`, and `indexId` in the format `{project_id}/{cluster_name}/{index_id}`.
 //
 // ```sh
-// terraform import mongodbatlas_search_index.test {project_id}/{cluster_name}/{index_id} # (1)
-// terraform import mongodbatlas_search_index.test {project_id}--{cluster_name}--{index_id} # (2)
+// $ pulumi import mongodbatlas:index/searchIndex:SearchIndex test {project_id}/{cluster_name}/{index_id}
 // ```
+//
+// The legacy `{project_id}--{cluster_name}--{index_id}` format is still accepted but deprecated.
 type SearchIndex struct {
 	pulumi.CustomResourceState
 

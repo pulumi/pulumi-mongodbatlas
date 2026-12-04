@@ -151,11 +151,13 @@ import javax.annotation.Nullable;
  * 
  * ## Import
  * 
- * You can import stream workspace resource using the project ID and workspace name, in the format `PROJECT_ID-WORKSPACE_NAME`. For example:
+ * You can import stream workspace resource using the project ID and workspace name, in the format `{project_id}/{workspace_name}`. For example:
  * 
  * ```sh
- * $ pulumi import mongodbatlas:index/streamWorkspace:StreamWorkspace test 650972848269185c55f40ca1-WorkspaceName
+ * $ pulumi import mongodbatlas:index/streamWorkspace:StreamWorkspace test 650972848269185c55f40ca1/WorkspaceName
  * ```
+ * 
+ * The legacy `{project_id}-{workspace_name}` format is still accepted but deprecated.
  * 
  */
 @ResourceType(type="mongodbatlas:index/streamWorkspace:StreamWorkspace")

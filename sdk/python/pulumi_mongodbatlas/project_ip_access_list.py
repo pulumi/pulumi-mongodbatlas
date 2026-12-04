@@ -300,8 +300,10 @@ class ProjectIpAccessList(pulumi.CustomResource):
         IP Access List entries can be imported using the `project_id` and `cidr_block` or `ip_address`, e.g.
 
         ```sh
-        $ pulumi import mongodbatlas:index/projectIpAccessList:ProjectIpAccessList this 5d0f1f74cf09a29120e123cd-10.242.88.0/21
+        $ pulumi import mongodbatlas:index/projectIpAccessList:ProjectIpAccessList this 5d0f1f74cf09a29120e123cd/10.242.88.0/21
         ```
+
+        The legacy `{project_id}-{entry}` format is still accepted but deprecated.
 
         For more information, see [MongoDB Atlas API Reference](https://www.mongodb.com/docs/atlas/reference/api/access-lists/).
 
@@ -388,8 +390,10 @@ class ProjectIpAccessList(pulumi.CustomResource):
         IP Access List entries can be imported using the `project_id` and `cidr_block` or `ip_address`, e.g.
 
         ```sh
-        $ pulumi import mongodbatlas:index/projectIpAccessList:ProjectIpAccessList this 5d0f1f74cf09a29120e123cd-10.242.88.0/21
+        $ pulumi import mongodbatlas:index/projectIpAccessList:ProjectIpAccessList this 5d0f1f74cf09a29120e123cd/10.242.88.0/21
         ```
+
+        The legacy `{project_id}-{entry}` format is still accepted but deprecated.
 
         For more information, see [MongoDB Atlas API Reference](https://www.mongodb.com/docs/atlas/reference/api/access-lists/).
 

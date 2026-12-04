@@ -5,11 +5,17 @@ package com.pulumi.mongodbatlas.outputs;
 
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import com.pulumi.mongodbatlas.outputs.GetStreamConnectionFailoverAuthenticationAws;
 import java.lang.String;
 import java.util.Objects;
 
 @CustomType
 public final class GetStreamConnectionFailoverAuthentication {
+    /**
+     * @return AWS configurations for AWS-based connection types.
+     * 
+     */
+    private GetStreamConnectionFailoverAuthenticationAws aws;
     /**
      * @return OIDC client identifier for authentication to the Kafka cluster.
      * 
@@ -21,7 +27,7 @@ public final class GetStreamConnectionFailoverAuthentication {
      */
     private String clientSecret;
     /**
-     * @return Style of authentication. Can be one of PLAIN, SCRAM-256, SCRAM-512, or OAUTHBEARER.
+     * @return Method of authentication. Value can be `PLAIN`, `SCRAM-256`, `SCRAM-512`, `OAUTHBEARER`, or `AWS_MSK_IAM`.
      * 
      */
     private String mechanism;
@@ -73,6 +79,13 @@ public final class GetStreamConnectionFailoverAuthentication {
 
     private GetStreamConnectionFailoverAuthentication() {}
     /**
+     * @return AWS configurations for AWS-based connection types.
+     * 
+     */
+    public GetStreamConnectionFailoverAuthenticationAws aws() {
+        return this.aws;
+    }
+    /**
      * @return OIDC client identifier for authentication to the Kafka cluster.
      * 
      */
@@ -87,7 +100,7 @@ public final class GetStreamConnectionFailoverAuthentication {
         return this.clientSecret;
     }
     /**
-     * @return Style of authentication. Can be one of PLAIN, SCRAM-256, SCRAM-512, or OAUTHBEARER.
+     * @return Method of authentication. Value can be `PLAIN`, `SCRAM-256`, `SCRAM-512`, `OAUTHBEARER`, or `AWS_MSK_IAM`.
      * 
      */
     public String mechanism() {
@@ -166,6 +179,7 @@ public final class GetStreamConnectionFailoverAuthentication {
     }
     @CustomType.Builder
     public static final class Builder {
+        private GetStreamConnectionFailoverAuthenticationAws aws;
         private String clientId;
         private String clientSecret;
         private String mechanism;
@@ -181,6 +195,7 @@ public final class GetStreamConnectionFailoverAuthentication {
         public Builder() {}
         public Builder(GetStreamConnectionFailoverAuthentication defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.aws = defaults.aws;
     	      this.clientId = defaults.clientId;
     	      this.clientSecret = defaults.clientSecret;
     	      this.mechanism = defaults.mechanism;
@@ -195,6 +210,14 @@ public final class GetStreamConnectionFailoverAuthentication {
     	      this.username = defaults.username;
         }
 
+        @CustomType.Setter
+        public Builder aws(GetStreamConnectionFailoverAuthenticationAws aws) {
+            if (aws == null) {
+              throw new MissingRequiredPropertyException("GetStreamConnectionFailoverAuthentication", "aws");
+            }
+            this.aws = aws;
+            return this;
+        }
         @CustomType.Setter
         public Builder clientId(String clientId) {
             if (clientId == null) {
@@ -293,6 +316,7 @@ public final class GetStreamConnectionFailoverAuthentication {
         }
         public GetStreamConnectionFailoverAuthentication build() {
             final var _resultValue = new GetStreamConnectionFailoverAuthentication();
+            _resultValue.aws = aws;
             _resultValue.clientId = clientId;
             _resultValue.clientSecret = clientSecret;
             _resultValue.mechanism = mechanism;

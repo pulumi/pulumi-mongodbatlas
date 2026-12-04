@@ -55,11 +55,13 @@ import * as utilities from "./utilities";
  * > **IMPORTANT:**
  * A project invitation can **not** be imported once it has been accepted.
  *
- * Import a user's invitation to a project by separating the `projectId` and the `username` with a hyphen:
+ * Import a user's invitation to a project, e.g.
  *
  * ```sh
- * $ pulumi import mongodbatlas:index/projectInvitation:ProjectInvitation my_user 1112222b3bf99403840e8934-my_user@mongodb.com
+ * $ pulumi import mongodbatlas:index/projectInvitation:ProjectInvitation my_user 1112222b3bf99403840e8934/my_user@mongodb.com
  * ```
+ *
+ * The legacy `{project_id}-{username}` format is still accepted but deprecated.
  */
 export class ProjectInvitation extends pulumi.CustomResource {
     /**

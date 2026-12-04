@@ -297,11 +297,13 @@ class OrgInvitation(pulumi.CustomResource):
         > **IMPORTANT:**
         An organization invitation can **not** be imported once it has been accepted.
 
-        Import a user's invitation to an organization by separating the `org_id` and the `username` with a hyphen:
+        Import a user's invitation to an organization, e.g.
 
         ```sh
-        $ pulumi import mongodbatlas:index/orgInvitation:OrgInvitation my_user 1112222b3bf99403840e8934-my_user@mongodb.com
+        $ pulumi import mongodbatlas:index/orgInvitation:OrgInvitation my_user 1112222b3bf99403840e8934/my_user@mongodb.com
         ```
+
+        The legacy `{org_id}-{username}` format is still accepted but deprecated.
 
 
         :param str resource_name: The name of the resource.
@@ -380,11 +382,13 @@ class OrgInvitation(pulumi.CustomResource):
         > **IMPORTANT:**
         An organization invitation can **not** be imported once it has been accepted.
 
-        Import a user's invitation to an organization by separating the `org_id` and the `username` with a hyphen:
+        Import a user's invitation to an organization, e.g.
 
         ```sh
-        $ pulumi import mongodbatlas:index/orgInvitation:OrgInvitation my_user 1112222b3bf99403840e8934-my_user@mongodb.com
+        $ pulumi import mongodbatlas:index/orgInvitation:OrgInvitation my_user 1112222b3bf99403840e8934/my_user@mongodb.com
         ```
+
+        The legacy `{org_id}-{username}` format is still accepted but deprecated.
 
 
         :param str resource_name: The name of the resource.

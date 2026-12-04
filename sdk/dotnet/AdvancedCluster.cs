@@ -875,11 +875,13 @@ namespace Pulumi.Mongodbatlas
     /// 
     /// ## Import
     /// 
-    /// Clusters can be imported using project ID and cluster name, in the format `PROJECTID-CLUSTERNAME`, e.g.
+    /// Clusters can be imported using project ID and cluster name, in the format `{project_id}/{cluster_name}`, e.g.
     /// 
     /// ```sh
-    /// $ pulumi import mongodbatlas:index/advancedCluster:AdvancedCluster my_cluster 1112222b3bf99403840e8934-Cluster0
+    /// $ pulumi import mongodbatlas:index/advancedCluster:AdvancedCluster my_cluster 1112222b3bf99403840e8934/Cluster0
     /// ```
+    /// 
+    /// The legacy `{project_id}-{cluster_name}` format is still accepted but deprecated.
     /// 
     /// See detailed information for arguments and attributes: [MongoDB API Advanced Clusters](https://www.mongodb.com/docs/atlas/reference/api/cluster-advanced/create-one-cluster-advanced/)
     /// 
