@@ -112,7 +112,7 @@ def get_service_accounts(include_system_managed: Optional[_builtins.bool] = None
         include_system_managed=pulumi.get(__ret__, 'include_system_managed'),
         org_id=pulumi.get(__ret__, 'org_id'),
         results=pulumi.get(__ret__, 'results'))
-def get_service_accounts_output(include_system_managed: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+def get_service_accounts_output(include_system_managed: pulumi.Input[Optional[_builtins.bool]] = None,
                                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetServiceAccountsResult]:
     """

@@ -14315,8 +14315,8 @@ class X509AuthenticationDatabaseUserCertificateArgs:
 
 
 class GetAlertConfigurationOutputArgsDict(TypedDict):
-    type: _builtins.str
-    value: _builtins.str
+    type: pulumi.Input[_builtins.str]
+    value: pulumi.Input[_builtins.str]
     """
     Value to test with the specified operator. If `field_name` is set to TYPE_NAME, you can match on the following values:
     - `PRIMARY`
@@ -14325,16 +14325,16 @@ class GetAlertConfigurationOutputArgsDict(TypedDict):
     - `CONFIG`
     - `MONGOS`
     """
-    label: NotRequired[_builtins.str]
+    label: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class GetAlertConfigurationOutputArgs:
     def __init__(__self__, *,
-                 type: _builtins.str,
-                 value: _builtins.str,
-                 label: Optional[_builtins.str] = None):
+                 type: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[_builtins.str],
+                 label: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str value: Value to test with the specified operator. If `field_name` is set to TYPE_NAME, you can match on the following values:
+        :param pulumi.Input[_builtins.str] value: Value to test with the specified operator. If `field_name` is set to TYPE_NAME, you can match on the following values:
                - `PRIMARY`
                - `SECONDARY`
                - `STANDALONE`
@@ -14348,16 +14348,16 @@ class GetAlertConfigurationOutputArgs:
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> _builtins.str:
+    def type(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: _builtins.str):
+    def type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "type", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> _builtins.str:
+    def value(self) -> pulumi.Input[_builtins.str]:
         """
         Value to test with the specified operator. If `field_name` is set to TYPE_NAME, you can match on the following values:
         - `PRIMARY`
@@ -14369,30 +14369,30 @@ class GetAlertConfigurationOutputArgs:
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: _builtins.str):
+    def value(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "value", value)
 
     @_builtins.property
     @pulumi.getter
-    def label(self) -> Optional[_builtins.str]:
+    def label(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "label")
 
     @label.setter
-    def label(self, value: Optional[_builtins.str]):
+    def label(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "label", value)
 
 
 class GetAlertConfigurationsListOptionArgsDict(TypedDict):
-    include_count: NotRequired[_builtins.bool]
-    items_per_page: NotRequired[_builtins.int]
-    page_num: NotRequired[_builtins.int]
+    include_count: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    items_per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    page_num: NotRequired[pulumi.Input[Optional[_builtins.int]]]
 
 @pulumi.input_type
 class GetAlertConfigurationsListOptionArgs:
     def __init__(__self__, *,
-                 include_count: Optional[_builtins.bool] = None,
-                 items_per_page: Optional[_builtins.int] = None,
-                 page_num: Optional[_builtins.int] = None):
+                 include_count: pulumi.Input[Optional[_builtins.bool]] = None,
+                 items_per_page: pulumi.Input[Optional[_builtins.int]] = None,
+                 page_num: pulumi.Input[Optional[_builtins.int]] = None):
         if include_count is not None:
             pulumi.set(__self__, "include_count", include_count)
         if items_per_page is not None:
@@ -14402,42 +14402,42 @@ class GetAlertConfigurationsListOptionArgs:
 
     @_builtins.property
     @pulumi.getter(name="includeCount")
-    def include_count(self) -> Optional[_builtins.bool]:
+    def include_count(self) -> pulumi.Input[Optional[_builtins.bool]]:
         return pulumi.get(self, "include_count")
 
     @include_count.setter
-    def include_count(self, value: Optional[_builtins.bool]):
+    def include_count(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "include_count", value)
 
     @_builtins.property
     @pulumi.getter(name="itemsPerPage")
-    def items_per_page(self) -> Optional[_builtins.int]:
+    def items_per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         return pulumi.get(self, "items_per_page")
 
     @items_per_page.setter
-    def items_per_page(self, value: Optional[_builtins.int]):
+    def items_per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "items_per_page", value)
 
     @_builtins.property
     @pulumi.getter(name="pageNum")
-    def page_num(self) -> Optional[_builtins.int]:
+    def page_num(self) -> pulumi.Input[Optional[_builtins.int]]:
         return pulumi.get(self, "page_num")
 
     @page_num.setter
-    def page_num(self, value: Optional[_builtins.int]):
+    def page_num(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page_num", value)
 
 
 class GetCloudProviderAccessSetupAzureConfigArgsDict(TypedDict):
-    atlas_azure_app_id: _builtins.str
+    atlas_azure_app_id: pulumi.Input[_builtins.str]
     """
     Azure Active Directory Application ID of Atlas.
     """
-    service_principal_id: _builtins.str
+    service_principal_id: pulumi.Input[_builtins.str]
     """
     UUID string that identifies the Azure Service Principal.
     """
-    tenant_id: _builtins.str
+    tenant_id: pulumi.Input[_builtins.str]
     """
     UUID String that identifies the Azure Active Directory Tenant ID.
     """
@@ -14445,13 +14445,13 @@ class GetCloudProviderAccessSetupAzureConfigArgsDict(TypedDict):
 @pulumi.input_type
 class GetCloudProviderAccessSetupAzureConfigArgs:
     def __init__(__self__, *,
-                 atlas_azure_app_id: _builtins.str,
-                 service_principal_id: _builtins.str,
-                 tenant_id: _builtins.str):
+                 atlas_azure_app_id: pulumi.Input[_builtins.str],
+                 service_principal_id: pulumi.Input[_builtins.str],
+                 tenant_id: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str atlas_azure_app_id: Azure Active Directory Application ID of Atlas.
-        :param _builtins.str service_principal_id: UUID string that identifies the Azure Service Principal.
-        :param _builtins.str tenant_id: UUID String that identifies the Azure Active Directory Tenant ID.
+        :param pulumi.Input[_builtins.str] atlas_azure_app_id: Azure Active Directory Application ID of Atlas.
+        :param pulumi.Input[_builtins.str] service_principal_id: UUID string that identifies the Azure Service Principal.
+        :param pulumi.Input[_builtins.str] tenant_id: UUID String that identifies the Azure Active Directory Tenant ID.
         """
         pulumi.set(__self__, "atlas_azure_app_id", atlas_azure_app_id)
         pulumi.set(__self__, "service_principal_id", service_principal_id)
@@ -14459,47 +14459,47 @@ class GetCloudProviderAccessSetupAzureConfigArgs:
 
     @_builtins.property
     @pulumi.getter(name="atlasAzureAppId")
-    def atlas_azure_app_id(self) -> _builtins.str:
+    def atlas_azure_app_id(self) -> pulumi.Input[_builtins.str]:
         """
         Azure Active Directory Application ID of Atlas.
         """
         return pulumi.get(self, "atlas_azure_app_id")
 
     @atlas_azure_app_id.setter
-    def atlas_azure_app_id(self, value: _builtins.str):
+    def atlas_azure_app_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "atlas_azure_app_id", value)
 
     @_builtins.property
     @pulumi.getter(name="servicePrincipalId")
-    def service_principal_id(self) -> _builtins.str:
+    def service_principal_id(self) -> pulumi.Input[_builtins.str]:
         """
         UUID string that identifies the Azure Service Principal.
         """
         return pulumi.get(self, "service_principal_id")
 
     @service_principal_id.setter
-    def service_principal_id(self, value: _builtins.str):
+    def service_principal_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "service_principal_id", value)
 
     @_builtins.property
     @pulumi.getter(name="tenantId")
-    def tenant_id(self) -> _builtins.str:
+    def tenant_id(self) -> pulumi.Input[_builtins.str]:
         """
         UUID String that identifies the Azure Active Directory Tenant ID.
         """
         return pulumi.get(self, "tenant_id")
 
     @tenant_id.setter
-    def tenant_id(self, value: _builtins.str):
+    def tenant_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "tenant_id", value)
 
 
 class GetCustomDbRoleInheritedRoleArgsDict(TypedDict):
-    database_name: _builtins.str
+    database_name: pulumi.Input[_builtins.str]
     """
     (Required) Database on which the inherited role is granted.
     """
-    role_name: _builtins.str
+    role_name: pulumi.Input[_builtins.str]
     """
     Name of the custom role.
     """
@@ -14507,121 +14507,121 @@ class GetCustomDbRoleInheritedRoleArgsDict(TypedDict):
 @pulumi.input_type
 class GetCustomDbRoleInheritedRoleArgs:
     def __init__(__self__, *,
-                 database_name: _builtins.str,
-                 role_name: _builtins.str):
+                 database_name: pulumi.Input[_builtins.str],
+                 role_name: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str database_name: (Required) Database on which the inherited role is granted.
-        :param _builtins.str role_name: Name of the custom role.
+        :param pulumi.Input[_builtins.str] database_name: (Required) Database on which the inherited role is granted.
+        :param pulumi.Input[_builtins.str] role_name: Name of the custom role.
         """
         pulumi.set(__self__, "database_name", database_name)
         pulumi.set(__self__, "role_name", role_name)
 
     @_builtins.property
     @pulumi.getter(name="databaseName")
-    def database_name(self) -> _builtins.str:
+    def database_name(self) -> pulumi.Input[_builtins.str]:
         """
         (Required) Database on which the inherited role is granted.
         """
         return pulumi.get(self, "database_name")
 
     @database_name.setter
-    def database_name(self, value: _builtins.str):
+    def database_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "database_name", value)
 
     @_builtins.property
     @pulumi.getter(name="roleName")
-    def role_name(self) -> _builtins.str:
+    def role_name(self) -> pulumi.Input[_builtins.str]:
         """
         Name of the custom role.
         """
         return pulumi.get(self, "role_name")
 
     @role_name.setter
-    def role_name(self, value: _builtins.str):
+    def role_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "role_name", value)
 
 
 class GetFederatedDatabaseInstanceCloudProviderConfigArgsDict(TypedDict):
-    aws: Sequence['GetFederatedDatabaseInstanceCloudProviderConfigAwArgsDict']
-    azures: Sequence['GetFederatedDatabaseInstanceCloudProviderConfigAzureArgsDict']
-    gcps: Sequence['GetFederatedDatabaseInstanceCloudProviderConfigGcpArgsDict']
+    aws: pulumi.Input[Sequence[pulumi.Input['GetFederatedDatabaseInstanceCloudProviderConfigAwArgsDict']]]
+    azures: pulumi.Input[Sequence[pulumi.Input['GetFederatedDatabaseInstanceCloudProviderConfigAzureArgsDict']]]
+    gcps: pulumi.Input[Sequence[pulumi.Input['GetFederatedDatabaseInstanceCloudProviderConfigGcpArgsDict']]]
 
 @pulumi.input_type
 class GetFederatedDatabaseInstanceCloudProviderConfigArgs:
     def __init__(__self__, *,
-                 aws: Sequence['GetFederatedDatabaseInstanceCloudProviderConfigAwArgs'],
-                 azures: Sequence['GetFederatedDatabaseInstanceCloudProviderConfigAzureArgs'],
-                 gcps: Sequence['GetFederatedDatabaseInstanceCloudProviderConfigGcpArgs']):
+                 aws: pulumi.Input[Sequence[pulumi.Input['GetFederatedDatabaseInstanceCloudProviderConfigAwArgs']]],
+                 azures: pulumi.Input[Sequence[pulumi.Input['GetFederatedDatabaseInstanceCloudProviderConfigAzureArgs']]],
+                 gcps: pulumi.Input[Sequence[pulumi.Input['GetFederatedDatabaseInstanceCloudProviderConfigGcpArgs']]]):
         pulumi.set(__self__, "aws", aws)
         pulumi.set(__self__, "azures", azures)
         pulumi.set(__self__, "gcps", gcps)
 
     @_builtins.property
     @pulumi.getter
-    def aws(self) -> Sequence['GetFederatedDatabaseInstanceCloudProviderConfigAwArgs']:
+    def aws(self) -> pulumi.Input[Sequence[pulumi.Input['GetFederatedDatabaseInstanceCloudProviderConfigAwArgs']]]:
         return pulumi.get(self, "aws")
 
     @aws.setter
-    def aws(self, value: Sequence['GetFederatedDatabaseInstanceCloudProviderConfigAwArgs']):
+    def aws(self, value: pulumi.Input[Sequence[pulumi.Input['GetFederatedDatabaseInstanceCloudProviderConfigAwArgs']]]):
         pulumi.set(self, "aws", value)
 
     @_builtins.property
     @pulumi.getter
-    def azures(self) -> Sequence['GetFederatedDatabaseInstanceCloudProviderConfigAzureArgs']:
+    def azures(self) -> pulumi.Input[Sequence[pulumi.Input['GetFederatedDatabaseInstanceCloudProviderConfigAzureArgs']]]:
         return pulumi.get(self, "azures")
 
     @azures.setter
-    def azures(self, value: Sequence['GetFederatedDatabaseInstanceCloudProviderConfigAzureArgs']):
+    def azures(self, value: pulumi.Input[Sequence[pulumi.Input['GetFederatedDatabaseInstanceCloudProviderConfigAzureArgs']]]):
         pulumi.set(self, "azures", value)
 
     @_builtins.property
     @pulumi.getter
-    def gcps(self) -> Sequence['GetFederatedDatabaseInstanceCloudProviderConfigGcpArgs']:
+    def gcps(self) -> pulumi.Input[Sequence[pulumi.Input['GetFederatedDatabaseInstanceCloudProviderConfigGcpArgs']]]:
         return pulumi.get(self, "gcps")
 
     @gcps.setter
-    def gcps(self, value: Sequence['GetFederatedDatabaseInstanceCloudProviderConfigGcpArgs']):
+    def gcps(self, value: pulumi.Input[Sequence[pulumi.Input['GetFederatedDatabaseInstanceCloudProviderConfigGcpArgs']]]):
         pulumi.set(self, "gcps", value)
 
 
 class GetFederatedDatabaseInstanceCloudProviderConfigAwArgsDict(TypedDict):
-    external_id: _builtins.str
+    external_id: pulumi.Input[_builtins.str]
     """
     Unique identifier associated with the IAM Role that the Federated Database Instance assumes when accessing the data stores.
     """
-    iam_assumed_role_arn: _builtins.str
+    iam_assumed_role_arn: pulumi.Input[_builtins.str]
     """
     Amazon Resource Name (ARN) of the IAM Role that the Federated Database Instance assumes when accessing S3 Bucket data stores. The IAM Role must support the following actions against each S3 bucket:
     * `s3:GetObject`
     * `s3:ListBucket`
     * `s3:GetObjectVersion`
     """
-    iam_user_arn: _builtins.str
+    iam_user_arn: pulumi.Input[_builtins.str]
     """
     Amazon Resource Name (ARN) of the user that the Federated Database Instance assumes when accessing S3 Bucket data stores.
     """
-    role_id: _builtins.str
+    role_id: pulumi.Input[_builtins.str]
     """
     Unique identifier of the role that the Federated Database Instance can use to access the data stores.
     """
-    test_s3_bucket: NotRequired[_builtins.str]
+    test_s3_bucket: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class GetFederatedDatabaseInstanceCloudProviderConfigAwArgs:
     def __init__(__self__, *,
-                 external_id: _builtins.str,
-                 iam_assumed_role_arn: _builtins.str,
-                 iam_user_arn: _builtins.str,
-                 role_id: _builtins.str,
-                 test_s3_bucket: Optional[_builtins.str] = None):
+                 external_id: pulumi.Input[_builtins.str],
+                 iam_assumed_role_arn: pulumi.Input[_builtins.str],
+                 iam_user_arn: pulumi.Input[_builtins.str],
+                 role_id: pulumi.Input[_builtins.str],
+                 test_s3_bucket: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str external_id: Unique identifier associated with the IAM Role that the Federated Database Instance assumes when accessing the data stores.
-        :param _builtins.str iam_assumed_role_arn: Amazon Resource Name (ARN) of the IAM Role that the Federated Database Instance assumes when accessing S3 Bucket data stores. The IAM Role must support the following actions against each S3 bucket:
+        :param pulumi.Input[_builtins.str] external_id: Unique identifier associated with the IAM Role that the Federated Database Instance assumes when accessing the data stores.
+        :param pulumi.Input[_builtins.str] iam_assumed_role_arn: Amazon Resource Name (ARN) of the IAM Role that the Federated Database Instance assumes when accessing S3 Bucket data stores. The IAM Role must support the following actions against each S3 bucket:
                * `s3:GetObject`
                * `s3:ListBucket`
                * `s3:GetObjectVersion`
-        :param _builtins.str iam_user_arn: Amazon Resource Name (ARN) of the user that the Federated Database Instance assumes when accessing S3 Bucket data stores.
-        :param _builtins.str role_id: Unique identifier of the role that the Federated Database Instance can use to access the data stores.
+        :param pulumi.Input[_builtins.str] iam_user_arn: Amazon Resource Name (ARN) of the user that the Federated Database Instance assumes when accessing S3 Bucket data stores.
+        :param pulumi.Input[_builtins.str] role_id: Unique identifier of the role that the Federated Database Instance can use to access the data stores.
         """
         pulumi.set(__self__, "external_id", external_id)
         pulumi.set(__self__, "iam_assumed_role_arn", iam_assumed_role_arn)
@@ -14632,19 +14632,19 @@ class GetFederatedDatabaseInstanceCloudProviderConfigAwArgs:
 
     @_builtins.property
     @pulumi.getter(name="externalId")
-    def external_id(self) -> _builtins.str:
+    def external_id(self) -> pulumi.Input[_builtins.str]:
         """
         Unique identifier associated with the IAM Role that the Federated Database Instance assumes when accessing the data stores.
         """
         return pulumi.get(self, "external_id")
 
     @external_id.setter
-    def external_id(self, value: _builtins.str):
+    def external_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "external_id", value)
 
     @_builtins.property
     @pulumi.getter(name="iamAssumedRoleArn")
-    def iam_assumed_role_arn(self) -> _builtins.str:
+    def iam_assumed_role_arn(self) -> pulumi.Input[_builtins.str]:
         """
         Amazon Resource Name (ARN) of the IAM Role that the Federated Database Instance assumes when accessing S3 Bucket data stores. The IAM Role must support the following actions against each S3 bucket:
         * `s3:GetObject`
@@ -14654,54 +14654,54 @@ class GetFederatedDatabaseInstanceCloudProviderConfigAwArgs:
         return pulumi.get(self, "iam_assumed_role_arn")
 
     @iam_assumed_role_arn.setter
-    def iam_assumed_role_arn(self, value: _builtins.str):
+    def iam_assumed_role_arn(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "iam_assumed_role_arn", value)
 
     @_builtins.property
     @pulumi.getter(name="iamUserArn")
-    def iam_user_arn(self) -> _builtins.str:
+    def iam_user_arn(self) -> pulumi.Input[_builtins.str]:
         """
         Amazon Resource Name (ARN) of the user that the Federated Database Instance assumes when accessing S3 Bucket data stores.
         """
         return pulumi.get(self, "iam_user_arn")
 
     @iam_user_arn.setter
-    def iam_user_arn(self, value: _builtins.str):
+    def iam_user_arn(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "iam_user_arn", value)
 
     @_builtins.property
     @pulumi.getter(name="roleId")
-    def role_id(self) -> _builtins.str:
+    def role_id(self) -> pulumi.Input[_builtins.str]:
         """
         Unique identifier of the role that the Federated Database Instance can use to access the data stores.
         """
         return pulumi.get(self, "role_id")
 
     @role_id.setter
-    def role_id(self, value: _builtins.str):
+    def role_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "role_id", value)
 
     @_builtins.property
     @pulumi.getter(name="testS3Bucket")
-    def test_s3_bucket(self) -> Optional[_builtins.str]:
+    def test_s3_bucket(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "test_s3_bucket")
 
     @test_s3_bucket.setter
-    def test_s3_bucket(self, value: Optional[_builtins.str]):
+    def test_s3_bucket(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "test_s3_bucket", value)
 
 
 class GetFederatedDatabaseInstanceCloudProviderConfigAzureArgsDict(TypedDict):
-    atlas_app_id: _builtins.str
-    role_id: _builtins.str
+    atlas_app_id: pulumi.Input[_builtins.str]
+    role_id: pulumi.Input[_builtins.str]
     """
     Unique identifier of the role that the Federated Database Instance can use to access the data stores.
     """
-    service_principal_id: _builtins.str
+    service_principal_id: pulumi.Input[_builtins.str]
     """
     Unique identifier of the Azure service principal that the Federated Database instance uses to access Azure Blob Storage.
     """
-    tenant_id: _builtins.str
+    tenant_id: pulumi.Input[_builtins.str]
     """
     Unique identifier of the Azure Active Directory tenant where the service principal resides.
     """
@@ -14709,14 +14709,14 @@ class GetFederatedDatabaseInstanceCloudProviderConfigAzureArgsDict(TypedDict):
 @pulumi.input_type
 class GetFederatedDatabaseInstanceCloudProviderConfigAzureArgs:
     def __init__(__self__, *,
-                 atlas_app_id: _builtins.str,
-                 role_id: _builtins.str,
-                 service_principal_id: _builtins.str,
-                 tenant_id: _builtins.str):
+                 atlas_app_id: pulumi.Input[_builtins.str],
+                 role_id: pulumi.Input[_builtins.str],
+                 service_principal_id: pulumi.Input[_builtins.str],
+                 tenant_id: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str role_id: Unique identifier of the role that the Federated Database Instance can use to access the data stores.
-        :param _builtins.str service_principal_id: Unique identifier of the Azure service principal that the Federated Database instance uses to access Azure Blob Storage.
-        :param _builtins.str tenant_id: Unique identifier of the Azure Active Directory tenant where the service principal resides.
+        :param pulumi.Input[_builtins.str] role_id: Unique identifier of the role that the Federated Database Instance can use to access the data stores.
+        :param pulumi.Input[_builtins.str] service_principal_id: Unique identifier of the Azure service principal that the Federated Database instance uses to access Azure Blob Storage.
+        :param pulumi.Input[_builtins.str] tenant_id: Unique identifier of the Azure Active Directory tenant where the service principal resides.
         """
         pulumi.set(__self__, "atlas_app_id", atlas_app_id)
         pulumi.set(__self__, "role_id", role_id)
@@ -14725,56 +14725,56 @@ class GetFederatedDatabaseInstanceCloudProviderConfigAzureArgs:
 
     @_builtins.property
     @pulumi.getter(name="atlasAppId")
-    def atlas_app_id(self) -> _builtins.str:
+    def atlas_app_id(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "atlas_app_id")
 
     @atlas_app_id.setter
-    def atlas_app_id(self, value: _builtins.str):
+    def atlas_app_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "atlas_app_id", value)
 
     @_builtins.property
     @pulumi.getter(name="roleId")
-    def role_id(self) -> _builtins.str:
+    def role_id(self) -> pulumi.Input[_builtins.str]:
         """
         Unique identifier of the role that the Federated Database Instance can use to access the data stores.
         """
         return pulumi.get(self, "role_id")
 
     @role_id.setter
-    def role_id(self, value: _builtins.str):
+    def role_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "role_id", value)
 
     @_builtins.property
     @pulumi.getter(name="servicePrincipalId")
-    def service_principal_id(self) -> _builtins.str:
+    def service_principal_id(self) -> pulumi.Input[_builtins.str]:
         """
         Unique identifier of the Azure service principal that the Federated Database instance uses to access Azure Blob Storage.
         """
         return pulumi.get(self, "service_principal_id")
 
     @service_principal_id.setter
-    def service_principal_id(self, value: _builtins.str):
+    def service_principal_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "service_principal_id", value)
 
     @_builtins.property
     @pulumi.getter(name="tenantId")
-    def tenant_id(self) -> _builtins.str:
+    def tenant_id(self) -> pulumi.Input[_builtins.str]:
         """
         Unique identifier of the Azure Active Directory tenant where the service principal resides.
         """
         return pulumi.get(self, "tenant_id")
 
     @tenant_id.setter
-    def tenant_id(self, value: _builtins.str):
+    def tenant_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "tenant_id", value)
 
 
 class GetFederatedDatabaseInstanceCloudProviderConfigGcpArgsDict(TypedDict):
-    gcp_service_account: _builtins.str
+    gcp_service_account: pulumi.Input[_builtins.str]
     """
     Email address of the Google Cloud Platform (GCP) service account created by Atlas, which should be authorized to allow Atlas to access Google Cloud Storage.
     """
-    role_id: _builtins.str
+    role_id: pulumi.Input[_builtins.str]
     """
     Unique identifier of the role that the Federated Database Instance can use to access the data stores.
     """
@@ -14782,58 +14782,58 @@ class GetFederatedDatabaseInstanceCloudProviderConfigGcpArgsDict(TypedDict):
 @pulumi.input_type
 class GetFederatedDatabaseInstanceCloudProviderConfigGcpArgs:
     def __init__(__self__, *,
-                 gcp_service_account: _builtins.str,
-                 role_id: _builtins.str):
+                 gcp_service_account: pulumi.Input[_builtins.str],
+                 role_id: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str gcp_service_account: Email address of the Google Cloud Platform (GCP) service account created by Atlas, which should be authorized to allow Atlas to access Google Cloud Storage.
-        :param _builtins.str role_id: Unique identifier of the role that the Federated Database Instance can use to access the data stores.
+        :param pulumi.Input[_builtins.str] gcp_service_account: Email address of the Google Cloud Platform (GCP) service account created by Atlas, which should be authorized to allow Atlas to access Google Cloud Storage.
+        :param pulumi.Input[_builtins.str] role_id: Unique identifier of the role that the Federated Database Instance can use to access the data stores.
         """
         pulumi.set(__self__, "gcp_service_account", gcp_service_account)
         pulumi.set(__self__, "role_id", role_id)
 
     @_builtins.property
     @pulumi.getter(name="gcpServiceAccount")
-    def gcp_service_account(self) -> _builtins.str:
+    def gcp_service_account(self) -> pulumi.Input[_builtins.str]:
         """
         Email address of the Google Cloud Platform (GCP) service account created by Atlas, which should be authorized to allow Atlas to access Google Cloud Storage.
         """
         return pulumi.get(self, "gcp_service_account")
 
     @gcp_service_account.setter
-    def gcp_service_account(self, value: _builtins.str):
+    def gcp_service_account(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "gcp_service_account", value)
 
     @_builtins.property
     @pulumi.getter(name="roleId")
-    def role_id(self) -> _builtins.str:
+    def role_id(self) -> pulumi.Input[_builtins.str]:
         """
         Unique identifier of the role that the Federated Database Instance can use to access the data stores.
         """
         return pulumi.get(self, "role_id")
 
     @role_id.setter
-    def role_id(self, value: _builtins.str):
+    def role_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "role_id", value)
 
 
 class GetGlobalClusterConfigManagedNamespaceArgsDict(TypedDict):
-    collection: _builtins.str
+    collection: pulumi.Input[_builtins.str]
     """
     (Required) The name of the collection associated with the managed namespace.
     """
-    custom_shard_key: _builtins.str
+    custom_shard_key: pulumi.Input[_builtins.str]
     """
     (Required)	The custom shard key for the collection. Global Clusters require a compound shard key consisting of a location field and a user-selected second key, the custom shard key.
     """
-    db: _builtins.str
+    db: pulumi.Input[_builtins.str]
     """
     (Required) The name of the database containing the collection.
     """
-    is_custom_shard_key_hashed: _builtins.bool
+    is_custom_shard_key_hashed: pulumi.Input[_builtins.bool]
     """
     Specifies whether the custom shard key for the collection is [hashed](https://www.mongodb.com/docs/manual/reference/method/sh.shardCollection/#hashed-shard-keys). If omitted, defaults to `false`. If `false`, Atlas uses [ranged sharding](https://www.mongodb.com/docs/manual/core/ranged-sharding/).
     """
-    is_shard_key_unique: _builtins.bool
+    is_shard_key_unique: pulumi.Input[_builtins.bool]
     """
     Specifies whether the underlying index enforces a unique constraint. If omitted, defaults to false. You cannot specify true when using [hashed shard keys](https://www.mongodb.com/docs/manual/core/hashed-sharding/#std-label-sharding-hashed).
     """
@@ -14841,17 +14841,17 @@ class GetGlobalClusterConfigManagedNamespaceArgsDict(TypedDict):
 @pulumi.input_type
 class GetGlobalClusterConfigManagedNamespaceArgs:
     def __init__(__self__, *,
-                 collection: _builtins.str,
-                 custom_shard_key: _builtins.str,
-                 db: _builtins.str,
-                 is_custom_shard_key_hashed: _builtins.bool,
-                 is_shard_key_unique: _builtins.bool):
+                 collection: pulumi.Input[_builtins.str],
+                 custom_shard_key: pulumi.Input[_builtins.str],
+                 db: pulumi.Input[_builtins.str],
+                 is_custom_shard_key_hashed: pulumi.Input[_builtins.bool],
+                 is_shard_key_unique: pulumi.Input[_builtins.bool]):
         """
-        :param _builtins.str collection: (Required) The name of the collection associated with the managed namespace.
-        :param _builtins.str custom_shard_key: (Required)	The custom shard key for the collection. Global Clusters require a compound shard key consisting of a location field and a user-selected second key, the custom shard key.
-        :param _builtins.str db: (Required) The name of the database containing the collection.
-        :param _builtins.bool is_custom_shard_key_hashed: Specifies whether the custom shard key for the collection is [hashed](https://www.mongodb.com/docs/manual/reference/method/sh.shardCollection/#hashed-shard-keys). If omitted, defaults to `false`. If `false`, Atlas uses [ranged sharding](https://www.mongodb.com/docs/manual/core/ranged-sharding/).
-        :param _builtins.bool is_shard_key_unique: Specifies whether the underlying index enforces a unique constraint. If omitted, defaults to false. You cannot specify true when using [hashed shard keys](https://www.mongodb.com/docs/manual/core/hashed-sharding/#std-label-sharding-hashed).
+        :param pulumi.Input[_builtins.str] collection: (Required) The name of the collection associated with the managed namespace.
+        :param pulumi.Input[_builtins.str] custom_shard_key: (Required)	The custom shard key for the collection. Global Clusters require a compound shard key consisting of a location field and a user-selected second key, the custom shard key.
+        :param pulumi.Input[_builtins.str] db: (Required) The name of the database containing the collection.
+        :param pulumi.Input[_builtins.bool] is_custom_shard_key_hashed: Specifies whether the custom shard key for the collection is [hashed](https://www.mongodb.com/docs/manual/reference/method/sh.shardCollection/#hashed-shard-keys). If omitted, defaults to `false`. If `false`, Atlas uses [ranged sharding](https://www.mongodb.com/docs/manual/core/ranged-sharding/).
+        :param pulumi.Input[_builtins.bool] is_shard_key_unique: Specifies whether the underlying index enforces a unique constraint. If omitted, defaults to false. You cannot specify true when using [hashed shard keys](https://www.mongodb.com/docs/manual/core/hashed-sharding/#std-label-sharding-hashed).
         """
         pulumi.set(__self__, "collection", collection)
         pulumi.set(__self__, "custom_shard_key", custom_shard_key)
@@ -14861,93 +14861,93 @@ class GetGlobalClusterConfigManagedNamespaceArgs:
 
     @_builtins.property
     @pulumi.getter
-    def collection(self) -> _builtins.str:
+    def collection(self) -> pulumi.Input[_builtins.str]:
         """
         (Required) The name of the collection associated with the managed namespace.
         """
         return pulumi.get(self, "collection")
 
     @collection.setter
-    def collection(self, value: _builtins.str):
+    def collection(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "collection", value)
 
     @_builtins.property
     @pulumi.getter(name="customShardKey")
-    def custom_shard_key(self) -> _builtins.str:
+    def custom_shard_key(self) -> pulumi.Input[_builtins.str]:
         """
         (Required)	The custom shard key for the collection. Global Clusters require a compound shard key consisting of a location field and a user-selected second key, the custom shard key.
         """
         return pulumi.get(self, "custom_shard_key")
 
     @custom_shard_key.setter
-    def custom_shard_key(self, value: _builtins.str):
+    def custom_shard_key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "custom_shard_key", value)
 
     @_builtins.property
     @pulumi.getter
-    def db(self) -> _builtins.str:
+    def db(self) -> pulumi.Input[_builtins.str]:
         """
         (Required) The name of the database containing the collection.
         """
         return pulumi.get(self, "db")
 
     @db.setter
-    def db(self, value: _builtins.str):
+    def db(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "db", value)
 
     @_builtins.property
     @pulumi.getter(name="isCustomShardKeyHashed")
-    def is_custom_shard_key_hashed(self) -> _builtins.bool:
+    def is_custom_shard_key_hashed(self) -> pulumi.Input[_builtins.bool]:
         """
         Specifies whether the custom shard key for the collection is [hashed](https://www.mongodb.com/docs/manual/reference/method/sh.shardCollection/#hashed-shard-keys). If omitted, defaults to `false`. If `false`, Atlas uses [ranged sharding](https://www.mongodb.com/docs/manual/core/ranged-sharding/).
         """
         return pulumi.get(self, "is_custom_shard_key_hashed")
 
     @is_custom_shard_key_hashed.setter
-    def is_custom_shard_key_hashed(self, value: _builtins.bool):
+    def is_custom_shard_key_hashed(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "is_custom_shard_key_hashed", value)
 
     @_builtins.property
     @pulumi.getter(name="isShardKeyUnique")
-    def is_shard_key_unique(self) -> _builtins.bool:
+    def is_shard_key_unique(self) -> pulumi.Input[_builtins.bool]:
         """
         Specifies whether the underlying index enforces a unique constraint. If omitted, defaults to false. You cannot specify true when using [hashed shard keys](https://www.mongodb.com/docs/manual/core/hashed-sharding/#std-label-sharding-hashed).
         """
         return pulumi.get(self, "is_shard_key_unique")
 
     @is_shard_key_unique.setter
-    def is_shard_key_unique(self, value: _builtins.bool):
+    def is_shard_key_unique(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "is_shard_key_unique", value)
 
 
 class GetServerlessInstanceLinkArgsDict(TypedDict):
-    href: _builtins.str
-    rel: _builtins.str
+    href: pulumi.Input[_builtins.str]
+    rel: pulumi.Input[_builtins.str]
 
 @pulumi.input_type
 class GetServerlessInstanceLinkArgs:
     def __init__(__self__, *,
-                 href: _builtins.str,
-                 rel: _builtins.str):
+                 href: pulumi.Input[_builtins.str],
+                 rel: pulumi.Input[_builtins.str]):
         pulumi.set(__self__, "href", href)
         pulumi.set(__self__, "rel", rel)
 
     @_builtins.property
     @pulumi.getter
-    def href(self) -> _builtins.str:
+    def href(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "href")
 
     @href.setter
-    def href(self, value: _builtins.str):
+    def href(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "href", value)
 
     @_builtins.property
     @pulumi.getter
-    def rel(self) -> _builtins.str:
+    def rel(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "rel")
 
     @rel.setter
-    def rel(self, value: _builtins.str):
+    def rel(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "rel", value)
 
 

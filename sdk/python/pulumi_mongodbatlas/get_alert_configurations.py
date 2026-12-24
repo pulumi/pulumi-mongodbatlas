@@ -153,8 +153,8 @@ def get_alert_configurations(list_options: Optional[Sequence[Union['GetAlertConf
         project_id=pulumi.get(__ret__, 'project_id'),
         results=pulumi.get(__ret__, 'results'),
         total_count=pulumi.get(__ret__, 'total_count'))
-def get_alert_configurations_output(list_options: pulumi.Input[Optional[Optional[Sequence[Union['GetAlertConfigurationsListOptionArgs', 'GetAlertConfigurationsListOptionArgsDict', 'outputs.GetAlertConfigurationsListOptionResult']]]]] = None,
-                                    output_types: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+def get_alert_configurations_output(list_options: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAlertConfigurationsListOptionArgs', 'GetAlertConfigurationsListOptionArgsDict', 'outputs.GetAlertConfigurationsListOptionResult']]]]] = None,
+                                    output_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                     project_id: pulumi.Input[Optional[_builtins.str]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAlertConfigurationsResult]:
     """

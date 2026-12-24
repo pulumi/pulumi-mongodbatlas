@@ -169,8 +169,8 @@ def get_cloud_backup_snapshot_restore_jobs(cluster_name: Optional[_builtins.str]
         results=pulumi.get(__ret__, 'results'),
         total_count=pulumi.get(__ret__, 'total_count'))
 def get_cloud_backup_snapshot_restore_jobs_output(cluster_name: pulumi.Input[Optional[_builtins.str]] = None,
-                                                  items_per_page: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                                  page_num: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+                                                  items_per_page: pulumi.Input[Optional[_builtins.int]] = None,
+                                                  page_num: pulumi.Input[Optional[_builtins.int]] = None,
                                                   project_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCloudBackupSnapshotRestoreJobsResult]:
     """

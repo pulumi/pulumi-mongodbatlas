@@ -37,7 +37,7 @@ import * as utilities from "./utilities";
  *     projectId: "PROJECT ID",
  *     type: "ONLINE_ARCHIVE",
  * });
- * export const archiveHostnames = archive.then(archive => archive.results.map(__item => __item.hostnames));
+ * export const archiveHostnames = archive.then(archive => archive.results!.map(__item => __item.hostnames));
  * ```
  */
 export function getFederatedDatabaseInstances(args: GetFederatedDatabaseInstancesArgs, opts?: pulumi.InvokeOptions): Promise<GetFederatedDatabaseInstancesResult> {
@@ -108,7 +108,7 @@ export interface GetFederatedDatabaseInstancesResult {
  *     projectId: "PROJECT ID",
  *     type: "ONLINE_ARCHIVE",
  * });
- * export const archiveHostnames = archive.then(archive => archive.results.map(__item => __item.hostnames));
+ * export const archiveHostnames = archive.then(archive => archive.results!.map(__item => __item.hostnames));
  * ```
  */
 export function getFederatedDatabaseInstancesOutput(args: GetFederatedDatabaseInstancesOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetFederatedDatabaseInstancesResult> {

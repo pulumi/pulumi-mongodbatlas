@@ -285,7 +285,7 @@ def get_alert_configuration(alert_configuration_id: Optional[_builtins.str] = No
         threshold_configs=pulumi.get(__ret__, 'threshold_configs'),
         updated=pulumi.get(__ret__, 'updated'))
 def get_alert_configuration_output(alert_configuration_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                   outputs: pulumi.Input[Optional[Optional[Sequence[Union['GetAlertConfigurationOutputArgs', 'GetAlertConfigurationOutputArgsDict', 'outputs.GetAlertConfigurationOutputResult']]]]] = None,
+                                   outputs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAlertConfigurationOutputArgs', 'GetAlertConfigurationOutputArgsDict', 'outputs.GetAlertConfigurationOutputResult']]]]] = None,
                                    project_id: pulumi.Input[Optional[_builtins.str]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAlertConfigurationResult]:
     """

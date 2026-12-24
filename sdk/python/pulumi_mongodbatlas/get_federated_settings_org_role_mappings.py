@@ -161,9 +161,9 @@ def get_federated_settings_org_role_mappings(federation_settings_id: Optional[_b
         page_num=pulumi.get(__ret__, 'page_num'),
         results=pulumi.get(__ret__, 'results'))
 def get_federated_settings_org_role_mappings_output(federation_settings_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                    items_per_page: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+                                                    items_per_page: pulumi.Input[Optional[_builtins.int]] = None,
                                                     org_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                    page_num: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+                                                    page_num: pulumi.Input[Optional[_builtins.int]] = None,
                                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFederatedSettingsOrgRoleMappingsResult]:
     """
     `get_federated_settings_org_role_mappings` provides an Federated Settings Org Role Mapping datasource. Atlas Cloud Federated Settings Org Role Mapping provides federated settings outputs for the configured Org Role Mapping.

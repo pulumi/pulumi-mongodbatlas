@@ -291,7 +291,7 @@ import (
 //						CloudProvider: pulumi.String("AWS"),
 //						RegionName:    pulumi.String("US_EAST_1"),
 //						ZoneId: pulumi.String(myCluster.ReplicationSpecs.ApplyT(func(replicationSpecs []mongodbatlas.AdvancedClusterReplicationSpec) ([]interface{}, error) {
-//							var splat0 []interface{}
+//							splat0 := []interface{}{}
 //							for _, val0 := range replicationSpecs {
 //								splat0 = append(splat0, val0.ZoneId[0])
 //							}

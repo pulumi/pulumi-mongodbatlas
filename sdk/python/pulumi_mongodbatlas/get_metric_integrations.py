@@ -147,9 +147,9 @@ def get_metric_integrations(integration_type: Optional[_builtins.str] = None,
         project_id=pulumi.get(__ret__, 'project_id'),
         provider_type=pulumi.get(__ret__, 'provider_type'),
         results=pulumi.get(__ret__, 'results'))
-def get_metric_integrations_output(integration_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_metric_integrations_output(integration_type: pulumi.Input[Optional[_builtins.str]] = None,
                                    project_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                   provider_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                   provider_type: pulumi.Input[Optional[_builtins.str]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMetricIntegrationsResult]:
     """
     `get_metric_integrations` describes all metric integrations configured at the project level.
