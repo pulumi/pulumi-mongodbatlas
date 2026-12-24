@@ -227,7 +227,7 @@ def get_cloud_provider_access_setup(azure_configs: Optional[Sequence[Union['GetC
         project_id=pulumi.get(__ret__, 'project_id'),
         provider_name=pulumi.get(__ret__, 'provider_name'),
         role_id=pulumi.get(__ret__, 'role_id'))
-def get_cloud_provider_access_setup_output(azure_configs: pulumi.Input[Optional[Optional[Sequence[Union['GetCloudProviderAccessSetupAzureConfigArgs', 'GetCloudProviderAccessSetupAzureConfigArgsDict', 'outputs.GetCloudProviderAccessSetupAzureConfigResult']]]]] = None,
+def get_cloud_provider_access_setup_output(azure_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetCloudProviderAccessSetupAzureConfigArgs', 'GetCloudProviderAccessSetupAzureConfigArgsDict', 'outputs.GetCloudProviderAccessSetupAzureConfigResult']]]]] = None,
                                            project_id: pulumi.Input[Optional[_builtins.str]] = None,
                                            provider_name: pulumi.Input[Optional[_builtins.str]] = None,
                                            role_id: pulumi.Input[Optional[_builtins.str]] = None,

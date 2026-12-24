@@ -196,7 +196,7 @@ def get_global_cluster_config(cluster_name: Optional[_builtins.str] = None,
         managed_namespaces=pulumi.get(__ret__, 'managed_namespaces'),
         project_id=pulumi.get(__ret__, 'project_id'))
 def get_global_cluster_config_output(cluster_name: pulumi.Input[Optional[_builtins.str]] = None,
-                                     managed_namespaces: pulumi.Input[Optional[Optional[Sequence[Union['GetGlobalClusterConfigManagedNamespaceArgs', 'GetGlobalClusterConfigManagedNamespaceArgsDict', 'outputs.GetGlobalClusterConfigManagedNamespaceResult']]]]] = None,
+                                     managed_namespaces: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetGlobalClusterConfigManagedNamespaceArgs', 'GetGlobalClusterConfigManagedNamespaceArgsDict', 'outputs.GetGlobalClusterConfigManagedNamespaceResult']]]]] = None,
                                      project_id: pulumi.Input[Optional[_builtins.str]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetGlobalClusterConfigResult]:
     """

@@ -107,10 +107,11 @@ def get_federated_database_instances(project_id: Optional[_builtins.str] = None,
     ```python
     import pulumi
     import pulumi_mongodbatlas as mongodbatlas
+    import typing
 
     archive = mongodbatlas.get_federated_database_instances(project_id="PROJECT ID",
         type="ONLINE_ARCHIVE")
-    pulumi.export("archiveHostnames", [__item.hostnames for __item in archive.results])
+    pulumi.export("archiveHostnames", [__item.hostnames for __item in typing.cast(typing.Iterable, archive.results)])
     ```
 
 
@@ -129,7 +130,7 @@ def get_federated_database_instances(project_id: Optional[_builtins.str] = None,
         results=pulumi.get(__ret__, 'results'),
         type=pulumi.get(__ret__, 'type'))
 def get_federated_database_instances_output(project_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                            type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                            type: pulumi.Input[Optional[_builtins.str]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFederatedDatabaseInstancesResult]:
     """
     `get_federated_database_instances` provides a Federated Database Instance data source.
@@ -155,10 +156,11 @@ def get_federated_database_instances_output(project_id: pulumi.Input[Optional[_b
     ```python
     import pulumi
     import pulumi_mongodbatlas as mongodbatlas
+    import typing
 
     archive = mongodbatlas.get_federated_database_instances(project_id="PROJECT ID",
         type="ONLINE_ARCHIVE")
-    pulumi.export("archiveHostnames", [__item.hostnames for __item in archive.results])
+    pulumi.export("archiveHostnames", [__item.hostnames for __item in typing.cast(typing.Iterable, archive.results)])
     ```
 
 

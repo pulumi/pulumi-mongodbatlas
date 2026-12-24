@@ -112,7 +112,7 @@ def get_project_service_accounts(include_system_managed: Optional[_builtins.bool
         include_system_managed=pulumi.get(__ret__, 'include_system_managed'),
         project_id=pulumi.get(__ret__, 'project_id'),
         results=pulumi.get(__ret__, 'results'))
-def get_project_service_accounts_output(include_system_managed: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+def get_project_service_accounts_output(include_system_managed: pulumi.Input[Optional[_builtins.bool]] = None,
                                         project_id: pulumi.Input[Optional[_builtins.str]] = None,
                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetProjectServiceAccountsResult]:
     """

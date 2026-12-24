@@ -207,9 +207,9 @@ def get_cloud_backup_collection_restore_job_collections(cluster_name: Optional[_
 def get_cloud_backup_collection_restore_job_collections_output(cluster_name: pulumi.Input[Optional[_builtins.str]] = None,
                                                                job_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                                project_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                               source_namespace: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                               state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                               target_namespace: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                               source_namespace: pulumi.Input[Optional[_builtins.str]] = None,
+                                                               state: pulumi.Input[Optional[_builtins.str]] = None,
+                                                               target_namespace: pulumi.Input[Optional[_builtins.str]] = None,
                                                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCloudBackupCollectionRestoreJobCollectionsResult]:
     """
     `get_cloud_backup_collection_restore_job_collections` describes the restore state of each collection in a collection restore job.
